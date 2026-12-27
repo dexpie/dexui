@@ -55,37 +55,190 @@ function CatMark({
   );
 }
 
-/* 1. 404 / Not Found Page */
+/* 1. 404 / Not Found Page — Neo-Swiss Poster Redesign (3 variants) */
+export type Dex404Variant = "grid" | "split" | "marquee";
+
+const ERR_GRID_ROWS = ["4 0 4", "NO#T ", "FOUND"];
+const ERR_GRID_PAL = ["rbcrb", "cbkrg", "grbyc"];
+const ERR_TILE_CLS: Record<string, string> = {
+  r: "bg-[#FF3B3B] text-[#0A0A0D]",
+  c: "bg-[#F6F2EB] text-[#0A0A0D]",
+  b: "bg-[#0A0A0D] text-[#F6F2EB]",
+  y: "bg-[#FFD63B] text-[#0A0A0D]",
+  g: "bg-[#B8B2AA] text-[#0A0A0D]",
+  k: "bg-[#0A0A0D] text-[#F6F2EB]",
+};
+
 export function Dex404({
+  variant = "grid",
   message = "Halaman ini nggak ketemu.",
-  ctaLabel = "Kembali ke Beranda",
+  ctaLabel = "Kembali",
+  searchLabel = "Cari Komik",
   onBack,
+  onSearch,
 }: {
+  variant?: Dex404Variant;
   message?: string;
   ctaLabel?: string;
+  searchLabel?: string;
   onBack?: () => void;
+  onSearch?: () => void;
 }) {
-  return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center px-6 text-center text-white">
-      <style>{`
-        @keyframes dk-look { 0%,100% { transform: translate(0,0); } 25%,40% { transform: translate(-6px,-1px); } 60%,75% { transform: translate(6px,-1px); } }
-        .dk-look { animation: dk-look 2.6s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .dk-look { animation: none; } }
-      `}</style>
-      <div className="flex items-center gap-3 select-none">
-        <span className="text-8xl font-black tracking-tighter leading-none">4</span>
-        <div className="w-[88px] h-[88px] rounded-[24px] bg-[#FF3B3B] -rotate-6 flex items-center justify-center shadow-[0_18px_42px_rgba(255,59,59,0.28)]">
-          <CatMark body="#110909" eyes="#F6F2EB" size={54} upsideDown eyeClass="dk-look" />
+  const animCss = (
+    <style>{`
+      @keyframes dk-look { 0%,100% { transform: translate(0,0); } 22%,38% { transform: translate(-6px,-1px); } 60%,76% { transform: translate(6px,-1px); } }
+      @keyframes dk-blink404 { 0%,42%,48%,90%,96%,100% { transform: scaleY(1); } 45%,93% { transform: scaleY(0.12); } }
+      @keyframes dk-mq404-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @keyframes dk-mq404-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+      .dk-look { animation: dk-look 2.6s ease-in-out infinite; }
+      .dk-blink404 { transform-box: fill-box; transform-origin: center; animation: dk-blink404 3.4s ease-in-out infinite; }
+      .dk-mq404-l { animation: dk-mq404-l 7s linear infinite; }
+      .dk-mq404-r { animation: dk-mq404-r 7s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .dk-look, .dk-blink404, .dk-mq404-l, .dk-mq404-r { animation: none !important; }
+      }
+    `}</style>
+  );
+
+  /* Variant A: Brutalist 5×3 Swiss Tile Poster (default) */
+  if (variant === "grid") {
+    return (
+      <div className="w-full min-h-[70vh] bg-[#0A0A0D] text-[#F6F2EB] flex flex-col justify-between border border-white/15 overflow-hidden">
+        {animCss}
+        <div className="grid grid-cols-5 grid-rows-3 flex-1 min-h-[340px]">
+          {ERR_GRID_ROWS.flatMap((row, r) =>
+            row.split("").map((ch, c) => {
+              if (r === 1 && c === 2) {
+                return (
+                  <div
+                    key={`${r}-${c}`}
+                    className="bg-[#0A0A0D] border border-[#0A0A0D] grid place-items-center"
+                  >
+                    <CatMark body="#F6F2EB" eyes="#0A0A0D" size={56} upsideDown eyeClass="dk-look" />
+                  </div>
+                );
+              }
+              return (
+                <div
+                  key={`${r}-${c}`}
+                  className={`border border-[#0A0A0D] grid place-items-center text-4xl sm:text-7xl font-black tracking-tighter select-none ${ERR_TILE_CLS[ERR_GRID_PAL[r][c]]}`}
+                >
+                  {ch === "#" ? "" : ch.trim()}
+                </div>
+              );
+            })
+          )}
         </div>
-        <span className="text-8xl font-black tracking-tighter leading-none">4</span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 bg-[#0A0A0D] border-t border-white/15">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+            <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#FF3B3B]">
+              ERR · 404
+            </span>
+            <span className="text-xs font-semibold text-white/75">{message}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            {onSearch && (
+              <button
+                onClick={onSearch}
+                className="px-4 py-2 border border-white/25 text-xs font-bold uppercase tracking-[0.12em] text-white hover:border-white cursor-pointer transition"
+              >
+                {searchLabel}
+              </button>
+            )}
+            <button
+              onClick={onBack}
+              className="px-5 py-2 bg-[#FF3B3B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.12em] hover:opacity-90 cursor-pointer transition"
+            >
+              ← {ctaLabel}
+            </button>
+          </div>
+        </div>
       </div>
-      <p className="mt-5 text-sm font-semibold text-white/75">{message}</p>
-      <button
-        onClick={onBack}
-        className="mt-5 px-6 py-2.5 rounded-full bg-[#FF3B3B] text-white text-sm font-bold hover:opacity-90 transition"
+    );
+  }
+
+  /* Variant B: Giant Cream Crosshair Split Poster */
+  if (variant === "split") {
+    return (
+      <div
+        className="relative w-full min-h-[70vh] bg-[#F6F2EB] text-[#0A0A0D] flex flex-col justify-between overflow-hidden"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(10,10,13,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,10,13,0.065) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+          backgroundPosition: "center",
+        }}
       >
-        {ctaLabel}
-      </button>
+        {animCss}
+        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[#0A0A0D]/15" />
+        <div className="absolute top-1/2 left-0 right-0 h-px bg-[#0A0A0D]/15" />
+
+        <div className="relative z-10 flex items-center justify-between px-6 py-5 font-mono text-xs font-bold tracking-[0.16em] text-[#0A0A0D]/55">
+          <span className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#FF3B3B]" />
+            ERR.404
+          </span>
+          <span>DEXKOMIK.WEB.ID</span>
+        </div>
+
+        <div className="relative z-10 flex items-center justify-center gap-2 sm:gap-5 px-4 select-none">
+          <span className="text-[112px] sm:text-[180px] font-black tracking-[-0.06em] leading-none">
+            4
+          </span>
+          <div className="w-[92px] h-[92px] sm:w-[138px] sm:h-[138px] rounded-[24px] sm:rounded-[34px] bg-[#FF3B3B] -rotate-6 flex items-center justify-center">
+            <CatMark body="#110909" eyes="#F6F2EB" size={68} upsideDown eyeClass="dk-look" />
+          </div>
+          <span className="text-[112px] sm:text-[180px] font-black tracking-[-0.06em] leading-none">
+            4
+          </span>
+        </div>
+
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-5 border-t border-[#0A0A0D]/15 bg-[#F6F2EB]">
+          <span className="text-sm font-bold tracking-tight">{message}</span>
+          <div className="flex items-center gap-2">
+            {onSearch && (
+              <button
+                onClick={onSearch}
+                className="px-4 py-2 border border-[#0A0A0D]/30 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer hover:border-[#0A0A0D]"
+              >
+                {searchLabel}
+              </button>
+            )}
+            <button
+              onClick={onBack}
+              className="px-5 py-2 bg-[#0A0A0D] text-[#F6F2EB] text-xs font-black uppercase tracking-[0.12em] cursor-pointer hover:bg-[#FF3B3B] transition-colors"
+            >
+              ← {ctaLabel}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* Variant C: Hard-Contrast Dual Edge Marquee */
+  return (
+    <div className="relative w-full min-h-[70vh] bg-[#0A0A0D] text-[#F6F2EB] flex flex-col items-center justify-center overflow-hidden px-6 text-center">
+      {animCss}
+      <div className="dk-mq404-l absolute top-3 left-0 flex whitespace-nowrap text-6xl sm:text-8xl font-black tracking-tighter leading-none text-[#FF3B3B] select-none">
+        <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+        <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+      </div>
+      <div className="dk-mq404-r absolute bottom-3 left-0 flex whitespace-nowrap text-6xl sm:text-8xl font-black tracking-tighter leading-none text-[#FF3B3B] select-none">
+        <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+        <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+      </div>
+
+      <div className="relative z-10 flex flex-col items-center">
+        <CatMark body="#F6F2EB" eyes="#0A0A0D" size={76} upsideDown eyeClass="dk-look dk-blink404" />
+        <p className="mt-5 text-base font-extrabold tracking-tight">{message}</p>
+        <button
+          onClick={onBack}
+          className="mt-5 px-6 py-2.5 bg-[#FFD63B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.14em] cursor-pointer hover:bg-[#FF3B3B] hover:text-white transition-colors"
+        >
+          ← {ctaLabel}
+        </button>
+      </div>
     </div>
   );
 }

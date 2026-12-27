@@ -13,6 +13,7 @@ export {
   DexTrackedLogo,
   DexChapterToast,
 } from "./DexUIStates";
+export type { Dex404Variant } from "./DexUIStates";
 
 export { DexAppSplash } from "./DexAppSplash";
 export type { DexFormat } from "./DexAppSplash";
@@ -24,3 +25,11 @@ export {
   DexReaderHUD,
 } from "./DexInteractive";
 export type { DexCommandItem, DexDockItem } from "./DexInteractive";
+
+export { DexAvatar, DexBadge, DexSkeletonCard } from "./DexExtras";
+export type {
+  DexAvatarMood,
+  DexAvatarPalette,
+  DexAvatarStatus,
+  DexBadgeTone,
+} from "./DexExtras";

@@ -147,6 +147,17 @@
     34%      { transform: scaleX(0.68); opacity: 0.14; }
     52%      { transform: scaleX(1.06); opacity: 0.32; }
   }
+  @keyframes d-av-idle { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-2px) rotate(-2deg)} }
+  @keyframes d-av-hype { 0%,100%{transform:translateY(0) scale(1,1)} 25%{transform:translateY(-6px) scale(.94,1.08)} 55%{transform:translateY(0) scale(1.06,.93)} }
+  @keyframes d-av-nod { 0%,70%,100%{transform:rotate(0)} 80%{transform:rotate(5deg)} 90%{transform:rotate(-3deg)} }
+  @keyframes d-dot-ping { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.55);opacity:.45} }
+  @keyframes d-sweep { from { transform: translateX(-120%); } to { transform: translateX(240%); } }
+
+  .anim-av-idle { animation: d-av-idle 2.4s ease-in-out infinite; }
+  .anim-av-hype { animation: d-av-hype 0.9s cubic-bezier(.36,0,.2,1) infinite; }
+  .anim-av-nod { animation: d-av-nod 2.6s ease-in-out infinite; }
+  .anim-dot-ping { animation: d-dot-ping 1.2s ease-in-out infinite; }
+  .anim-sweep { animation: d-sweep 1.35s cubic-bezier(.4,0,.2,1) infinite; }
 
   .anim-hop { animation: d-hop 1.45s cubic-bezier(.36,0,.2,1) infinite; }
   .anim-breath { animation: d-breath 1.85s cubic-bezier(.36,0,.2,1) infinite; }
@@ -229,7 +240,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.2</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.3</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -258,7 +269,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (15 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (18 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -287,8 +298,13 @@ const NAV_GROUPS = [
     { id: "tabs",    num: "14", title: "DexToggleTabs" },
     { id: "reader",  num: "15", title: "DexReaderHUD" },
   ]},
+  { label: "PROFILE & FEEDBACK", items: [
+    { id: "avatar",   num: "16", title: "DexAvatar" },
+    { id: "badge",    num: "17", title: "DexBadge" },
+    { id: "skeleton", num: "18", title: "DexSkeletonCard" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "16", title: "Tokens & Spec" },
+    { id: "tokens",  num: "19", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -376,6 +392,12 @@ const st = {
   tabFormat: "All",
   tabLang: "ID",
   readerCh: 240,
+  e404Variant: "grid", // "grid" | "split" | "marquee"
+  avMood: "normal",
+  avPalette: "crimson",
+  avShape: "squircle",
+  avStatus: "online",
+  skelLoading: true,
 };
 
 let flipInterval = null;
@@ -494,20 +516,17 @@ const CODE_SNIPPETS = {
 </div>`
   },
   e404: {
-    tsx: `import { Dex404 } from "@/components/dexui/DexUIStates";
+    tsx: `import { Dex404 } from "@/components/dexui";
 
 <Dex404
+  variant="grid" // "grid" | "split" | "marquee"
   message="Halaman ini nggak ketemu."
-  ctaLabel="Kembali ke Beranda"
+  ctaLabel="Kembali"
   onBack={() => router.push("/")}
+  onSearch={() => router.push("/search")}
 />`,
-    html: `<div style="display:flex;align-items:center;gap:12px">
-  <span style="font-size:84px;font-weight:900">4</span>
-  <div style="width:76px;height:76px;border-radius:20px;background:#FF3B3B;transform:rotate(-6deg)">
-    <!-- DexMascot upsideDown + looking left/right -->
-  </div>
-  <span style="font-size:84px;font-weight:900">4</span>
-</div>`
+    html: `<!-- 3 Neo-Swiss poster variants: 5x3 Tile Grid, Giant Crosshair Split, Dual Edge Marquee
+     Lihat implementasi lengkap di src/components/DexUIStates.tsx -->`
   },
   empty: {
     tsx: `import { DexEmptyState } from "@/components/dexui/DexUIStates";
@@ -617,6 +636,33 @@ const CODE_SNIPPETS = {
 />`,
     html: `<!-- Hairline 3px progress bar + peeking Back-to-Top DexMascot FAB saat scroll > 25% -->`
   },
+  avatar: {
+    tsx: `import { DexAvatar } from "@/components/dexui";
+
+<DexAvatar
+  mood="cool"          // "normal" | "wink" | "sleepy" | "cool" | "hype" | "admin"
+  palette="crimson"    // "crimson" | "dark" | "cream" | "yellow" | "indigo" | "emerald"
+  shape="squircle"     // "squircle" | "circle"
+  status="online"      // "online" | "reading" | "idle" | "offline" | "none"
+  size={72}
+/>`,
+    html: `<!-- Lihat src/components/DexExtras.tsx untuk SVG & keyframes 6 mood avatar -->`
+  },
+  badge: {
+    tsx: `import { DexBadge } from "@/components/dexui";
+
+<DexBadge label="HOT" tone="hot" pulse />
+<DexBadge label="NEW" tone="new" />
+<DexBadge label="JP" tone="origin" />
+<DexBadge label="ONLINE 4" tone="live" pulse />`,
+    html: `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:#FF3B3B;color:#0A0A0D;font:900 11px ui-monospace,monospace;letter-spacing:.12em">HOT</span>`
+  },
+  skeleton: {
+    tsx: `import { DexSkeletonCard } from "@/components/dexui";
+
+<DexSkeletonCard loading={isFetching} title="Blue Lock" chapter="Ch. 372" origin="JP" />`,
+    html: `<!-- Flat card skeleton dengan hard diagonal sweep #FF3B3B/15 (lihat DexExtras.tsx) -->`
+  },
 };
 
 function renderSidebar() {
@@ -682,7 +728,7 @@ function renderOverview() {
     { id: "marquee",num: "04", name: "DexMarquee", desc: "Edge-bleed scrolling banner dengan hard invert merah↔hitam." },
     { id: "wheel",  num: "05", name: "DexFeatureWheel", desc: "Roda fitur vertikal bermask dengan jangkar maskot." },
     { id: "wave",   num: "06", name: "DexWaveField", desc: "Garis gelombang kontur paralel SVG ringan." },
-    { id: "e404",   num: "07", name: "Dex404", desc: "Halaman 404 poster Swiss dengan maskot kebalik." },
+    { id: "e404",   num: "07", name: "Dex404", desc: "3 poster 404 Neo-Swiss (Tile Grid, Giant Split, Edge Marquee)." },
     { id: "empty",  num: "08", name: "DexEmptyState", desc: "Maskot ngintip dari garis rak untuk Library kosong." },
     { id: "chapter",num: "09", name: "DexChapterEnd", desc: "Akhir chapter dengan reaksi pop & wink saat bookmark." },
     { id: "toast",  num: "10", name: "DexToast", desc: "Notifikasi rilis chapter baru dari pojok kanan bawah." },
@@ -691,6 +737,9 @@ function renderOverview() {
     { id: "dock",   num: "13", name: "DexDock", desc: "Floating ecosystem dock dengan magnetic hover zoom." },
     { id: "tabs",   num: "14", name: "DexToggleTabs", desc: "Segmented filter tabs dengan indikator blok merah geser." },
     { id: "reader", num: "15", name: "DexReaderHUD", desc: "Progress baca tipis + tombol Back-to-Top maskot mengintip." },
+    { id: "avatar",   num: "16", name: "DexAvatar", desc: "Avatar animasi 6 mood, 6 palet warna, & status dot." },
+    { id: "badge",    num: "17", name: "DexBadge", desc: "Badge status & origin flat (HOT, NEW, BETA, JP/KR)." },
+    { id: "skeleton", num: "18", name: "DexSkeletonCard", desc: "Card skeleton Neo-Swiss dengan diagonal sweep halus." },
   ];
 
   return `
@@ -712,7 +761,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">15 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">18 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -867,18 +916,80 @@ function renderComponent(id) {
       <div class="z-10">${mascotSVG({ body: mb, eyes: me, size: 58 })}</div>
     </div>`;
   } else if (id === "e404") {
-    meta = { num: "07", group: "UI & STATES", title: "Dex404", desc: "Poster 404 Neo-Swiss dengan maskot kebalik lirik kanan-kiri." };
-    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-6 text-center">
-      <div class="flex items-center gap-3 select-none">
-        <span class="text-7xl sm:text-8xl font-black tracking-tighter leading-none">4</span>
-        <div class="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-[22px] bg-[#FF3B3B] -rotate-6 flex items-center justify-center">
-          ${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 50, expr:"upsideDown", eyeClass:"anim-look" })}
-        </div>
-        <span class="text-7xl sm:text-8xl font-black tracking-tighter leading-none">4</span>
-      </div>
-      <p class="mt-4 text-sm font-semibold opacity-70">Halaman ini nggak ketemu.</p>
-      <button class="mt-4 px-5 py-2 bg-[#FF3B3B] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">Kembali →</button>
+    meta = { num: "07", group: "UI & STATES", title: "Dex404", desc: "Redesign 3 poster 404 Neo-Swiss: Tile Grid 5×3 brutalist, Giant Crosshair Split, dan Dual Edge Marquee — nol shadow, nol glow." };
+    controls = `<div class="flex flex-wrap gap-1.5 items-center">
+      ${[["grid","Tile Grid"],["split","Giant Split"],["marquee","Edge Marquee"]].map(([k,l]) => `<button data-e404v="${k}" class="ctrl-btn ${st.e404Variant===k?"on":""}">${l}</button>`).join("")}
     </div>`;
+    if (st.e404Variant === "grid") {
+      const rows404 = ["4 0 4", "NO#T ", "FOUND"];
+      const pal404 = ["rbcrb", "cbkrg", "grbyc"];
+      const cls404 = {
+        r: "bg-[#FF3B3B] text-[#0A0A0D]",
+        c: "bg-[#F6F2EB] text-[#0A0A0D]",
+        b: "bg-[#0A0A0D] text-[#F6F2EB]",
+        y: "bg-[#FFD63B] text-[#0A0A0D]",
+        g: "bg-[#B8B2AA] text-[#0A0A0D]",
+        k: "bg-[#0A0A0D] text-[#F6F2EB]",
+      };
+      let cells = "";
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+        if (r === 1 && c === 2) {
+          cells += `<div class="bg-[#0A0A0D] border border-[#0A0A0D] grid place-items-center">${mascotSVG({ body:"#F6F2EB", eyes:"#0A0A0D", size:46, expr:"upsideDown", eyeClass:"anim-look" })}</div>`;
+        } else {
+          const ch = rows404[r][c];
+          cells += `<div class="border border-[#0A0A0D] grid place-items-center text-3xl sm:text-5xl font-black tracking-tighter select-none ${cls404[pal404[r][c]]}">${ch==="#"?"":ch.trim()}</div>`;
+        }
+      }
+      stageHtml = `<div class="h-[330px] bg-[#0A0A0D] text-[#F6F2EB] flex flex-col justify-between overflow-hidden">
+        <div class="grid grid-cols-5 grid-rows-3 flex-1">${cells}</div>
+        <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 bg-[#0A0A0D] border-t border-white/15">
+          <div class="flex items-center gap-3">
+            <span class="mono text-[11px] font-bold tracking-[0.18em] text-[#FF3B3B]">ERR · 404</span>
+            <span class="text-xs font-semibold text-white/75">Halaman ini nggak ketemu.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="px-3 py-1.5 border border-white/25 text-[11px] font-bold uppercase tracking-[0.1em] text-white cursor-pointer">Cari Komik</button>
+            <button class="px-4 py-1.5 bg-[#FF3B3B] text-[#0A0A0D] text-[11px] font-black uppercase tracking-[0.1em] cursor-pointer">← Kembali</button>
+          </div>
+        </div>
+      </div>`;
+    } else if (st.e404Variant === "split") {
+      stageHtml = `<div class="relative h-[330px] stage-grid-cream text-[#0A0A0D] flex flex-col justify-between overflow-hidden">
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#0A0A0D]/15"></div>
+        <div class="absolute top-1/2 left-0 right-0 h-px bg-[#0A0A0D]/15"></div>
+        <div class="relative z-10 flex justify-between px-5 py-3.5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/55">
+          <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#FF3B3B]"></span>ERR.404</span>
+          <span>DEXKOMIK.WEB.ID</span>
+        </div>
+        <div class="relative z-10 flex items-center justify-center gap-2 sm:gap-4 select-none">
+          <span class="text-[86px] sm:text-[128px] font-black tracking-[-0.06em] leading-none">4</span>
+          <div class="w-[78px] h-[78px] sm:w-[104px] sm:h-[104px] rounded-[22px] sm:rounded-[28px] bg-[#FF3B3B] -rotate-6 grid place-items-center">
+            ${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 54, expr:"upsideDown", eyeClass:"anim-look" })}
+          </div>
+          <span class="text-[86px] sm:text-[128px] font-black tracking-[-0.06em] leading-none">4</span>
+        </div>
+        <div class="relative z-10 flex items-center justify-between px-5 py-3.5 border-t border-[#0A0A0D]/15 bg-[#F6F2EB]">
+          <span class="text-xs font-bold">Halaman ini nggak ketemu.</span>
+          <button class="px-4 py-1.5 bg-[#0A0A0D] text-[#F6F2EB] text-[11px] font-black uppercase tracking-[0.12em] cursor-pointer hover:bg-[#FF3B3B]">← Kembali</button>
+        </div>
+      </div>`;
+    } else {
+      stageHtml = `<div class="relative h-[330px] bg-[#0A0A0D] text-[#F6F2EB] flex flex-col items-center justify-center overflow-hidden px-6 text-center" style="--mq-speed:7s">
+        <div class="anim-mq-l absolute top-2.5 left-0 flex whitespace-nowrap text-5xl sm:text-6xl font-black tracking-tighter leading-none text-[#FF3B3B] select-none">
+          <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+          <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+        </div>
+        <div class="anim-mq-r absolute bottom-2.5 left-0 flex whitespace-nowrap text-5xl sm:text-6xl font-black tracking-tighter leading-none text-[#FF3B3B] select-none">
+          <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+          <span>404 · NOT FOUND · 404 · NOT FOUND · &nbsp;</span>
+        </div>
+        <div class="relative z-10 flex flex-col items-center">
+          ${mascotSVG({ body:"#F6F2EB", eyes:"#0A0A0D", size: 64, expr:"upsideDown", eyeClass:"anim-look anim-blink" })}
+          <p class="mt-4 text-sm font-extrabold tracking-tight">Halaman ini nggak ketemu.</p>
+          <button class="mt-4 px-5 py-2 bg-[#FFD63B] text-[#0A0A0D] text-[11px] font-black uppercase tracking-[0.14em] cursor-pointer hover:bg-[#FF3B3B] hover:text-white">← Kembali</button>
+        </div>
+      </div>`;
+    }
   } else if (id === "empty") {
     meta = { num: "08", group: "UI & STATES", title: "DexEmptyState", desc: "Maskot ngintip dari balik garis tipis — cocok untuk Library, History, atau hasil pencarian kosong." };
     const eb = stageBg === "cream" ? "#0A0A0D" : "#F6F2EB";
@@ -1120,6 +1231,109 @@ function renderComponent(id) {
         </button>
       </div>
     </div>`;
+  } else if (id === "avatar") {
+    meta = { num: "16", group: "PROFILE & FEEDBACK", title: "DexAvatar", desc: "Avatar profil animasi untuk komentar, Forum, & Discord — 6 mood, 6 palet warna, squircle/circle, dan live status dot." };
+    const avPals = {
+      crimson: { bg: "#FF3B3B", body: "#110909", eye: "#F6F2EB", acc: "#FFD63B" },
+      dark:    { bg: "#15151B", body: "#F6F2EB", eye: "#0A0A0D", acc: "#FF3B3B" },
+      cream:   { bg: "#F6F2EB", body: "#0A0A0D", eye: "#F6F2EB", acc: "#FF3B3B" },
+      yellow:  { bg: "#FFD63B", body: "#0A0A0D", eye: "#FFD63B", acc: "#FF3B3B" },
+      indigo:  { bg: "#5865F2", body: "#110909", eye: "#F6F2EB", acc: "#FFD63B" },
+      emerald: { bg: "#10B981", body: "#0A0A0D", eye: "#F6F2EB", acc: "#FFD63B" },
+    };
+    const stColors = { online:"#10B981", reading:"#FF3B3B", idle:"#FFD63B", offline:"#6B6A73" };
+    const drawAv = (mood, pal, sz, shape, status) => {
+      const p = avPals[pal];
+      const rad = shape === "circle" ? "9999px" : `${Math.round(sz*0.26)}px`;
+      const dsz = Math.max(10, Math.round(sz*0.22));
+      const ss = Math.round(sz*0.66);
+      const ac = mood==="hype"?"anim-av-hype":mood==="sleepy"?"anim-rock":mood==="cool"?"anim-av-nod":"anim-av-idle";
+      let eyes = `<g class="anim-blink"><rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="${p.eye}"/><rect x="6" y="-22" width="9" height="17" rx="4.5" fill="${p.eye}"/></g>`;
+      if (mood==="cool") eyes = `<rect x="-24" y="-22" width="21" height="12" rx="3" fill="${p.eye}"/><rect x="3" y="-22" width="21" height="12" rx="3" fill="${p.eye}"/><rect x="-4" y="-19" width="8" height="4" fill="${p.eye}"/>`;
+      else if (mood==="wink") eyes = `<rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="${p.eye}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${p.eye}"/>`;
+      else if (mood==="sleepy") eyes = `<rect x="-16" y="-16" width="11" height="5" rx="2.5" fill="${p.eye}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${p.eye}"/>`;
+      const crown = mood==="admin" ? `<path d="M-20-46L-12-60L0-50L12-60L20-46Z" fill="${p.acc}"/>` : "";
+      const dot = status && status!=="none" ? `<span class="absolute -bottom-0.5 -right-0.5 rounded-full border-2 border-[#0A0A0D]" style="width:${dsz}px;height:${dsz}px;background:${stColors[status]}"></span>` : "";
+      return `<div class="relative inline-flex items-center justify-center shrink-0" style="width:${sz}px;height:${sz}px">
+        <div class="w-full h-full flex items-center justify-center overflow-hidden border border-black/15" style="background:${p.bg};border-radius:${rad}">
+          <div class="${ac}"><svg viewBox="-65 -72 130 144" width="${ss}" height="${Math.round(ss*1.1)}"><g transform="rotate(8)">${crown}<path d="M-29-32L-25-54L-8-38Z" fill="${p.body}"/><g class="anim-ear"><path d="M29-32L25-54L8-38Z" fill="${p.body}"/></g><rect x="-32" y="-42" width="64" height="88" rx="18" fill="${p.body}"/>${eyes}</g></svg></div>
+        </div>${dot}
+      </div>`;
+    };
+
+    controls = `<div class="flex flex-col gap-2">
+      <div class="flex flex-wrap gap-1.5 items-center">
+        ${["normal","wink","sleepy","cool","hype","admin"].map(m => `<button data-avm="${m}" class="ctrl-btn ${st.avMood===m?"on":""}">${m}</button>`).join("")}
+        <button id="av-shape" class="ctrl-btn ml-auto">${st.avShape.toUpperCase()}</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5 items-center">
+        ${Object.keys(avPals).map(k => `<button data-avp="${k}" class="ctrl-btn ${st.avPalette===k?"on":""}">${k}</button>`).join("")}
+        <span class="w-px h-4 bg-[var(--line)] mx-1"></span>
+        ${["online","reading","idle","offline","none"].map(s => `<button data-avs="${s}" class="ctrl-btn ${st.avStatus===s?"on":""}">${s}</button>`).join("")}
+      </div>
+    </div>`;
+
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col sm:flex-row items-center justify-center gap-10 px-6">
+      <div class="flex flex-col items-center gap-3">
+        ${drawAv(st.avMood, st.avPalette, 108, st.avShape, st.avStatus)}
+        <span class="mono text-[11px] font-bold tracking-[0.14em] opacity-55">@DEXPIE · ${st.avMood.toUpperCase()}</span>
+      </div>
+      <div class="flex flex-col items-center gap-3">
+        <div class="flex -space-x-3">
+          ${drawAv("normal", "crimson", 48, st.avShape, "online")}
+          ${drawAv("cool", "yellow", 48, st.avShape, "reading")}
+          ${drawAv("wink", "indigo", 48, st.avShape, "none")}
+          ${drawAv("admin", "dark", 48, st.avShape, "online")}
+          <div class="w-12 h-12 flex items-center justify-center bg-[#F6F2EB] text-[#0A0A0D] font-mono text-xs font-black border-2 border-[#0A0A0D]" style="border-radius:${st.avShape==="circle"?"9999px":"12px"}">+12</div>
+        </div>
+        <span class="mono text-[10px] tracking-[0.14em] opacity-50">AVATAR GROUP STACK</span>
+      </div>
+    </div>`;
+  } else if (id === "badge") {
+    meta = { num: "17", group: "PROFILE & FEEDBACK", title: "DexBadge", desc: "Status badge & label origin manga bergaya blok datar Neo-Swiss dengan pulse dot opsional." };
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center gap-6 px-6">
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FF3B3B] text-[#0A0A0D] mono text-xs font-black tracking-[0.12em]"><span class="w-1.5 h-1.5 rounded-full bg-current anim-dot-ping"></span>HOT</span>
+        <span class="inline-flex items-center px-3 py-1.5 bg-[#FFD63B] text-[#0A0A0D] mono text-xs font-black tracking-[0.12em]">NEW</span>
+        <span class="inline-flex items-center px-3 py-1.5 bg-[#F6F2EB] text-[#0A0A0D] mono text-xs font-black tracking-[0.12em]">BETA</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#10B981] text-[#0A0A0D] mono text-xs font-black tracking-[0.12em]"><span class="w-1.5 h-1.5 rounded-full bg-current anim-dot-ping"></span>4 ONLINE</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <span class="px-2.5 py-1 bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 mono text-[11px] font-bold tracking-[0.12em]">JP · MANGA</span>
+        <span class="px-2.5 py-1 bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 mono text-[11px] font-bold tracking-[0.12em]">KR · MANHWA</span>
+        <span class="px-2.5 py-1 bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 mono text-[11px] font-bold tracking-[0.12em]">CN · MANHUA</span>
+        <span class="px-2.5 py-1 bg-[#0A0A0D] text-[#FF3B3B] border border-[#FF3B3B]/50 mono text-[11px] font-bold tracking-[0.12em]">CH. 372</span>
+      </div>
+    </div>`;
+  } else if (id === "skeleton") {
+    meta = { num: "18", group: "PROFILE & FEEDBACK", title: "DexSkeletonCard", desc: "Placeholder kartu manga saat fetching dengan diagonal crimson sweep — klik toggle untuk melihat transisi ke kartu siap." };
+    controls = `<div class="flex gap-1.5"><button id="skel-toggle" class="ctrl-btn ${st.skelLoading?"on":""}">${st.skelLoading?"State: LOADING":"State: LOADED"}</button></div>`;
+    const card = (title, ch, org, code, bg) => st.skelLoading
+      ? `<div class="w-[178px] border border-white/15 bg-[#0A0A0D] overflow-hidden">
+          <div class="relative h-[126px] bg-[#16161C] overflow-hidden border-b border-white/10">
+            <div class="anim-sweep absolute inset-y-0 w-20 bg-[#FF3B3B]/20 -skew-x-12"></div>
+            <div class="absolute top-2 left-2 w-7 h-4 bg-white/10"></div>
+          </div>
+          <div class="p-3 space-y-2">
+            <div class="relative h-3.5 w-4/5 bg-white/15 overflow-hidden"><div class="anim-sweep absolute inset-y-0 w-14 bg-white/20 -skew-x-12"></div></div>
+            <div class="flex justify-between"><div class="h-3 w-12 bg-[#FF3B3B]/40"></div><div class="h-3 w-8 bg-white/10"></div></div>
+          </div>
+        </div>`
+      : `<div class="w-[178px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden anim-pop">
+          <div class="relative h-[126px] border-b border-white/10 flex items-end p-2.5" style="background:${bg}">
+            <span class="absolute top-2 left-2 px-1.5 py-0.5 bg-[#0A0A0D] text-[#F6F2EB] mono text-[10px] font-bold">${org}</span>
+            <span class="text-2xl font-black tracking-tighter text-[#0A0A0D] leading-none">${code}</span>
+          </div>
+          <div class="p-3">
+            <div class="text-sm font-black tracking-tight truncate">${title}</div>
+            <div class="mt-1 flex justify-between mono text-[11px]"><span class="text-[#FF3B3B] font-bold">${ch}</span><span class="text-white/45">BARU</span></div>
+          </div>
+        </div>`;
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-wrap items-center justify-center gap-4 px-4">
+      ${card("Blue Lock","Ch. 372","JP","LOCK","#FF3B3B")}
+      ${card("Wind Breaker","Ch. 240","JP","WIND","#FFD63B")}
+      <div class="hidden sm:block">${card("Regressor Instr.","Ch. 217","KR","REG.","#F6F2EB")}</div>
+    </div>`;
   }
 
   return `
@@ -1149,7 +1363,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">16 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">19 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -1391,6 +1605,24 @@ function wireEvents() {
     document.getElementById("rd-prev")?.addEventListener("click", () => { st.readerCh = Math.max(1, st.readerCh - 1); renderAll(); });
     document.getElementById("rd-next")?.addEventListener("click", () => { st.readerCh += 1; renderAll(); });
   }
+
+  // Dex404 variant switcher
+  c.querySelectorAll("[data-e404v]").forEach(b => b.addEventListener("click", () => { st.e404Variant = b.dataset.e404v; renderAll(); }));
+
+  // DexAvatar controls
+  c.querySelectorAll("[data-avm]").forEach(b => b.addEventListener("click", () => { st.avMood = b.dataset.avm; renderAll(); }));
+  c.querySelectorAll("[data-avp]").forEach(b => b.addEventListener("click", () => { st.avPalette = b.dataset.avp; renderAll(); }));
+  c.querySelectorAll("[data-avs]").forEach(b => b.addEventListener("click", () => { st.avStatus = b.dataset.avs; renderAll(); }));
+  document.getElementById("av-shape")?.addEventListener("click", () => {
+    st.avShape = st.avShape === "squircle" ? "circle" : "squircle";
+    renderAll();
+  });
+
+  // DexSkeletonCard toggle
+  document.getElementById("skel-toggle")?.addEventListener("click", () => {
+    st.skelLoading = !st.skelLoading;
+    renderAll();
+  });
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {
