@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DexUI — Neo-Swiss Kinetic Component Library</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+  /* Theme palette driven by data-theme (pure Neo-Swiss, zero gradients, zero shadows) */
+  [data-theme="dark"] {
+    --bg: #0A0A0D;
+    --bg-sub: #101015;
+    --bg-code: #0D0D12;
+    --fg: #F6F2EB;
+    --fg-muted: rgba(246, 242, 235, 0.56);
+    --fg-dim: rgba(246, 242, 235, 0.34);
+    --line: rgba(246, 242, 235, 0.14);
+    --line-strong: rgba(246, 242, 235, 0.28);
+    --active-bg: #F6F2EB;
+    --active-fg: #0A0A0D;
+    --chip-bg: rgba(246, 242, 235, 0.06);
+  }
+  [data-theme="cream"] {
+    --bg: #F6F2EB;
+    --bg-sub: #EFEAE0;
+    --bg-code: #141418;
+    --fg: #0A0A0D;
+    --fg-muted: rgba(10, 10, 13, 0.6);
+    --fg-dim: rgba(10, 10, 13, 0.36);
+    --line: rgba(10, 10, 13, 0.14);
+    --line-strong: rgba(10, 10, 13, 0.32);
+    --active-bg: #0A0A0D;
+    --active-fg: #F6F2EB;
+    --chip-bg: rgba(10, 10, 13, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .hairline { border-color: var(--line); }
+  .bg-main { background: var(--bg); }
+  .bg-sub { background: var(--bg-sub); }
+  .bg-code { background: var(--bg-code); color: #F6F2EB; }
+  .text-muted { color: var(--fg-muted); }
+  .text-dim { color: var(--fg-dim); }
+  .nav-active { background: var(--active-bg); color: var(--active-fg); }
+
+  /* Hairline architectural grid for preview stages */
+  .stage-grid-dark {
+    background-color: #0A0A0D;
+    color: #F6F2EB;
+    background-image:
+      linear-gradient(to right, rgba(246,242,235,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(246,242,235,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center;
+  }
+  .stage-grid-cream {
+    background-color: #F6F2EB;
+    color: #0A0A0D;
+    background-image:
+      linear-gradient(to right, rgba(10,10,13,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10,10,13,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center;
+  }
+  .stage-grid-red {
+    background-color: #FF3B3B;
+    color: #FFFFFF;
+  }
+
+  /* DexUI Motion Keyframes */
+  @keyframes d-hop {
+    0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    14%      { transform: translateY(5px) scale(1.07, 0.91) rotate(-2deg); }
+    34%      { transform: translateY(-16px) scale(0.94, 1.08) rotate(3deg); }
+    52%      { transform: translateY(0) scale(1.06, 0.93) rotate(-1deg); }
+    66%      { transform: translateY(-5px) scale(0.98, 1.02) rotate(0deg); }
+  }
+  @keyframes d-breath {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    16%      { transform: scale(1.04, 0.96) rotate(-1.5deg); }
+    38%      { transform: scale(0.98, 1.03) rotate(1.5deg); }
+    56%      { transform: scale(1.01, 0.99) rotate(0deg); }
+  }
+  @keyframes d-blink {
+    0%, 24%, 28%, 68%, 72%, 76%, 80%, 100% { transform: scaleY(1); }
+    26%, 70%, 78%                          { transform: scaleY(0.12); }
+  }
+  @keyframes d-peek {
+    0%, 18%, 100% { transform: translate(0, 0); }
+    30%, 44%      { transform: translate(-5px, -2px); }
+    56%, 72%      { transform: translate(5px, -1px); }
+    84%, 92%      { transform: translate(0, 2px); }
+  }
+  @keyframes d-ear {
+    0%, 58%, 68%, 100% { transform: rotate(0deg); }
+    61%                { transform: rotate(-11deg); }
+    65%                { transform: rotate(4deg); }
+  }
+  @keyframes d-rock {
+    0%, 100% { transform: rotate(-9deg) translateY(0); }
+    50%      { transform: rotate(9deg) translateY(-5px); }
+  }
+  @keyframes d-lid {
+    0%, 35%, 100% { transform: scaleY(0.45); }
+    48%, 62%      { transform: scaleY(0.12); }
+    78%, 88%      { transform: scaleY(0.92); }
+  }
+  @keyframes d-pop {
+    0%   { transform: scale(0.84) rotate(-6deg); }
+    62%  { transform: scale(1.06) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes d-look {
+    0%, 100% { transform: translate(0, 0); }
+    25%, 40% { transform: translate(-6px, -1px); }
+    60%, 75% { transform: translate(6px, -1px); }
+  }
+  @keyframes d-peek-up {
+    0%, 100% { transform: translateY(10px) rotate(0deg); }
+    35%, 65% { transform: translateY(0) rotate(-3deg); }
+  }
+  @keyframes d-mq-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes d-mq-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @keyframes d-wheel { from { transform: translateY(0); } to { transform: translateY(-220px); } }
+  @keyframes d-wave { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+  @keyframes d-shadow {
+    0%, 100% { transform: scaleX(1); opacity: 0.3; }
+    34%      { transform: scaleX(0.68); opacity: 0.14; }
+    52%      { transform: scaleX(1.06); opacity: 0.32; }
+  }
+
+  .anim-hop { animation: d-hop 1.45s cubic-bezier(.36,0,.2,1) infinite; }
+  .anim-breath { animation: d-breath 1.85s cubic-bezier(.36,0,.2,1) infinite; }
+  .anim-blink { transform-box: fill-box; transform-origin: center; animation: d-blink 2.8s ease-in-out infinite; }
+  .anim-peek { animation: d-peek 2.8s cubic-bezier(.45,0,.25,1) infinite; }
+  .anim-ear { transform-origin: 22px -34px; animation: d-ear 2.8s ease-in-out infinite; }
+  .anim-rock { animation: d-rock 2.2s ease-in-out infinite; }
+  .anim-lid { transform-box: fill-box; transform-origin: center; animation: d-lid 2.6s ease-in-out infinite; }
+  .anim-pop { animation: d-pop 0.34s cubic-bezier(.22,1,.36,1) both; }
+  .anim-look { animation: d-look 2.6s ease-in-out infinite; }
+  .anim-peek-up { animation: d-peek-up 3s cubic-bezier(.36,0,.2,1) infinite; }
+  .anim-shadow { animation: d-shadow 1.45s cubic-bezier(.36,0,.2,1) infinite; }
+  .anim-wheel { animation: d-wheel 2.2s linear infinite; }
+  .anim-wave { animation: d-wave 2.6s linear infinite; }
+  .anim-mq-l { animation: d-mq-l var(--mq-speed, 4s) linear infinite; }
+  .anim-mq-r { animation: d-mq-r var(--mq-speed, 4s) linear infinite; }
+
+  .toast-el {
+    transform: translateY(135%);
+    opacity: 0;
+    transition: transform 0.34s cubic-bezier(.22,1,.36,1), opacity 0.22s ease;
+  }
+  .toast-el.show { transform: translateY(0); opacity: 1; }
+
+  /* Thin crisp scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: var(--line-strong); }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .ctrl-btn {
+    border: 1px solid var(--line);
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .ctrl-btn:hover { border-color: var(--line-strong); }
+  .ctrl-btn.on {
+    background: var(--active-bg);
+    color: var(--active-fg);
+    border-color: var(--active-bg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Reusable mascot SVG defs -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="dx-ear-l"><path d="M -29 -32 L -25 -54 L -8 -38 Z" /></g>
+      <g id="dx-ear-r"><path d="M 29 -32 L 25 -54 L 8 -38 Z" /></g>
+      <rect id="dx-body" x="-32" y="-42" width="64" height="88" rx="18" ry="18" />
+    </defs>
+  </svg>
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar (fixed on md+, compact top bar on mobile) -->
+    <aside class="w-full md:w-[248px] shrink-0 border-b md:border-b-0 md:border-r hairline bg-sub flex flex-col md:sticky md:top-0 md:h-screen">
+      <!-- Brand Header -->
+      <div class="px-5 py-4 border-b hairline flex items-center justify-between">
+        <button id="go-home" class="flex items-center gap-2.5 cursor-pointer text-left">
+          <span class="w-7 h-7 bg-[#FF3B3B] rounded-[8px] flex items-center justify-center shrink-0">
+            <svg viewBox="-65 -72 130 144" width="18" height="20">
+              <g transform="rotate(8)">
+                <use href="#dx-ear-l" fill="#110909"/><use href="#dx-ear-r" fill="#110909"/>
+                <use href="#dx-body" fill="#110909"/>
+                <rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+                <rect x="6" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+              </g>
+            </svg>
+          </span>
+          <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.1</span>
+        </button>
+        <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
+      </div>
+
+      <!-- Search -->
+      <div class="px-4 py-3 border-b hairline hidden md:block">
+        <input id="nav-search" type="text" placeholder="Filter komponen..."
+               class="w-full px-3 py-1.5 text-xs bg-transparent border hairline focus:outline-none focus:border-[#FF3B3B] placeholder:text-[var(--fg-dim)]" />
+      </div>
+
+      <!-- Nav list -->
+      <nav id="sidebar-nav" class="flex md:flex-col overflow-x-auto md:overflow-y-auto px-3 py-2.5 md:p-3 gap-1 md:gap-4 flex-1"></nav>
+
+      <!-- Footer -->
+      <div class="hidden md:flex px-5 py-3 border-t hairline items-center justify-between mono text-[11px] text-dim">
+        <span>NEO-SWISS KINETIC</span>
+        <span>DEXKOMIK</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+      <div id="content" class="max-w-[980px] mx-auto px-5 sm:px-8 md:px-12 py-8 md:py-12"></div>
+    </main>
+  </div>
+
+<script>
+/* =====================================================================
+   DEXUI COMPONENT CATALOG (11 live interactive Neo-Swiss components)
+   ===================================================================== */
+const NAV_GROUPS = [
+  { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
+  { label: "MASCOT & LOADER", items: [
+    { id: "mascot", num: "01", title: "DexMascot" },
+    { id: "loader", num: "02", title: "DexLoader" },
+  ]},
+  { label: "KINETIC MOTION", items: [
+    { id: "grid",    num: "03", title: "DexKineticGrid" },
+    { id: "marquee", num: "04", title: "DexMarquee" },
+    { id: "wheel",   num: "05", title: "DexFeatureWheel" },
+    { id: "wave",    num: "06", title: "DexWaveField" },
+  ]},
+  { label: "UI & STATES", items: [
+    { id: "e404",    num: "07", title: "Dex404" },
+    { id: "empty",   num: "08", title: "DexEmptyState" },
+    { id: "chapter", num: "09", title: "DexChapterEnd" },
+    { id: "toast",   num: "10", title: "DexToast" },
+  ]},
+  { label: "MOBILE / APK", items: [
+    { id: "splash",  num: "11", title: "DexAppSplash" },
+  ]},
+  { label: "SYSTEM", items: [
+    { id: "tokens",  num: "12", title: "Tokens & Spec" },
+  ]},
+];
+
+const COLORWAYS = {
+  crimson: { box: "#FF3B3B", body: "#110909", eye: "#F6F2EB" },
+  dark:    { box: "#141418", body: "#F6F2EB", eye: "#0A0A0D" },
+  cream:   { box: "#F6F2EB", body: "#0A0A0D", eye: "#F6F2EB" },
+  yellow:  { box: "#FFD63B", body: "#0A0A0D", eye: "#FFD63B" },
+};
+
+function mascotSVG({ body = "#110909", eyes = "#F6F2EB", size = 64, tilt = 8, expr = "normal", eyeClass = "", earClass = "", eyeOffset = {x:0,y:0} } = {}) {
+  const rot = expr === "upsideDown" ? 180 : tilt;
+  const ey = expr === "upsideDown" ? -12 : -22;
+  const leftH = expr === "sleepy" ? 7 : 17;
+  const rightH = expr === "wink" ? 5 : expr === "sleepy" ? 7 : 17;
+  const leftY = expr === "sleepy" ? -17 : ey;
+  const rightY = expr === "wink" ? -16 : expr === "sleepy" ? -17 : ey;
+  const h = Math.round(size * 1.1);
+  return `<svg viewBox="-65 -72 130 144" width="${size}" height="${h}" aria-hidden="true">
+    <g transform="rotate(${rot})">
+      <path d="M -29 -32 L -25 -54 L -8 -38 Z" fill="${body}"/>
+      <g class="${earClass}"><path d="M 29 -32 L 25 -54 L 8 -38 Z" fill="${body}"/></g>
+      <rect x="-32" y="-42" width="64" height="88" rx="18" ry="18" fill="${body}"/>
+      <g transform="translate(${eyeOffset.x},${eyeOffset.y})">
+        <g class="${eyeClass}">
+          <rect x="-15" y="${leftY}" width="9" height="${leftH}" rx="4.5" fill="${eyes}"/>
+          <rect x="6" y="${rightY}" width="9" height="${rightH}" rx="4.5" fill="${eyes}"/>
+        </g>
+      </g>
+    </g>
+  </svg>`;
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function buildWaveSVG(stroke = "rgba(246,242,235,0.68)") {
+  let html = "";
+  for (let i = 0; i < 12; i++) {
+    const pts = [];
+    for (let x = 0; x <= 1400; x += 24) {
+      const y = 160 + Math.sin((x / 200) * Math.PI * 2) * 58 + (i * 9 - 50);
+      pts.push(`${x},${y.toFixed(1)}`);
+    }
+    html += `<polyline fill="none" stroke="${stroke}" stroke-width="1.6" points="${pts.join(" ")}"/>`;
+  }
+  for (let i = 0; i < 7; i++) {
+    const pts = [];
+    for (let x = 0; x <= 1400; x += 24) {
+      const y = 32 + Math.sin((x / 200) * Math.PI * 2 + 1.3) * 40 + i * 9;
+      pts.push(`${x},${y.toFixed(1)}`);
+    }
+    html += `<polyline fill="none" stroke="${stroke}" stroke-opacity="0.55" stroke-width="1.3" points="${pts.join(" ")}"/>`;
+  }
+  return html;
+}
+
+/* Global state */
+let currentId = "overview";
+let codeLang = "tsx";
+let stageBg = "dark"; // dark | cream | red
+
+// Per-component interactive state
+const st = {
+  mascotExpr: "normal",
+  mascotColor: "crimson",
+  mascotTrack: true,
+  loaderVariant: "peek",
+  loaderLabel: true,
+  gridSwap: false,
+  gridPreset: "dexkomik",
+  mqInvert: false,
+  mqFast: false,
+  mqText: "DEXKOMIK.WEB.ID",
+  waveColor: "red",
+  bookmarked: false,
+  splashStep: "splash", // "splash" | 1 | 2 | 3 | "done"
+  bootPhase: 0,
+  splashPicked: ["Manga", "Manhwa"],
+};
+
+let flipInterval = null;
+let flipIdx = 0;
+let splashTimers = [];
+
+function clearTimers() {
+  if (flipInterval) { clearInterval(flipInterval); flipInterval = null; }
+  splashTimers.forEach(t => clearTimeout(t));
+  splashTimers = [];
+}
+
+function getStageClass(force) {
+  const b = force || stageBg;
+  return b === "cream" ? "stage-grid-cream" : b === "red" ? "stage-grid-red" : "stage-grid-dark";
+}
+
+/* Component Definitions */
+const CODE_SNIPPETS = {
+  mascot: {
+    tsx: `import { DexMascot } from "@/components/dexui/DexMascot";
+
+<DexMascot
+  expression="normal"   // "normal" | "wink" | "sleepy" | "confused" | "upsideDown"
+  colorway="crimson"    // "crimson" | "dark" | "cream" | "yellow"
+  size={96}
+  cursorTracking={true}
+/>`,
+    html: `<div style="width:96px;height:96px;border-radius:24px;background:#FF3B3B;display:grid;place-items:center">
+  <svg viewBox="-65 -72 130 144" width="60" height="66">
+    <g transform="rotate(8)">
+      <path d="M-29-32L-25-54L-8-38Z" fill="#110909"/>
+      <path d="M29-32L25-54L8-38Z" fill="#110909"/>
+      <rect x="-32" y="-42" width="64" height="88" rx="18" fill="#110909"/>
+      <rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+      <rect x="6" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+    </g>
+  </svg>
+</div>`
+  },
+  loader: {
+    tsx: `import DexLoader from "@/components/dexui/DexLoader";
+
+// Fullscreen splash (tanpa loading bar)
+<DexLoader isLoading={loading} variant="peek" />
+
+// Inline spinner kecil
+<DexLoader variant="hop" size={40} fullscreen={false} showLabel={false} />`,
+    html: `<div class="dk-badge">
+  <svg viewBox="-65 -72 130 144" width="64" height="72">
+    <g transform="rotate(8)">
+      <path d="M-29-32L-25-54L-8-38Z" fill="#110909"/>
+      <path class="dk-ear" d="M29-32L25-54L8-38Z" fill="#110909"/>
+      <rect x="-32" y="-42" width="64" height="88" rx="18" fill="#110909"/>
+      <g class="dk-peek"><g class="dk-blink">
+        <rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+        <rect x="6" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+      </g></g>
+    </g>
+  </svg>
+</div>
+/* Lihat animasi CSS di /home/antigravity/dexui/src/components/DexLoader.tsx */`
+  },
+  grid: {
+    tsx: `import { DexKineticGrid } from "@/components/dexui/DexKineticGrid";
+
+<DexKineticGrid
+  rows={["DEXKOM ", "WEB#ID ", "MANHWA "]}
+  mascotAt={[1, 3]}
+  shuffleIntervalMs={1200}
+/>`,
+    html: `<div style="display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(3,1fr);height:260px">
+  <!-- Setiap tile: flat #FF3B3B / #F6F2EB / #0A0A0D / #B8B2AA + border 1px solid #0A0A0D -->
+  <div style="background:#FF3B3B;color:#0A0A0D;display:grid;place-items:center;font-weight:900">D</div>
+  ...
+</div>`
+  },
+  marquee: {
+    tsx: `import { DexMarquee } from "@/components/dexui/DexMarquee";
+
+<DexMarquee
+  text="DEXKOMIK.WEB.ID"
+  inverted={false}   // true: crimson bg, dark text
+  speed="normal"     // "normal" | "fast"
+/>`,
+    html: `<div style="position:relative;height:220px;overflow:hidden;background:#0A0A0D">
+  <div class="mq-top" style="color:#FF3B3B;font-size:64px;font-weight:900;white-space:nowrap">
+    DEXKOMIK.WEB.ID · DEXKOMIK.WEB.ID ·
+  </div>
+  <div class="mq-bot" style="color:#FF3B3B;font-size:64px;font-weight:900;white-space:nowrap">
+    DEXKOMIK.WEB.ID · DEXKOMIK.WEB.ID ·
+  </div>
+</div>`
+  },
+  wheel: {
+    tsx: `import { DexFeatureWheel } from "@/components/dexui/DexFeatureWheel";
+
+<DexFeatureWheel
+  items={["Explore", "Updates", "Fast Reader", "Library", "Web Novel"]}
+/>`,
+    html: `<div style="background:#FF3B3B;position:relative;height:260px;overflow:hidden">
+  <!-- Mask gradient atas-bawah + tengah kosong untuk maskot -->
+  <div style="-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28%,transparent 43%,transparent 57%,#000 72%,transparent)">
+    <div class="wheel-track">Explore / Updates / Fast Reader / Library</div>
+  </div>
+</div>`
+  },
+  wave: {
+    tsx: `import { DexWaveField } from "@/components/dexui/DexWaveField";
+
+<DexWaveField variant="red" showMascot={true} />`,
+    html: `<div style="background:#FF3B3B;position:relative;height:260px;overflow:hidden">
+  <svg viewBox="0 0 1400 320" preserveAspectRatio="none" class="anim-wave">
+    <!-- parallel sine polylines -->
+  </svg>
+</div>`
+  },
+  e404: {
+    tsx: `import { Dex404 } from "@/components/dexui/DexUIStates";
+
+<Dex404
+  message="Halaman ini nggak ketemu."
+  ctaLabel="Kembali ke Beranda"
+  onBack={() => router.push("/")}
+/>`,
+    html: `<div style="display:flex;align-items:center;gap:12px">
+  <span style="font-size:84px;font-weight:900">4</span>
+  <div style="width:76px;height:76px;border-radius:20px;background:#FF3B3B;transform:rotate(-6deg)">
+    <!-- DexMascot upsideDown + looking left/right -->
+  </div>
+  <span style="font-size:84px;font-weight:900">4</span>
+</div>`
+  },
+  empty: {
+    tsx: `import { DexEmptyState } from "@/components/dexui/DexUIStates";
+
+<DexEmptyState
+  title="Library masih kosong."
+  description="Belum ada manga atau manhwa yang disimpan."
+  actionLabel="Jelajahi Komik"
+  onAction={() => router.push("/explore")}
+/>`,
+    html: `<div style="text-align:center;max-width:340px">
+  <div style="height:88px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center">
+    <!-- DexMascot peeking up -->
+  </div>
+  <div style="height:1px;background:currentColor;opacity:.18"></div>
+  <h3>Library masih kosong.</h3>
+</div>`
+  },
+  chapter: {
+    tsx: `import { DexChapterEnd } from "@/components/dexui/DexUIStates";
+
+<DexChapterEnd
+  chapterLabel="Ch. 240 selesai"
+  nextLabel="Ch. 241 →"
+  isBookmarked={saved}
+  onBookmark={() => setSaved((s) => !s)}
+  onNext={() => goNext()}
+/>`,
+    html: `<div class="chapter-end">
+  <!-- Badge flips #1C1C24 -> #FF3B3B + mascot winks on bookmark -->
+  <button>Simpan Bookmark</button>
+  <button style="background:#FF3B3B;color:#fff">Ch. 241 →</button>
+</div>`
+  },
+  toast: {
+    tsx: `import { DexChapterToast } from "@/components/dexui/DexUIStates";
+
+<DexChapterToast
+  open={hasUpdate}
+  title="Blue Lock · Ch. 372"
+  subtitle="Baru rilis · Bahasa Indonesia"
+  onClick={() => router.push("/manga/blue-lock/372")}
+/>`,
+    html: `<div class="toast" style="position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid rgba(255,255,255,.16);background:#15151B;color:#fff">
+  <div style="width:40px;height:40px;border-radius:11px;background:#FF3B3B"><!-- DexMascot --></div>
+  <div><strong>Blue Lock · Ch. 372</strong><div>Baru rilis</div></div>
+</div>`
+  },
+  splash: {
+    tsx: `import { DexAppSplash } from "@/components/dexui";
+
+<DexAppSplash
+  version="v0.8.0"
+  onComplete={(formats) => {
+    localStorage.setItem("dex_formats", JSON.stringify(formats));
+    router.replace("/");
+  }}
+/>`,
+    html: `<!-- Static Android Splash (1080x2400 PNG) di /public/:
+  - android-splash-dark.png   (default dark theme)
+  - android-splash-cream.png  (light Neo-Swiss grid)
+  - android-splash-red.png    (bold crimson)
+  Pasang di Capacitor / Expo / res/drawable sebagai launch background,
+  lalu jalankan 3-step onboarding Neo-Swiss di WebView/Activity pertama. -->`
+  },
+};
+
+function renderSidebar() {
+  const q = (document.getElementById("nav-search")?.value || "").toLowerCase().trim();
+  const nav = document.getElementById("sidebar-nav");
+  nav.innerHTML = NAV_GROUPS.map(g => {
+    const items = g.items.filter(it => !q || it.title.toLowerCase().includes(q) || g.label.toLowerCase().includes(q));
+    if (!items.length) return "";
+    return `<div class="flex md:flex-col gap-1 shrink-0">
+      <div class="hidden md:block mono text-[10px] font-bold tracking-[0.16em] text-dim px-2.5 pb-1">${g.label}</div>
+      ${items.map(it => {
+        const active = it.id === currentId;
+        return `<button data-nav="${it.id}" class="flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-semibold cursor-pointer whitespace-nowrap text-left transition ${active ? "nav-active" : "text-muted hover:text-[var(--fg)]"}">
+          <span class="mono text-[10px] opacity-55">${it.num}</span>
+          <span>${it.title}</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+  }).join("");
+
+  nav.querySelectorAll("[data-nav]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentId = btn.dataset.nav;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+  });
+}
+
+function codePanelHtml(id) {
+  const snip = CODE_SNIPPETS[id];
+  if (!snip) return "";
+  const code = snip[codeLang];
+  return `
+    <div class="mt-6 border hairline overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-2 border-b hairline bg-sub text-xs">
+        <div class="flex items-center gap-1">
+          <button data-lang="tsx" class="ctrl-btn ${codeLang === "tsx" ? "on" : ""}">React / TSX</button>
+          <button data-lang="html" class="ctrl-btn ${codeLang === "html" ? "on" : ""}">HTML / CSS</button>
+        </div>
+        <button id="copy-code-btn" class="ctrl-btn mono">COPY</button>
+      </div>
+      <pre class="p-5 overflow-x-auto bg-code m-0"><code>${escapeHtml(code)}</code></pre>
+    </div>`;
+}
+
+function stageHeaderHtml(allowRed = false) {
+  return `<div class="flex items-center justify-between px-4 py-2 border-b hairline bg-sub">
+    <span class="mono text-[10px] font-bold tracking-[0.16em] text-dim">LIVE PREVIEW</span>
+    <div class="flex items-center gap-1">
+      <button data-sbg="dark" class="ctrl-btn mono text-[10px] ${stageBg === "dark" ? "on" : ""}">DARK</button>
+      <button data-sbg="cream" class="ctrl-btn mono text-[10px] ${stageBg === "cream" ? "on" : ""}">CREAM</button>
+      ${allowRed ? `<button data-sbg="red" class="ctrl-btn mono text-[10px] ${stageBg === "red" ? "on" : ""}">RED</button>` : ""}
+    </div>
+  </div>`;
+}
+
+function renderOverview() {
+  const cards = [
+    { id: "mascot", num: "01", name: "DexMascot", desc: "Siluet kucing miring dengan ekspresi & cursor eye-tracking." },
+    { id: "loader", num: "02", name: "DexLoader", desc: "4 animasi loading murni ikon tanpa loading bar." },
+    { id: "grid",   num: "03", name: "DexKineticGrid", desc: "Grid tipografi Swiss flat 3×7 bergaya video promo." },
+    { id: "marquee",num: "04", name: "DexMarquee", desc: "Edge-bleed scrolling banner dengan hard invert merah↔hitam." },
+    { id: "wheel",  num: "05", name: "DexFeatureWheel", desc: "Roda fitur vertikal bermask dengan jangkar maskot." },
+    { id: "wave",   num: "06", name: "DexWaveField", desc: "Garis gelombang kontur paralel SVG ringan." },
+    { id: "e404",   num: "07", name: "Dex404", desc: "Halaman 404 poster Swiss dengan maskot kebalik." },
+    { id: "empty",  num: "08", name: "DexEmptyState", desc: "Maskot ngintip dari garis rak untuk Library kosong." },
+    { id: "chapter",num: "09", name: "DexChapterEnd", desc: "Akhir chapter dengan reaksi pop & wink saat bookmark." },
+    { id: "toast",  num: "10", name: "DexToast", desc: "Notifikasi rilis chapter baru dari pojok kanan bawah." },
+    { id: "splash", num: "11", name: "DexAppSplash", desc: "Boot splash 3-cut + onboarding 3 langkah untuk APK v0.8.0." },
+  ];
+
+  return `
+    <div class="space-y-10">
+      <!-- Pure Neo-Swiss Hero -->
+      <div class="border hairline">
+        <div class="relative h-[220px] sm:h-[260px] stage-grid-cream overflow-hidden flex items-center justify-center">
+          <div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#0A0A0D]/15"></div>
+          <div class="absolute top-1/2 left-0 right-0 h-px bg-[#0A0A0D]/15"></div>
+          <div class="hidden sm:block absolute right-[calc(50%+64px)] top-1/2 -translate-y-1/2 text-5xl font-black tracking-tighter text-[#0A0A0D]">
+            Dex<span class="text-[#FF3B3B]">UI</span>
+          </div>
+          <div class="w-[88px] h-[88px] rounded-[22px] bg-[#FF3B3B] flex items-center justify-center z-10 anim-breath">
+            ${mascotSVG({ body: "#110909", eyes: "#F6F2EB", size: 54, eyeClass: "anim-blink" })}
+          </div>
+          <div class="hidden sm:flex flex-col absolute left-[calc(50%+64px)] top-1/2 -translate-y-1/2 text-xl font-bold tracking-tight leading-tight">
+            <span class="text-[#0A0A0D]">Komponen</span>
+            <span class="text-[#0A0A0D]/30">Motion</span>
+            <span class="text-[#0A0A0D]/30">Tokens</span>
+          </div>
+          <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">11 KOMPONEN</span>
+        </div>
+        <div class="grid grid-cols-4 h-2.5">
+          <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-[540px]">
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight">UI library siap pakai untuk seluruh ekosistem Dex.</h1>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Tanpa glow blob, tanpa bento slop, tanpa dependency berat. Semua komponen konsisten dengan maskot geometris &amp; gaya Neo-Swiss — tinggal klik, tes prop, lalu copy TSX atau HTML/CSS.</p>
+          </div>
+          <button data-jump="mascot" class="px-5 py-2.5 bg-[#FF3B3B] text-white text-xs font-bold tracking-wider uppercase cursor-pointer shrink-0 hover:opacity-90">
+            Mulai Jelajahi →
+          </button>
+        </div>
+      </div>
+
+      <!-- Flat index grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l hairline">
+        ${cards.map(c => `
+          <button data-jump="${c.id}" class="text-left p-5 border-r border-b hairline hover:bg-[var(--chip-bg)] transition cursor-pointer group">
+            <div class="flex items-center justify-between mono text-[11px] text-dim">
+              <span>${c.num}</span>
+              <span class="group-hover:text-[#FF3B3B] transition">OPEN →</span>
+            </div>
+            <div class="mt-2 text-base font-black tracking-tight">${c.name}</div>
+            <div class="mt-1 text-xs text-muted leading-relaxed">${c.desc}</div>
+          </button>
+        `).join("")}
+      </div>
+    </div>`;
+}
+
+function renderComponent(id) {
+  const cw = COLORWAYS[st.mascotColor];
+  let meta = { num: "01", group: "MASCOT & LOADER", title: "", desc: "" };
+  let controls = "";
+  let stageHtml = "";
+  let allowRed = false;
+
+  if (id === "mascot") {
+    meta = { num: "01", group: "MASCOT & IDENTITY", title: "DexMascot", desc: "Komponen inti seluruh DexUI — mendukung 5 ekspresi, 4 palet resmi, dan cursor eye-tracking opsional." };
+    controls = `
+      <div class="flex flex-wrap gap-1.5 items-center">
+        ${["normal","wink","sleepy","confused","upsideDown"].map(e => `<button data-expr="${e}" class="ctrl-btn ${st.mascotExpr===e?"on":""}">${e}</button>`).join("")}
+        <span class="w-px h-4 bg-[var(--line)] mx-1"></span>
+        ${Object.keys(COLORWAYS).map(k => `<button data-cw="${k}" class="ctrl-btn ${st.mascotColor===k?"on":""}">${k}</button>`).join("")}
+        <button id="toggle-track" class="ctrl-btn ml-auto ${st.mascotTrack?"on":""}">Eye Track: ${st.mascotTrack?"ON":"OFF"}</button>
+      </div>`;
+    stageHtml = `
+      <div id="mascot-track-area" class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center relative cursor-crosshair">
+        <div class="rounded-[28px] flex items-center justify-center" style="width:116px;height:116px;background:${cw.box}">
+          <div id="mascot-eye-wrap">${mascotSVG({ body: cw.body, eyes: cw.eye, size: 72, expr: st.mascotExpr, eyeClass: st.mascotExpr==="confused" ? "anim-look" : "" })}</div>
+        </div>
+        <span class="mt-4 mono text-[11px] opacity-55">${st.mascotTrack ? "GERAKKAN KURSOR UNTUK MELIRIK" : "STATIC EXPRESSION MODE"}</span>
+      </div>`;
+  } else if (id === "loader") {
+    allowRed = true;
+    meta = { num: "02", group: "MASCOT & LOADER", title: "DexLoader", desc: "Loading screen murni ikon — tanpa loading bar atau angka persen. Bisa dipakai fullscreen maupun spinner mini." };
+    controls = `
+      <div class="flex flex-wrap gap-1.5 items-center">
+        ${[["peek","Peek & Blink"],["flip","Flip Cycle"],["sleepy","Sleepy Bob"],["hop","Wiggle Hop"]].map(([k,l]) => `<button data-lv="${k}" class="ctrl-btn ${st.loaderVariant===k?"on":""}">${l}</button>`).join("")}
+        <button id="toggle-lbl" class="ctrl-btn ml-auto ${st.loaderLabel?"on":""}">Label: ${st.loaderLabel?"ON":"OFF"}</button>
+      </div>`;
+    const isRed = stageBg === "red";
+    const isCream = stageBg === "cream";
+    const boxBg = isRed ? "#110909" : "#FF3B3B";
+    let inner = "";
+    if (st.loaderVariant === "peek") {
+      inner = `<div class="anim-breath w-[104px] h-[104px] rounded-[26px] flex items-center justify-center" style="background:${boxBg}">
+        ${mascotSVG({ body: isRed ? "#F6F2EB" : "#110909", eyes: isRed ? "#110909" : "#F6F2EB", size: 64, earClass: "anim-ear", eyeClass: "anim-peek anim-blink" })}
+      </div>`;
+    } else if (st.loaderVariant === "flip") {
+      inner = `<div id="flip-loader-box" class="anim-pop w-[104px] h-[104px] rounded-[26px] bg-[#FF3B3B] flex items-center justify-center">
+        ${mascotSVG({ body: "#110909", eyes: "#F6F2EB", size: 64 })}
+      </div>`;
+    } else if (st.loaderVariant === "sleepy") {
+      inner = `<div class="anim-rock"><div class="w-[104px] h-[104px] rounded-[26px] flex items-center justify-center" style="background:${boxBg}">
+        ${mascotSVG({ body: isRed ? "#F6F2EB" : "#110909", eyes: isRed ? "#110909" : "#F6F2EB", size: 64, tilt: 6, eyeClass: "anim-lid" })}
+      </div></div>`;
+    } else {
+      const hb = isCream ? "#0A0A0D" : "#F6F2EB";
+      const he = isRed ? "#FF3B3B" : isCream ? "#F6F2EB" : "#0A0A0D";
+      inner = `<div class="flex flex-col items-center">
+        <div class="anim-hop">${mascotSVG({ body: hb, eyes: he, size: 78, earClass: "anim-ear", eyeClass: "anim-blink" })}</div>
+        <div class="anim-shadow w-14 h-2.5 rounded-full bg-black -mt-1"></div>
+      </div>`;
+    }
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center">
+      ${inner}
+      ${st.loaderLabel ? `<div class="mt-5 text-sm font-black tracking-tight">Dex<span style="color:${isRed?"#110909":"#FF3B3B"}">Komik</span></div>` : ""}
+    </div>`;
+  } else if (id === "grid") {
+    meta = { num: "03", group: "KINETIC MOTION", title: "DexKineticGrid", desc: "Grid tipografi Swiss flat 3×7 bergaya video promo. Klik Shuffle untuk membalik palet." };
+    controls = `
+      <div class="flex flex-wrap gap-1.5 items-center">
+        <button data-gp="dexkomik" class="ctrl-btn ${st.gridPreset==="dexkomik"?"on":""}">DEXKOMIK</button>
+        <button data-gp="dexui" class="ctrl-btn ${st.gridPreset==="dexui"?"on":""}">DEXUI</button>
+        <button id="shuffle-grid" class="ctrl-btn ml-auto">↻ Shuffle Palette</button>
+      </div>`;
+    const rows = st.gridPreset === "dexui" ? ["DEX UI ", "WEB#APP", "SWISS  "] : ["DEXKOM ", "WEB#ID ", "MANHWA "];
+    const pal = st.gridSwap ? ["cbgrcrb","grbbcrg","rcbgrcb"] : ["rcbcbgr","crbbgcr","bgcbcrb"];
+    const cm = { r: "bg-[#FF3B3B] text-[#0A0A0D]", c: "bg-[#F6F2EB] text-[#0A0A0D]", b: "bg-[#0A0A0D] text-[#F6F2EB]", g: "bg-[#B8B2AA] text-[#0A0A0D]" };
+    let tiles = "";
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) {
+      if (r === 1 && c === 3) {
+        tiles += `<div class="bg-[#0A0A0D] border border-[#0A0A0D] grid place-items-center">${mascotSVG({ body:"#F6F2EB", eyes:"#0A0A0D", size: 42 })}</div>`;
+      } else {
+        const ch = rows[r][c] === "#" ? "" : rows[r][c].trim();
+        tiles += `<div class="border border-[#0A0A0D]/15 grid place-items-center text-2xl sm:text-4xl font-black tracking-tight ${cm[pal[r][c]]}">${ch}</div>`;
+      }
+    }
+    stageHtml = `<div class="h-[290px] grid grid-cols-7 grid-rows-3 bg-[#F6F2EB]">${tiles}</div>`;
+  } else if (id === "marquee") {
+    meta = { num: "04", group: "KINETIC MOTION", title: "DexMarquee", desc: "Edge-bleed scrolling banner dua arah dengan jangkar maskot di tengah — tinggal invert warna di beat." };
+    controls = `
+      <div class="flex flex-wrap gap-1.5 items-center">
+        <button id="mq-invert" class="ctrl-btn ${st.mqInvert?"on":""}">Invert: ${st.mqInvert?"RED":"BLACK"}</button>
+        <button id="mq-speed" class="ctrl-btn ${st.mqFast?"on":""}">Speed: ${st.mqFast?"FAST":"NORMAL"}</button>
+        <input id="mq-input" value="${st.mqText}" class="ml-auto px-2.5 py-1 text-xs bg-transparent border hairline w-44 focus:outline-none focus:border-[#FF3B3B] mono" />
+      </div>`;
+    const bg = st.mqInvert ? "#FF3B3B" : "#0A0A0D";
+    const fg = st.mqInvert ? "#1B0606" : "#FF3B3B";
+    const mb = st.mqInvert ? "#FFFFFF" : "#F6F2EB";
+    const me = st.mqInvert ? "#FF3B3B" : "#0A0A0D";
+    const chunk = `${escapeHtml(st.mqText)} &nbsp; ${escapeHtml(st.mqText)} &nbsp; `;
+    stageHtml = `<div class="relative h-[290px] overflow-hidden flex items-center justify-center" style="background:${bg};--mq-speed:${st.mqFast?"2s":"4.2s"}">
+      <div class="anim-mq-l absolute top-2 left-0 flex whitespace-nowrap text-5xl sm:text-6xl font-black tracking-tighter leading-none" style="color:${fg}"><span>${chunk}</span><span>${chunk}</span></div>
+      <div class="anim-mq-r absolute bottom-2 left-0 flex whitespace-nowrap text-5xl sm:text-6xl font-black tracking-tighter leading-none" style="color:${fg}"><span>${chunk}</span><span>${chunk}</span></div>
+      <div class="z-10">${mascotSVG({ body: mb, eyes: me, size: 62 })}</div>
+    </div>`;
+  } else if (id === "wheel") {
+    meta = { num: "05", group: "KINETIC MOTION", title: "DexFeatureWheel", desc: "Roda teks vertikal bermask dengan ruang kosong terkunci tepat di sekitar maskot." };
+    const items = ["Explore","Updates","Fast Reader","Library","Web Novel","Explore","Updates","Fast Reader","Library","Web Novel"];
+    stageHtml = `<div class="relative h-[290px] bg-[#FF3B3B] overflow-hidden">
+      <div class="absolute inset-0" style="-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 37%,transparent 43%,transparent 57%,#000 63%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 22%,#000 37%,transparent 43%,transparent 57%,#000 63%,#000 78%,transparent 100%);">
+        <div class="anim-wheel flex flex-col items-center">
+          ${items.map(t => `<div class="h-11 flex items-center text-3xl font-semibold tracking-tight text-white">${t}</div>`).join("")}
+        </div>
+      </div>
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">${mascotSVG({ body:"#FFFFFF", eyes:"#FF3B3B", size: 50 })}</div>
+    </div>`;
+  } else if (id === "wave") {
+    meta = { num: "06", group: "KINETIC MOTION", title: "DexWaveField", desc: "Latar garis kontur sinus paralel bergerak mulus — ideal untuk transisi halaman & banner hero." };
+    controls = `<div class="flex gap-1.5">
+      ${[["red","Crimson"],["black","Black"],["cream","Cream"]].map(([k,l]) => `<button data-wc="${k}" class="ctrl-btn ${st.waveColor===k?"on":""}">${l}</button>`).join("")}
+    </div>`;
+    const wbg = st.waveColor==="black" ? "#0A0A0D" : st.waveColor==="cream" ? "#F6F2EB" : "#FF3B3B";
+    const wst = st.waveColor==="cream" ? "rgba(10,10,13,0.45)" : st.waveColor==="black" ? "rgba(255,59,59,0.58)" : "rgba(246,242,235,0.68)";
+    const mb = st.waveColor==="black" ? "#F6F2EB" : "#0A0A0D";
+    const me = st.waveColor==="cream" ? "#F6F2EB" : "#FF3B3B";
+    stageHtml = `<div class="relative h-[290px] overflow-hidden flex items-center justify-center" style="background:${wbg}">
+      <svg class="anim-wave absolute inset-y-0 left-0 h-full w-[140%]" viewBox="0 0 1400 320" preserveAspectRatio="none">${buildWaveSVG(wst)}</svg>
+      <div class="z-10">${mascotSVG({ body: mb, eyes: me, size: 58 })}</div>
+    </div>`;
+  } else if (id === "e404") {
+    meta = { num: "07", group: "UI & STATES", title: "Dex404", desc: "Poster 404 Neo-Swiss dengan maskot kebalik lirik kanan-kiri." };
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-6 text-center">
+      <div class="flex items-center gap-3 select-none">
+        <span class="text-7xl sm:text-8xl font-black tracking-tighter leading-none">4</span>
+        <div class="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-[22px] bg-[#FF3B3B] -rotate-6 flex items-center justify-center">
+          ${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 50, expr:"upsideDown", eyeClass:"anim-look" })}
+        </div>
+        <span class="text-7xl sm:text-8xl font-black tracking-tighter leading-none">4</span>
+      </div>
+      <p class="mt-4 text-sm font-semibold opacity-70">Halaman ini nggak ketemu.</p>
+      <button class="mt-4 px-5 py-2 bg-[#FF3B3B] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">Kembali →</button>
+    </div>`;
+  } else if (id === "empty") {
+    meta = { num: "08", group: "UI & STATES", title: "DexEmptyState", desc: "Maskot ngintip dari balik garis tipis — cocok untuk Library, History, atau hasil pencarian kosong." };
+    const eb = stageBg === "cream" ? "#0A0A0D" : "#F6F2EB";
+    const ee = stageBg === "cream" ? "#F6F2EB" : "#0A0A0D";
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-6 text-center">
+      <div class="w-full max-w-[320px] h-24 overflow-hidden flex items-end justify-center">
+        <div class="anim-peek-up -mb-6">${mascotSVG({ body: eb, eyes: ee, size: 78, tilt: 6, eyeClass: "anim-look" })}</div>
+      </div>
+      <div class="w-full max-w-[320px] h-px bg-current opacity-20"></div>
+      <p class="mt-5 text-base font-black tracking-tight">Library masih kosong.</p>
+      <p class="mt-1 text-xs opacity-60">Belum ada komik yang disimpan.</p>
+    </div>`;
+  } else if (id === "chapter") {
+    meta = { num: "09", group: "UI & STATES", title: "DexChapterEnd", desc: "Penutup chapter reader dengan animasi wink & pop warna saat bookmark diklik." };
+    const box = st.bookmarked ? "#FF3B3B" : (stageBg === "cream" ? "#E2DCD1" : "#1B1B22");
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-6 text-center">
+      <div id="ch-box" class="w-[74px] h-[74px] rounded-[20px] flex items-center justify-center transition-colors ${st.bookmarked?"anim-pop":""}" style="background:${box}">
+        ${mascotSVG({ body: st.bookmarked?"#110909":"#F6F2EB", eyes: st.bookmarked?"#F6F2EB":"#0A0A0D", size: 44, expr: st.bookmarked?"wink":"normal" })}
+      </div>
+      <span class="mt-4 mono text-[11px] tracking-[0.16em] opacity-50">CH. 240 SELESAI</span>
+      <p class="mt-1 text-lg font-black tracking-tight">Lanjut baca chapter berikutnya?</p>
+      <div class="mt-4 flex gap-2">
+        <button id="ch-bm" class="px-4 py-2 text-xs font-bold border border-current/25 cursor-pointer" style="${st.bookmarked?"background:#FF3B3B;border-color:#FF3B3B;color:#fff":""}">${st.bookmarked?"Tersimpan ✓":"Simpan Bookmark"}</button>
+        <button class="px-5 py-2 bg-[#FF3B3B] text-white text-xs font-bold cursor-pointer">Ch. 241 →</button>
+      </div>
+    </div>`;
+  } else if (id === "toast") {
+    meta = { num: "10", group: "UI & STATES", title: "DexToast", desc: "Notifikasi rilis chapter baru dari pojok kanan bawah." };
+    stageHtml = `<div class="relative h-[290px] ${getStageClass()} flex flex-col items-center justify-center overflow-hidden">
+      <button id="fire-toast" class="px-5 py-2.5 bg-[#FF3B3B] text-white text-xs font-bold uppercase tracking-wider cursor-pointer">Munculkan Toast</button>
+      <div id="demo-toast" class="toast-el show absolute right-5 bottom-5 flex items-center gap-3 pl-2 pr-4 py-2 border border-white/15 bg-[#121218] text-white">
+        <div class="w-10 h-10 rounded-[11px] bg-[#FF3B3B] grid place-items-center shrink-0">${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 25 })}</div>
+        <div class="text-left leading-tight">
+          <div class="text-xs font-extrabold">Blue Lock · Ch. 372</div>
+          <div class="text-[11px] text-white/55">Baru rilis · ID</div>
+        </div>
+        <span class="w-2 h-2 rounded-full bg-[#FF3B3B] ml-1"></span>
+      </div>
+    </div>`;
+  } else if (id === "splash") {
+    meta = { num: "11", group: "MOBILE / APK", title: "DexAppSplash", desc: "Boot splash 3-cut (~1.9s) yang langsung masuk ke onboarding 3 langkah khusus APK DexKomik v0.8.0. Klik tiap step atau Replay Splash!" };
+    controls = `
+      <div class="flex flex-wrap gap-1.5 items-center">
+        ${[["splash","Boot Splash"],[1,"Slide 01"],[2,"Slide 02"],[3,"Slide 03"],["done","Done"]].map(([k,l]) => `<button data-sp="${k}" class="ctrl-btn ${String(st.splashStep)===String(k)?"on":""}">${l}</button>`).join("")}
+        <button id="replay-splash" class="ctrl-btn ml-auto">↻ Replay Splash</button>
+      </div>`;
+
+    let screen = "";
+    if (st.splashStep === "splash") {
+      if (st.bootPhase === 0) {
+        screen = `<div class="absolute inset-0 stage-grid-cream flex flex-col items-center justify-center">
+          <div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#0A0A0D]/15"></div>
+          <div class="absolute top-1/2 left-0 right-0 h-px bg-[#0A0A0D]/15"></div>
+          <div class="w-[74px] h-[74px] rounded-[19px] bg-[#FF3B3B] grid place-items-center z-10 anim-pop">${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 46 })}</div>
+          <span class="absolute bottom-7 mono text-[10px] font-bold tracking-[0.2em] text-[#0A0A0D]/45">DEXKOMIK.WEB.ID</span>
+        </div>`;
+      } else if (st.bootPhase === 1) {
+        screen = `<div class="absolute inset-0 bg-[#FF3B3B] flex items-center justify-center">
+          <div class="anim-pop">${mascotSVG({ body:"#FFFFFF", eyes:"#FF3B3B", size: 62, tilt: -6, eyeClass:"anim-blink" })}</div>
+        </div>`;
+      } else {
+        screen = `<div class="absolute inset-0 bg-[#0A0A0D] text-[#F6F2EB] flex flex-col items-center justify-center">
+          <div class="w-[72px] h-[72px] rounded-[18px] bg-[#FF3B3B] grid place-items-center anim-pop">${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 44 })}</div>
+          <div class="mt-5 text-3xl font-black tracking-tighter leading-none">Dex<span class="text-[#FF3B3B]">Komik</span></div>
+          <span class="mt-2 mono text-[10px] tracking-[0.22em] text-white/45">ANDROID · V0.8.0</span>
+        </div>`;
+      }
+    } else if (st.splashStep === 1) {
+      screen = `<div class="absolute inset-0 bg-[#F6F2EB] text-[#0A0A0D] p-5 flex flex-col justify-between">
+        <div class="flex justify-between mono text-[10px] font-bold tracking-[0.16em]"><span>01 / 03</span><button data-sp="3" class="opacity-45 hover:opacity-100 cursor-pointer">LEWATI</button></div>
+        <div>
+          <div class="w-14 h-14 rounded-[15px] bg-[#FF3B3B] grid place-items-center mb-6">${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 34, eyeClass:"anim-blink" })}</div>
+          <div class="text-[28px] font-black tracking-tighter leading-[0.98]">Baca cepat,<br/>bersih, ringan.</div>
+          <p class="mt-3 text-xs font-medium text-[#0A0A0D]/65 leading-relaxed">Manga, manhwa, manhua, dan web novel dalam satu reader.</p>
+        </div>
+        <div class="space-y-3.5">
+          <div class="grid grid-cols-3 gap-1 h-1"><div class="bg-[#0A0A0D]"></div><div class="bg-[#0A0A0D]/15"></div><div class="bg-[#0A0A0D]/15"></div></div>
+          <button data-sp="2" class="w-full py-3 bg-[#0A0A0D] text-[#F6F2EB] text-[11px] font-black uppercase tracking-[0.16em] cursor-pointer">Lanjut →</button>
+        </div>
+      </div>`;
+    } else if (st.splashStep === 2) {
+      screen = `<div class="absolute inset-0 bg-[#FF3B3B] text-white p-5 flex flex-col justify-between overflow-hidden">
+        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 280 520" preserveAspectRatio="none">
+          ${[0,12,24,36,48,60].map(d => `<path d="M-20 ${90+d} C 80 ${20+d}, 180 ${190+d}, 300 ${110+d}" fill="none" stroke="#F6F2EB" stroke-width="1.4"/>`).join("")}
+        </svg>
+        <div class="relative z-10 flex justify-between mono text-[10px] font-bold tracking-[0.16em]"><span>02 / 03</span><button data-sp="3" class="opacity-70 hover:opacity-100 cursor-pointer">LEWATI</button></div>
+        <div class="relative z-10">
+          <div class="w-14 h-14 rounded-[15px] bg-[#0A0A0D] grid place-items-center mb-6">${mascotSVG({ body:"#F6F2EB", eyes:"#0A0A0D", size: 34 })}</div>
+          <div class="text-[28px] font-black tracking-tighter leading-[0.98]">Lanjut dari<br/>halaman terakhir.</div>
+          <p class="mt-3 text-xs font-medium text-white/80 leading-relaxed">Progres baca &amp; bookmark tersinkron antara web dan APK.</p>
+        </div>
+        <div class="relative z-10 space-y-3.5">
+          <div class="grid grid-cols-3 gap-1 h-1"><div class="bg-white"></div><div class="bg-white"></div><div class="bg-white/30"></div></div>
+          <div class="grid grid-cols-[48px_1fr] gap-1.5">
+            <button data-sp="1" class="py-3 border border-white/40 text-white text-xs font-bold cursor-pointer">←</button>
+            <button data-sp="3" class="py-3 bg-[#0A0A0D] text-white text-[11px] font-black uppercase tracking-[0.16em] cursor-pointer">Lanjut →</button>
+          </div>
+        </div>
+      </div>`;
+    } else if (st.splashStep === 3) {
+      const fmts = ["Manga","Manhwa","Manhua","Web Novel","Light Novel","Buku"];
+      screen = `<div class="absolute inset-0 bg-[#0A0A0D] text-[#F6F2EB] p-5 flex flex-col justify-between">
+        <div class="flex justify-between mono text-[10px] font-bold tracking-[0.16em] text-white/55"><span>03 / 03</span><span>${st.splashPicked.length} DIPILIH</span></div>
+        <div>
+          <div class="text-[25px] font-black tracking-tighter leading-[1.02]">Atur katalog<br/>pertamamu.</div>
+          <div class="mt-5 grid grid-cols-2 border-t border-l border-white/15">
+            ${fmts.map(f => {
+              const on = st.splashPicked.includes(f);
+              return `<button data-fmt="${f}" class="py-3.5 px-2.5 border-r border-b border-white/15 text-left text-[11px] font-black flex justify-between items-center cursor-pointer ${on?"bg-[#FF3B3B] text-[#0A0A0D]":"text-white/80 hover:bg-white/5"}"><span>${f}</span><span class="mono">${on?"✓":"+"}</span></button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="space-y-3.5">
+          <div class="grid grid-cols-3 gap-1 h-1"><div class="bg-[#FF3B3B]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#FF3B3B]"></div></div>
+          <div class="grid grid-cols-[48px_1fr] gap-1.5">
+            <button data-sp="2" class="py-3 border border-white/25 text-white text-xs font-bold cursor-pointer">←</button>
+            <button data-sp="done" class="py-3 bg-[#FFD63B] text-[#0A0A0D] text-[11px] font-black uppercase tracking-[0.16em] cursor-pointer">Mulai Baca →</button>
+          </div>
+        </div>
+      </div>`;
+    } else {
+      screen = `<div class="absolute inset-0 bg-[#0A0A0D] text-[#F6F2EB] p-5 flex flex-col items-center justify-center text-center">
+        <div class="w-[74px] h-[74px] rounded-[19px] bg-[#FF3B3B] grid place-items-center anim-pop">${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 46, expr:"wink" })}</div>
+        <div class="mt-5 text-2xl font-black tracking-tight">Siap baca!</div>
+        <p class="mt-2 mono text-[10px] tracking-wider text-white/50">${(st.splashPicked.length?st.splashPicked:["Manga"]).join(" · ").toUpperCase()}</p>
+        <button data-sp="splash" class="mt-6 px-4 py-2 border border-white/25 text-[11px] font-bold uppercase tracking-wider cursor-pointer hover:border-[#FF3B3B]">↻ Replay</button>
+      </div>`;
+    }
+
+    stageHtml = `<div class="py-8 px-4 ${getStageClass()} flex flex-col md:flex-row items-center justify-center gap-8">
+      <!-- Minimal flat phone viewport (9:19.5) -->
+      <div class="relative w-[268px] h-[536px] rounded-[34px] border-[2px] border-white/25 bg-[#0A0A0D] overflow-hidden shrink-0">
+        ${screen}
+      </div>
+      <!-- Static PNG quick reference -->
+      <div class="max-w-[260px] space-y-3 text-xs">
+        <div class="mono text-[10px] font-bold tracking-[0.16em] opacity-55">STATIC SPLASH EXPORTS · 1080×2400</div>
+        <div class="space-y-2">
+          <div class="px-3 py-2 border border-current/15 flex justify-between mono"><span>android-splash-dark.png</span><span class="text-[#FF3B3B]">9:20</span></div>
+          <div class="px-3 py-2 border border-current/15 flex justify-between mono"><span>android-splash-cream.png</span><span class="text-[#FF3B3B]">9:20</span></div>
+          <div class="px-3 py-2 border border-current/15 flex justify-between mono"><span>android-splash-red.png</span><span class="text-[#FF3B3B]">9:20</span></div>
+        </div>
+        <p class="opacity-60 leading-relaxed pt-1">File PNG sudah tersedia di <span class="mono">public/</span> — siap pasang untuk Capacitor, Expo, atau Android <span class="mono">res/drawable</span>.</p>
+      </div>
+    </div>`;
+  }
+
+  return `
+    <div>
+      <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">${meta.num} / ${meta.group}</div>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">${meta.title}</h1>
+      <p class="mt-2 text-sm text-muted max-w-[600px] leading-relaxed">${meta.desc}</p>
+
+      <div class="mt-6 border hairline overflow-hidden">
+        ${stageHeaderHtml(allowRed)}
+        ${stageHtml}
+        ${controls ? `<div class="px-4 py-3 border-t hairline bg-sub">${controls}</div>` : ""}
+      </div>
+
+      ${codePanelHtml(id)}
+    </div>`;
+}
+
+function renderTokens() {
+  const palette = [
+    { name: "VOID BLACK", hex: "#0A0A0D", role: "Canvas gelap utama" },
+    { name: "WARM CREAM", hex: "#F6F2EB", role: "Canvas terang & OG card" },
+    { name: "CRIMSON",    hex: "#FF3B3B", role: "Aksen utama DexKomik" },
+    { name: "WRAPPED",    hex: "#FFD63B", role: "Highlight Wrapped & notif" },
+    { name: "WARM GRAY",  hex: "#B8B2AA", role: "Tile sekunder & hairline" },
+  ];
+  return `
+    <div class="space-y-10">
+      <div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">12 / SYSTEM</div>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
+        <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-5 border-t border-l hairline">
+        ${palette.map(p => `
+          <button data-hex="${p.hex}" class="text-left border-r border-b hairline cursor-pointer group">
+            <div class="h-24 w-full" style="background:${p.hex}"></div>
+            <div class="p-3">
+              <div class="mono text-[11px] font-bold flex justify-between"><span>${p.hex}</span><span class="opacity-0 group-hover:opacity-100 text-[#FF3B3B]">COPY</span></div>
+              <div class="mt-1 text-xs font-extrabold">${p.name}</div>
+              <div class="text-[11px] text-muted mt-0.5">${p.role}</div>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="border hairline divide-y hairline">
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="mono text-xs text-dim">DISPLAY</span>
+          <span class="text-3xl font-black tracking-[-0.045em]">Dex<span class="text-[#FF3B3B]">Komik</span> · Inter Black</span>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="mono text-xs text-dim">MONO HUD</span>
+          <span class="mono text-sm tracking-[0.16em]">01 / 1,248 · DEXKOMIK.WEB.ID</span>
+        </div>
+        <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="mono text-xs text-dim">RULES</span>
+          <span class="text-xs font-semibold text-muted">Flat fills · 1px hairline · Zero glow blob · Locked mascot anchor</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+function wireEvents() {
+  const c = document.getElementById("content");
+
+  c.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => {
+    currentId = el.dataset.jump;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }));
+
+  c.querySelectorAll("[data-sbg]").forEach(el => el.addEventListener("click", () => {
+    stageBg = el.dataset.sbg;
+    renderAll();
+  }));
+
+  c.querySelectorAll("[data-lang]").forEach(el => el.addEventListener("click", () => {
+    codeLang = el.dataset.lang;
+    renderAll();
+  }));
+
+  const copyBtn = document.getElementById("copy-code-btn");
+  if (copyBtn && CODE_SNIPPETS[currentId]) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CODE_SNIPPETS[currentId][codeLang]);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = CODE_SNIPPETS[currentId][codeLang];
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      copyBtn.textContent = "COPIED ✓";
+      setTimeout(() => { copyBtn.textContent = "COPY"; }, 1200);
+    });
+  }
+
+  // Mascot controls & tracking
+  c.querySelectorAll("[data-expr]").forEach(el => el.addEventListener("click", () => { st.mascotExpr = el.dataset.expr; renderAll(); }));
+  c.querySelectorAll("[data-cw]").forEach(el => el.addEventListener("click", () => { st.mascotColor = el.dataset.cw; renderAll(); }));
+  const trackToggle = document.getElementById("toggle-track");
+  if (trackToggle) trackToggle.addEventListener("click", () => { st.mascotTrack = !st.mascotTrack; renderAll(); });
+
+  const trackArea = document.getElementById("mascot-track-area");
+  if (trackArea && st.mascotTrack) {
+    trackArea.addEventListener("pointermove", (e) => {
+      const r = trackArea.getBoundingClientRect();
+      const dx = Math.max(-7, Math.min(7, ((e.clientX - r.left) / r.width - 0.5) * 16));
+      const dy = Math.max(-5, Math.min(5, ((e.clientY - r.top) / r.height - 0.5) * 12));
+      const wrap = document.getElementById("mascot-eye-wrap");
+      const cw = COLORWAYS[st.mascotColor];
+      if (wrap) wrap.innerHTML = mascotSVG({ body: cw.body, eyes: cw.eye, size: 72, expr: st.mascotExpr, eyeOffset: { x: dx, y: dy } });
+    });
+  }
+
+  // Loader controls
+  c.querySelectorAll("[data-lv]").forEach(el => el.addEventListener("click", () => { st.loaderVariant = el.dataset.lv; renderAll(); }));
+  const lblToggle = document.getElementById("toggle-lbl");
+  if (lblToggle) lblToggle.addEventListener("click", () => { st.loaderLabel = !st.loaderLabel; renderAll(); });
+  if (currentId === "loader" && st.loaderVariant === "flip") {
+    const states = [
+      { box: "#FF3B3B", body: "#110909", eye: "#F6F2EB", expr: "normal", tilt: 8 },
+      { box: "#141418", body: "#F6F2EB", eye: "#0A0A0D", expr: "wink",   tilt: -8 },
+      { box: "#F6F2EB", body: "#FF3B3B", eye: "#110909", expr: "normal", tilt: 8 },
+    ];
+    flipInterval = setInterval(() => {
+      flipIdx = (flipIdx + 1) % states.length;
+      const box = document.getElementById("flip-loader-box");
+      if (!box) return;
+      const s = states[flipIdx];
+      box.style.background = s.box;
+      box.innerHTML = mascotSVG({ body: s.body, eyes: s.eye, size: 64, expr: s.expr, tilt: s.tilt });
+      box.classList.remove("anim-pop"); void box.offsetWidth; box.classList.add("anim-pop");
+    }, 620);
+  }
+
+  // Grid controls
+  c.querySelectorAll("[data-gp]").forEach(el => el.addEventListener("click", () => { st.gridPreset = el.dataset.gp; renderAll(); }));
+  const shuf = document.getElementById("shuffle-grid");
+  if (shuf) shuf.addEventListener("click", () => { st.gridSwap = !st.gridSwap; renderAll(); });
+
+  // Marquee controls
+  const mqInv = document.getElementById("mq-invert");
+  if (mqInv) mqInv.addEventListener("click", () => { st.mqInvert = !st.mqInvert; renderAll(); });
+  const mqSpd = document.getElementById("mq-speed");
+  if (mqSpd) mqSpd.addEventListener("click", () => { st.mqFast = !st.mqFast; renderAll(); });
+  const mqIn = document.getElementById("mq-input");
+  if (mqIn) mqIn.addEventListener("change", () => { st.mqText = mqIn.value.toUpperCase() || "DEXUI"; renderAll(); });
+
+  // Wave controls
+  c.querySelectorAll("[data-wc]").forEach(el => el.addEventListener("click", () => { st.waveColor = el.dataset.wc; renderAll(); }));
+
+  // Chapter end
+  const chBm = document.getElementById("ch-bm");
+  if (chBm) chBm.addEventListener("click", () => { st.bookmarked = !st.bookmarked; renderAll(); });
+
+  // Toast
+  const ft = document.getElementById("fire-toast");
+  if (ft) ft.addEventListener("click", () => {
+    const t = document.getElementById("demo-toast");
+    t.classList.remove("show");
+    setTimeout(() => t.classList.add("show"), 80);
+  });
+
+  // App Splash & Onboarding simulator
+  if (currentId === "splash") {
+    c.querySelectorAll("[data-sp]").forEach(btn => btn.addEventListener("click", () => {
+      const raw = btn.dataset.sp;
+      st.splashStep = (raw === "1" || raw === "2" || raw === "3") ? Number(raw) : raw;
+      if (st.splashStep === "splash") st.bootPhase = 0;
+      renderAll();
+    }));
+    const rsp = document.getElementById("replay-splash");
+    if (rsp) rsp.addEventListener("click", () => {
+      st.splashStep = "splash";
+      st.bootPhase = 0;
+      renderAll();
+    });
+    c.querySelectorAll("[data-fmt]").forEach(btn => btn.addEventListener("click", () => {
+      const f = btn.dataset.fmt;
+      st.splashPicked = st.splashPicked.includes(f)
+        ? st.splashPicked.filter(x => x !== f)
+        : [...st.splashPicked, f];
+      renderAll();
+    }));
+    if (st.splashStep === "splash" && st.bootPhase === 0) {
+      splashTimers.push(setTimeout(() => { st.bootPhase = 1; renderAll(); }, 650));
+      splashTimers.push(setTimeout(() => { st.bootPhase = 2; renderAll(); }, 1250));
+      splashTimers.push(setTimeout(() => { st.splashStep = 1; renderAll(); }, 1950));
+    } else if (st.splashStep === "splash" && st.bootPhase === 1) {
+      splashTimers.push(setTimeout(() => { st.bootPhase = 2; renderAll(); }, 600));
+      splashTimers.push(setTimeout(() => { st.splashStep = 1; renderAll(); }, 1300));
+    } else if (st.splashStep === "splash" && st.bootPhase === 2) {
+      splashTimers.push(setTimeout(() => { st.splashStep = 1; renderAll(); }, 700));
+    }
+  }
+
+  // Token copy
+  c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {
+    const hex = btn.dataset.hex;
+    try { await navigator.clipboard.writeText(hex); } catch {}
+    const tag = btn.querySelector(".mono span:last-child");
+    if (tag) { tag.textContent = "COPIED"; tag.style.opacity = "1"; setTimeout(() => { tag.textContent = "COPY"; tag.style.opacity = ""; }, 1000); }
+  }));
+}
+
+function renderAll() {
+  clearTimers();
+  renderSidebar();
+  const content = document.getElementById("content");
+  if (currentId === "overview") content.innerHTML = renderOverview();
+  else if (currentId === "tokens") content.innerHTML = renderTokens();
+  else content.innerHTML = renderComponent(currentId);
+  wireEvents();
+}
+
+document.getElementById("go-home").addEventListener("click", () => { currentId = "overview"; renderAll(); });
+document.getElementById("nav-search").addEventListener("input", renderSidebar);
+document.getElementById("theme-btn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "cream" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "CREAM" : "DARK";
+});
+
+renderAll();
+</script>
+</body>
+</html>

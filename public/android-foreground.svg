@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432">
+  <!-- Android adaptive icon safe zone (center 264x264 of 432x432) -->
+  <g transform="translate(216 220) scale(2.15) rotate(8)">
+    <path d="M -29 -32 L -25 -54 L -8 -38 Z" fill="#110909"/>
+    <path d="M 29 -32 L 25 -54 L 8 -38 Z" fill="#110909"/>
+    <rect x="-32" y="-42" width="64" height="88" rx="18" ry="18" fill="#110909"/>
+    <rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+    <rect x="6" y="-22" width="9" height="17" rx="4.5" fill="#F6F2EB"/>
+  </g>
+</svg>
