@@ -4,6 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>DexUI — Neo-Swiss Kinetic Component Library</title>
+<meta name="description" content="Neo-Swiss Kinetic UI library, APK onboarding splash, & brand kit untuk ekosistem Dex." />
+<meta name="theme-color" content="#FF3B3B" />
+<link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+<link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
+<link rel="manifest" href="./public/site.webmanifest" />
+<meta property="og:title" content="DexUI — Neo-Swiss Kinetic Component Library" />
+<meta property="og:description" content="15 komponen animasi, APK onboarding splash, dan brand kit untuk ekosistem Dex." />
+<meta property="og:image" content="./public/og-image.png" />
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
   /* Theme palette driven by data-theme (pure Neo-Swiss, zero gradients, zero shadows) */
@@ -221,7 +229,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.1</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.2</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -250,7 +258,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (11 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (15 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -273,8 +281,14 @@ const NAV_GROUPS = [
   { label: "MOBILE / APK", items: [
     { id: "splash",  num: "11", title: "DexAppSplash" },
   ]},
+  { label: "INTERACTIVE & NAV", items: [
+    { id: "cmd",     num: "12", title: "DexCommandPalette" },
+    { id: "dock",    num: "13", title: "DexDock" },
+    { id: "tabs",    num: "14", title: "DexToggleTabs" },
+    { id: "reader",  num: "15", title: "DexReaderHUD" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "12", title: "Tokens & Spec" },
+    { id: "tokens",  num: "16", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -355,6 +369,13 @@ const st = {
   splashStep: "splash", // "splash" | 1 | 2 | 3 | "done"
   bootPhase: 0,
   splashPicked: ["Manga", "Manhwa"],
+  cmdQuery: "",
+  cmdIdx: 0,
+  dockActive: "komik",
+  dockLast: "DexKomik",
+  tabFormat: "All",
+  tabLang: "ID",
+  readerCh: 240,
 };
 
 let flipInterval = null;
@@ -552,6 +573,50 @@ const CODE_SNIPPETS = {
   Pasang di Capacitor / Expo / res/drawable sebagai launch background,
   lalu jalankan 3-step onboarding Neo-Swiss di WebView/Activity pertama. -->`
   },
+  cmd: {
+    tsx: `import { DexCommandPalette } from "@/components/dexui";
+
+<DexCommandPalette
+  open={open}
+  onSelect={(item) => router.push("/" + item.id)}
+  onClose={() => setOpen(false)}
+/>`,
+    html: `<div style="max-width:460px;background:#0A0A0D;border:1px solid rgba(255,255,255,.15)">
+  <!-- Input + keyboard arrow nav (lihat src/components/DexInteractive.tsx) -->
+</div>`
+  },
+  dock: {
+    tsx: `import { DexDock } from "@/components/dexui";
+
+<DexDock onSelect={(item) => console.log("Open:", item.label)} />`,
+    html: `<div style="display:inline-flex;align-items:flex-end;gap:10px;padding:10px 14px;border-radius:22px;background:#0F0F14;border:1px solid rgba(255,255,255,.15)">
+  <!-- Magnetic scale on hover: dist 0 -> 1.24, dist 1 -> 1.1 -->
+</div>`
+  },
+  tabs: {
+    tsx: `import { DexToggleTabs } from "@/components/dexui";
+
+<DexToggleTabs
+  options={["All", "Manga", "Manhwa", "Manhua"] as const}
+  value={format}
+  onChange={setFormat}
+  variant="dark" // atau "cream"
+/>`,
+    html: `<div style="position:relative;display:inline-grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.2);padding:4px">
+  <span style="position:absolute;top:4px;bottom:4px;left:4px;width:calc(25% - 2px);background:#FF3B3B;transition:transform .2s"></span>
+  <!-- Buttons z-index:10 -->
+</div>`
+  },
+  reader: {
+    tsx: `import { DexReaderHUD } from "@/components/dexui";
+
+<DexReaderHUD
+  chapter={240}
+  onPrev={() => goChapter(239)}
+  onNext={() => goChapter(241)}
+/>`,
+    html: `<!-- Hairline 3px progress bar + peeking Back-to-Top DexMascot FAB saat scroll > 25% -->`
+  },
 };
 
 function renderSidebar() {
@@ -622,6 +687,10 @@ function renderOverview() {
     { id: "chapter",num: "09", name: "DexChapterEnd", desc: "Akhir chapter dengan reaksi pop & wink saat bookmark." },
     { id: "toast",  num: "10", name: "DexToast", desc: "Notifikasi rilis chapter baru dari pojok kanan bawah." },
     { id: "splash", num: "11", name: "DexAppSplash", desc: "Boot splash 3-cut + onboarding 3 langkah untuk APK v0.8.0." },
+    { id: "cmd",    num: "12", name: "DexCommandPalette", desc: "Command switcher ⌘K dengan pencarian & navigasi panah." },
+    { id: "dock",   num: "13", name: "DexDock", desc: "Floating ecosystem dock dengan magnetic hover zoom." },
+    { id: "tabs",   num: "14", name: "DexToggleTabs", desc: "Segmented filter tabs dengan indikator blok merah geser." },
+    { id: "reader", num: "15", name: "DexReaderHUD", desc: "Progress baca tipis + tombol Back-to-Top maskot mengintip." },
   ];
 
   return `
@@ -643,7 +712,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">11 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">15 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -955,6 +1024,102 @@ function renderComponent(id) {
         <p class="opacity-60 leading-relaxed pt-1">File PNG sudah tersedia di <span class="mono">public/</span> — siap pasang untuk Capacitor, Expo, atau Android <span class="mono">res/drawable</span>.</p>
       </div>
     </div>`;
+  } else if (id === "cmd") {
+    meta = { num: "12", group: "INTERACTIVE & NAV", title: "DexCommandPalette", desc: "Spotlight / Command switcher (⌘K) terinspirasi Scene 5 video promo. Coba ketik filter atau pakai panah ↑ / ↓." };
+    const allItems = [
+      { id: "dexkomik", label: "DexKomik", subtitle: "dexkomik.web.id", tag: "OPEN ↵", accent: "#FF3B3B" },
+      { id: "wrapped",  label: "Wrapped 2026", subtitle: "Setahun baca di DexKomik", accent: "#FFD63B" },
+      { id: "anime",    label: "DexAnime", subtitle: "Streaming anime · Beta", accent: "#A855F7" },
+      { id: "novel",    label: "Web Novel", subtitle: "Light Novel & Buku", accent: "#0EA5E9" },
+      { id: "discord",  label: "Discord", subtitle: "Komunitas & notif update", accent: "#5865F2" },
+    ];
+    const q = st.cmdQuery.trim().toLowerCase();
+    const list = q ? allItems.filter(x => x.label.toLowerCase().includes(q) || x.subtitle.toLowerCase().includes(q)) : allItems;
+    const safeIdx = list.length ? Math.min(st.cmdIdx, list.length - 1) : 0;
+    stageHtml = `<div class="py-8 px-4 ${getStageClass()} flex flex-col items-center justify-center">
+      <div class="w-full max-w-[440px] bg-[#0A0A0D] text-[#F6F2EB] border border-white/15 overflow-hidden">
+        <div class="flex items-center gap-3 px-4 py-3 border-b border-white/15">
+          <span class="mono text-[11px] font-bold tracking-widest text-[#FF3B3B]">⌘K</span>
+          <input id="cmd-input" value="${escapeHtml(st.cmdQuery)}" placeholder="Cari halaman atau fitur Dex..." class="flex-1 bg-transparent text-sm focus:outline-none placeholder:text-white/35" />
+          <span class="mono text-[10px] px-1.5 py-0.5 border border-white/20 text-white/45">ESC</span>
+        </div>
+        <div id="cmd-list" class="divide-y divide-white/10">
+          ${list.length === 0 ? `<div class="py-7 text-center mono text-xs text-white/40">TIDAK DITEMUKAN</div>` : list.map((it, idx) => {
+            const on = idx === safeIdx;
+            return `<button data-cmd-idx="${idx}" class="w-full flex items-center gap-3 px-4 py-2.5 text-left transition cursor-pointer ${on?"bg-white/10":"hover:bg-white/5"}">
+              <span class="w-9 h-9 rounded-[10px] grid place-items-center shrink-0" style="background:${it.accent}">${mascotSVG({ body: it.accent==="#FFD63B"?"#0A0A0D":"#110909", eyes: it.accent==="#FFD63B"?"#FFD63B":"#F6F2EB", size: 22 })}</span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-sm font-extrabold truncate">${it.label}</span>
+                <span class="block text-xs text-white/50 truncate">${it.subtitle}</span>
+              </span>
+              ${on ? `<span class="mono text-[10px] font-bold px-2 py-0.5 border border-[#FF3B3B]/60 text-[#FF7D7D]">${it.tag || "↵"}</span>` : ""}
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
+  } else if (id === "dock") {
+    meta = { num: "13", group: "INTERACTIVE & NAV", title: "DexDock", desc: "Floating ecosystem dock (Scene 4) dengan efek magnetic magnification saat hover & indikator aplikasi aktif." };
+    const dockItems = [
+      { id: "home",    label: "Home",     color: "#1E1E26", short: "HM" },
+      { id: "wrapped", label: "Wrapped",  color: "#FFD63B", short: "26" },
+      { id: "discord", label: "Discord",  color: "#5865F2", short: "DC" },
+      { id: "komik",   label: "DexKomik", color: "#FF3B3B", short: "DK", mascot: true },
+      { id: "anime",   label: "Anime",    color: "#7C3AED", short: "AN" },
+      { id: "novel",   label: "Novel",    color: "#0284C7", short: "NV" },
+      { id: "search",  label: "Search",   color: "#1E1E26", short: "⌘K" },
+    ];
+    stageHtml = `<div class="h-[290px] flex flex-col items-center justify-center relative px-4" style="background:linear-gradient(180deg,#14060E 0%,#3D1020 30%,#B5232F 60%,#F25444 82%,#F8EDE3 100%)">
+      <div id="dex-dock-bar" class="inline-flex items-end gap-2 sm:gap-2.5 px-3 py-2.5 rounded-[22px] bg-[#0F0F14]/95 border border-white/15">
+        ${dockItems.map((it, idx) => `
+          <button data-dock-i="${idx}" data-dock-id="${it.id}" data-dock-lbl="${it.label}" title="${it.label}" class="dock-item flex flex-col items-center cursor-pointer transition-transform duration-150 ease-out">
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-[12px] grid place-items-center mono text-xs font-black" style="background:${it.color};color:${it.color==="#FFD63B"?"#0A0A0D":"#F6F2EB"}">
+              ${it.mascot ? mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 26 }) : it.short}
+            </span>
+            <span class="mt-1.5 w-1 h-1 rounded-full ${st.dockActive===it.id?"bg-[#F6F2EB]":"bg-transparent"}"></span>
+          </button>
+        `).join("")}
+      </div>
+      <span id="dock-readout" class="mt-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]">ACTIVE · ${st.dockLast.toUpperCase()}</span>
+    </div>`;
+  } else if (id === "tabs") {
+    meta = { num: "14", group: "INTERACTIVE & NAV", title: "DexToggleTabs", desc: "Segmented filter tabs flat Neo-Swiss dengan indikator blok crimson yang bergeser mulus." };
+    const fmts = ["All","Manga","Manhwa","Manhua"];
+    const langs = ["ID","EN"];
+    const fIdx = fmts.indexOf(st.tabFormat);
+    const lIdx = langs.indexOf(st.tabLang);
+    const isCream = stageBg === "cream";
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center gap-6 px-4">
+      <div class="relative inline-grid grid-cols-4 border p-1 ${isCream?"bg-[#F6F2EB] border-[#0A0A0D]/20 text-[#0A0A0D]":"bg-[#0A0A0D] border-white/20 text-[#F6F2EB]"}">
+        <span class="absolute top-1 bottom-1 left-1 bg-[#FF3B3B] transition-transform duration-200 ease-out" style="width:calc(25% - 2px);transform:translateX(${fIdx*100}%)"></span>
+        ${fmts.map(f => `<button data-tab-fmt="${f}" class="relative z-10 px-4 py-1.5 text-xs font-black uppercase tracking-[0.1em] cursor-pointer ${st.tabFormat===f?"text-[#0A0A0D]":isCream?"text-[#0A0A0D]/55":"text-white/60"}">${f}</button>`).join("")}
+      </div>
+      <div class="flex items-center gap-5">
+        <div class="relative inline-grid grid-cols-2 border p-1 ${isCream?"bg-[#F6F2EB] border-[#0A0A0D]/20":"bg-[#0A0A0D] border-white/20"}">
+          <span class="absolute top-1 bottom-1 left-1 bg-[#FFD63B] transition-transform duration-200 ease-out" style="width:calc(50% - 4px);transform:translateX(${lIdx*100}%)"></span>
+          ${langs.map(l => `<button data-tab-lang="${l}" class="relative z-10 px-4 py-1 text-xs font-black tracking-[0.1em] cursor-pointer ${st.tabLang===l?"text-[#0A0A0D]":isCream?"text-[#0A0A0D]/55":"text-white/60"}">${l}</button>`).join("")}
+        </div>
+        <span class="mono text-xs opacity-65">FILTER: ${st.tabFormat.toUpperCase()} · ${st.tabLang}</span>
+      </div>
+    </div>`;
+  } else if (id === "reader") {
+    meta = { num: "15", group: "INTERACTIVE & NAV", title: "DexReaderHUD", desc: "Micro-UI reader engine: hairline progress baca di atas & tombol Back-to-Top maskot yang mengintip saat scroll ke bawah." };
+    stageHtml = `<div class="py-6 px-4 ${getStageClass()} flex flex-col items-center justify-center">
+      <div class="relative w-full max-w-[420px] h-[250px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden flex flex-col">
+        <div class="h-[3px] w-full bg-white/10 shrink-0"><div id="rd-hud-bar" class="h-full bg-[#FF3B3B]" style="width:0%"></div></div>
+        <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 mono text-[11px] shrink-0">
+          <button id="rd-prev" class="text-white/55 hover:text-white cursor-pointer">← CH.${st.readerCh-1}</button>
+          <span id="rd-pct" class="font-bold tracking-widest">CH.${st.readerCh} · 00%</span>
+          <button id="rd-next" class="text-[#FF3B3B] font-bold cursor-pointer">CH.${st.readerCh+1} →</button>
+        </div>
+        <div id="rd-scroll" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+          ${[1,2,3,4,5].map(n => `<div class="h-24 border border-white/10 flex items-center justify-between px-4" style="background:${n%2===0?"#F6F2EB":"#14141A"};color:${n%2===0?"#0A0A0D":"#F6F2EB"}"><span class="mono text-[11px] font-bold tracking-widest opacity-55">PANEL 0${n}</span><span class="text-xs font-black">${n===5?"TO BE CONTINUED.":"SCROLL ↓"}</span></div>`).join("")}
+        </div>
+        <button id="rd-top" title="Kembali ke atas" class="absolute right-3.5 bottom-3.5 w-11 h-11 rounded-[12px] bg-[#FF3B3B] grid place-items-center transition-all duration-200 cursor-pointer border border-[#0A0A0D] translate-y-16 opacity-0 pointer-events-none">
+          ${mascotSVG({ body:"#110909", eyes:"#F6F2EB", size: 26 })}
+        </button>
+      </div>
+    </div>`;
   }
 
   return `
@@ -984,7 +1149,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">12 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">16 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -1151,6 +1316,80 @@ function wireEvents() {
     } else if (st.splashStep === "splash" && st.bootPhase === 2) {
       splashTimers.push(setTimeout(() => { st.splashStep = 1; renderAll(); }, 700));
     }
+  }
+
+  // Command Palette
+  const cmdIn = document.getElementById("cmd-input");
+  if (cmdIn) {
+    cmdIn.addEventListener("input", () => {
+      st.cmdQuery = cmdIn.value;
+      st.cmdIdx = 0;
+      const pos = cmdIn.selectionStart;
+      renderAll();
+      const next = document.getElementById("cmd-input");
+      if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
+    });
+    cmdIn.addEventListener("keydown", (e) => {
+      const items = c.querySelectorAll("[data-cmd-idx]");
+      if (!items.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); st.cmdIdx = (st.cmdIdx + 1) % items.length; renderAll(); document.getElementById("cmd-input")?.focus(); }
+      if (e.key === "ArrowUp")   { e.preventDefault(); st.cmdIdx = (st.cmdIdx - 1 + items.length) % items.length; renderAll(); document.getElementById("cmd-input")?.focus(); }
+    });
+  }
+  c.querySelectorAll("[data-cmd-idx]").forEach(btn => btn.addEventListener("click", () => {
+    st.cmdIdx = Number(btn.dataset.cmdIdx);
+    renderAll();
+  }));
+
+  // Floating Dock magnetic magnification
+  const dockBar = document.getElementById("dex-dock-bar");
+  if (dockBar) {
+    const btns = Array.from(dockBar.querySelectorAll(".dock-item"));
+    const applyMag = (hi) => {
+      btns.forEach((b, i) => {
+        const d = hi === null ? 99 : Math.abs(hi - i);
+        const sc = d === 0 ? 1.24 : d === 1 ? 1.1 : 1;
+        const lf = d === 0 ? -8 : d === 1 ? -3 : 0;
+        b.style.transform = `translateY(${lf}px) scale(${sc})`;
+      });
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener("mouseenter", () => applyMag(i));
+      b.addEventListener("click", () => {
+        st.dockActive = b.dataset.dockId;
+        st.dockLast = b.dataset.dockLbl;
+        renderAll();
+      });
+    });
+    dockBar.addEventListener("mouseleave", () => applyMag(null));
+  }
+
+  // Toggle Tabs
+  c.querySelectorAll("[data-tab-fmt]").forEach(b => b.addEventListener("click", () => { st.tabFormat = b.dataset.tabFmt; renderAll(); }));
+  c.querySelectorAll("[data-tab-lang]").forEach(b => b.addEventListener("click", () => { st.tabLang = b.dataset.tabLang; renderAll(); }));
+
+  // Reader HUD
+  const rdSc = document.getElementById("rd-scroll");
+  if (rdSc) {
+    const bar = document.getElementById("rd-hud-bar");
+    const pctEl = document.getElementById("rd-pct");
+    const topBtn = document.getElementById("rd-top");
+    rdSc.addEventListener("scroll", () => {
+      const max = rdSc.scrollHeight - rdSc.clientHeight;
+      const pct = max > 0 ? Math.round((rdSc.scrollTop / max) * 100) : 0;
+      if (bar) bar.style.width = pct + "%";
+      if (pctEl) pctEl.textContent = `CH.${st.readerCh} · ${String(pct).padStart(2, "0")}%`;
+      if (topBtn) {
+        topBtn.classList.toggle("translate-y-0", pct > 25);
+        topBtn.classList.toggle("opacity-100", pct > 25);
+        topBtn.classList.toggle("translate-y-16", pct <= 25);
+        topBtn.classList.toggle("opacity-0", pct <= 25);
+        topBtn.classList.toggle("pointer-events-none", pct <= 25);
+      }
+    });
+    topBtn?.addEventListener("click", () => rdSc.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("rd-prev")?.addEventListener("click", () => { st.readerCh = Math.max(1, st.readerCh - 1); renderAll(); });
+    document.getElementById("rd-next")?.addEventListener("click", () => { st.readerCh += 1; renderAll(); });
   }
 
   // Token copy

@@ -16,3 +16,11 @@ export {
 
 export { DexAppSplash } from "./DexAppSplash";
 export type { DexFormat } from "./DexAppSplash";
+
+export {
+  DexCommandPalette,
+  DexDock,
+  DexToggleTabs,
+  DexReaderHUD,
+} from "./DexInteractive";
+export type { DexCommandItem, DexDockItem } from "./DexInteractive";
