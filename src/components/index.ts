@@ -61,3 +61,15 @@ export type {
   DexRankItem,
   DexCardTone,
 } from "./DexComicKit";
+
+export {
+  DexSpeechBubble,
+  DexStreakDial,
+  DexChapterPills,
+  DexMoodFab,
+  DexBookmarkStamp,
+} from "./DexShapes";
+export type {
+  DexBubbleVariant,
+  DexFabAction,
+} from "./DexShapes";

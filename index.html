@@ -309,8 +309,15 @@
   /* Ballot notch moved inline to dashed header for exact pixel alignment */
   .ballot-notch { position: relative; }
 
+  @keyframes d-dot-b { 0%,80%,100%{transform:translateY(0) scale(.8);opacity:.35} 40%{transform:translateY(-6px) scale(1.1);opacity:1} }
+  @keyframes d-round-stamp { 0%{opacity:0;transform:scale(2) rotate(-26deg)} 60%{opacity:1;transform:scale(.92) rotate(-7deg)} 100%{opacity:1;transform:scale(1) rotate(-10deg)} }
+  @keyframes d-pulse-ring { 0%{transform:scale(.92);opacity:.75} 100%{transform:scale(1.42);opacity:0} }
+  .anim-dot-b { animation: d-dot-b 1.15s var(--ease-pop) infinite; }
+  .anim-round-stamp { animation: d-round-stamp 0.38s var(--ease-pop) both; }
+  .anim-pulse-ring { animation: d-pulse-ring 0.65s var(--ease-spring) forwards; }
+
   @media (prefers-reduced-motion: reduce) {
-    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring {
       animation: none !important;
     }
   }
@@ -343,7 +350,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.0</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.1</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -372,7 +379,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (28 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (33 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -420,8 +427,15 @@ const NAV_GROUPS = [
     { id: "modal",    num: "27", title: "DexModal" },
     { id: "rank",     num: "28", title: "DexRankList" },
   ]},
+  { label: "SHAPES & PLAY", items: [
+    { id: "bubble",   num: "29", title: "DexSpeechBubble" },
+    { id: "streak",   num: "30", title: "DexStreakDial" },
+    { id: "chappill", num: "31", title: "DexChapterPills" },
+    { id: "fab",      num: "32", title: "DexMoodFab" },
+    { id: "stamp",    num: "33", title: "DexBookmarkStamp" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "29", title: "Tokens & Spec" },
+    { id: "tokens",  num: "34", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -543,6 +557,13 @@ const st = {
   progVariant: "runner", // hairline | segments | runner
   modalOpen: false,
   rankPicked: "Wind Breaker",
+  bubbleVariant: "dialogue", // dialogue | typing | shout
+  bubbleIdx: 0,
+  streakDays: 14,
+  streakBurst: 0,
+  chapIdx: 4,
+  fabOpen: true,
+  stampDone: false,
 };
 
 let flipInterval = null;
@@ -904,6 +925,48 @@ const CODE_SNIPPETS = {
 />`,
     html: `<!-- Chart Swiss 01–05 dengan kontras invers krem↔hitam saat dipilih -->`
   },
+  bubble: {
+    tsx: `import { DexSpeechBubble } from "@/components/dexui";
+
+<DexSpeechBubble
+  variant="dialogue" // "dialogue" | "typing" | "shout"
+  author="DexBot"
+  tone="cream"
+/>`,
+    html: `<!-- Balon dialog komik bulat organik + ekor lengkung SVG + typing dots -->`
+  },
+  streak: {
+    tsx: `import { DexStreakDial } from "@/components/dexui";
+
+<DexStreakDial initialDays={14} goal={30} tone="cream" />`,
+    html: `<!-- Dial lingkaran SVG 36 tick + arc spring + maskot mini mengorbit ujung arc -->`
+  },
+  chappill: {
+    tsx: `import { DexChapterPills } from "@/components/dexui";
+
+<DexChapterPills
+  chapters={["368", "369", "370", "371", "372"]}
+  latest="372"
+  onChange={(ch) => console.log("baca chapter", ch)}
+/>`,
+    html: `<!-- Kapsul chapter rounder dengan pill indikator yang meluncur halus -->`
+  },
+  fab: {
+    tsx: `import { DexMoodFab } from "@/components/dexui";
+
+<DexMoodFab onAction={(key) => console.log("aksi:", key)} />`,
+    html: `<!-- Tombol bulat FAB yang mekar jadi 4 aksi cepat melengkung (quarter arc) -->`
+  },
+  stamp: {
+    tsx: `import { DexBookmarkStamp } from "@/components/dexui";
+
+<DexBookmarkStamp
+  title="Blue Lock"
+  chapter="Ch. 372"
+  date="28 DES 2026"
+/>`,
+    html: `<!-- Kartu pass berbentuk lengkung (arch) dengan cap stempel bulat interaktif -->`
+  },
 };
 
 function renderSidebar() {
@@ -991,6 +1054,11 @@ function renderOverview() {
     { id: "progress", num: "26", name: "DexProgressBar", desc: "Progress bar 3 varian: hairline, segments, & runner maskot." },
     { id: "modal",    num: "27", name: "DexModal", desc: "Dialog konfirmasi zero-blur dengan maskot ngintip di atas hairline." },
     { id: "rank",     num: "28", name: "DexRankList", desc: "Leaderboard Swiss 01–05 untuk daftar komik terpopuler." },
+    { id: "bubble",   num: "29", name: "DexSpeechBubble", desc: "Balon dialog komik bulat organik dengan ekor lengkung & typing dots." },
+    { id: "streak",   num: "30", name: "DexStreakDial", desc: "Dial lingkaran streak baca 36 tick + maskot mini mengorbit ujung arc." },
+    { id: "chappill", num: "31", name: "DexChapterPills", desc: "Kapsul chapter switcher dengan sliding pill indikator halus." },
+    { id: "fab",      num: "32", name: "DexMoodFab", desc: "Tombol bulat FAB yang mekar jadi 4 aksi melengkung (quarter arc)." },
+    { id: "stamp",    num: "33", name: "DexBookmarkStamp", desc: "Pass baca berbentuk lengkung (arch) dengan cap stempel bulat." },
   ];
 
   return `
@@ -1012,7 +1080,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">28 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">33 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -2000,6 +2068,151 @@ function renderComponent(id) {
         </div>
       </div>
     </div>`;
+  } else if (id === "bubble") {
+    meta = { num: "29", group: "SHAPES & PLAY", title: "DexSpeechBubble", desc: "Balon dialog komik bulat organik dengan ekor lengkung SVG, mode Typing (3 titik pegas), Dialogue (klik ganti teks), & Shout!" };
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex gap-1.5">${[["dialogue","Dialogue"],["typing","Typing"],["shout","Shout!"]].map(([k,l]) => `<button data-bv="${k}" class="ctrl-btn tactile ${st.bubbleVariant===k?"on":""}">${l}</button>`).join("")}</div>
+      <span class="mono text-[10px] text-dim hidden sm:inline">${st.bubbleVariant==="dialogue"?"KLIK BALON UNTUK GANTI TEKS":""}</span>
+    </div>`;
+    const isCardCream = stageBg !== "cream";
+    const lines = [
+      "Panel terakhir chapter ini gila sih, wajib baca ulang!",
+      "Jangan lupa bookmark biar nggak lupa lanjut besok.",
+      "Ada update Blue Lock baru, langsung gas!",
+    ];
+    const fillBg = st.bubbleVariant === "shout" ? "#FFD63B" : (isCardCream ? "#F4F0E8" : "#15151C");
+    const fg = st.bubbleVariant === "shout" ? "#0A0A0D" : (isCardCream ? "#0A0A0D" : "#F4F0E8");
+    const avBg = st.bubbleVariant === "shout" ? "#FFD63B" : "#FF3B3B";
+    const avExpr = st.bubbleVariant === "shout" ? "normal" : (st.bubbleVariant === "typing" ? "normal" : "wink");
+    stageHtml = `<div class="min-h-[290px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="inline-flex items-end gap-4 max-w-[460px]">
+        <div class="w-12 h-12 rounded-full shrink-0 mb-1 flex items-center justify-center ${st.bubbleVariant==="shout"?"anim-av-hype":"anim-av-idle"}" style="background:${avBg}">
+          ${mascotSVG({ body: "#110909", eyes: avBg==="#FFD63B"?"#FFD63B":"#F4F0E8", size: 30, expr: avExpr, eyeClass: st.bubbleVariant==="typing"?"anim-blink":"" })}
+        </div>
+        <button id="bv-cycle" class="relative text-left tactile ${st.bubbleVariant==="dialogue"?"cursor-pointer":"cursor-default"}">
+          <div class="relative px-6 py-4 ${st.bubbleVariant==="typing"?"rounded-full":(st.bubbleVariant==="shout"?"rounded-full border-2 border-[#0A0A0D]":"rounded-[30px]")} ${st.bubbleVariant!=="shout"?(isCardCream?"paper-grain":"carbon-plate"):""}" style="${st.bubbleVariant==="shout"?`background:${fillBg};color:${fg}`:`color:${fg}`}">
+            <svg viewBox="0 0 28 24" width="24" height="20" class="absolute -left-2.5 bottom-2 pointer-events-none">
+              <path d="M 26 2 C 18 12, 10 18, 2 22 C 12 22, 22 18, 27 12 Z" fill="${fillBg}" stroke="${st.bubbleVariant==="shout"?"#0A0A0D":"none"}" stroke-width="${st.bubbleVariant==="shout"?"2":"0"}"/>
+            </svg>
+            ${st.bubbleVariant === "typing"
+              ? `<div class="flex items-center gap-2 px-1.5 py-0.5">${[0,1,2].map(d => `<span class="w-2.5 h-2.5 rounded-full bg-[#FF3B3B] anim-dot-b" style="animation-delay:${d*0.16}s"></span>`).join("")}</div>`
+              : st.bubbleVariant === "shout"
+                ? `<div class="flex items-center gap-2.5 anim-pop"><span class="w-2.5 h-2.5 rounded-full bg-[#FF3B3B]"></span><span class="text-[15px] font-black tracking-[-0.02em] uppercase">Chapter baru rilis!</span></div>`
+                : `<div class="max-w-[300px]"><div class="text-[10px] font-bold opacity-50 mb-1 tracking-[0.04em]">DexBot · ${st.bubbleIdx+1}/${lines.length}</div><p class="text-[13.5px] font-semibold leading-relaxed anim-pop">${lines[st.bubbleIdx]}</p></div>`}
+          </div>
+        </button>
+      </div>
+    </div>`;
+  } else if (id === "streak") {
+    meta = { num: "30", group: "SHAPES & PLAY", title: "DexStreakDial", desc: "Dial lingkaran streak baca dengan 36 radial tick presisi, arc SVG spring, & maskot mini yang mengorbit mengikuti ujung arc!" };
+    controls = `<div class="flex items-center justify-between gap-2">
+      <div class="flex gap-1.5"><button id="sk-add" class="ctrl-btn tactile">+1 Hari</button><button id="sk-reset" class="ctrl-btn tactile">↻ Reset (14)</button></div>
+      <span class="mono text-[10px] text-dim tabular-nums">GOAL: 30 HARI</span>
+    </div>`;
+    const isCardCream = stageBg !== "cream";
+    const goal = 30;
+    const days = st.streakDays;
+    const pct = Math.min(1, days / goal);
+    const R = 86;
+    const C = 2 * Math.PI * R;
+    const offset = C * (1 - pct);
+    const angle = (-90 + pct * 360) * Math.PI / 180;
+    const kx = 120 + Math.cos(angle) * R;
+    const ky = 120 + Math.sin(angle) * R;
+    const tickCol = isCardCream ? "rgba(10,10,13,0.22)" : "rgba(244,240,232,0.22)";
+    const trkCol = isCardCream ? "rgba(10,10,13,0.1)" : "rgba(244,240,232,0.1)";
+    const ticks = Array.from({ length: 36 }).map((_, i) => {
+      const a = (i * 10 - 90) * Math.PI / 180;
+      const r1 = 100, r2 = i % 3 === 0 ? 108 : 104;
+      return `<line x1="${(120+Math.cos(a)*r1).toFixed(1)}" y1="${(120+Math.sin(a)*r1).toFixed(1)}" x2="${(120+Math.cos(a)*r2).toFixed(1)}" y2="${(120+Math.sin(a)*r2).toFixed(1)}" stroke="${tickCol}" stroke-width="${i%3===0?2:1}"/>`;
+    }).join("");
+    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex flex-col items-center justify-center gap-5 p-8">
+      <div class="relative w-[240px] h-[240px] rounded-full flex items-center justify-center ${isCardCream?"paper-grain":"carbon-plate"}">
+        ${st.streakBurst > 0 ? `<span class="absolute inset-0 rounded-full border-2 border-[#FF3B3B] pointer-events-none anim-pulse-ring"></span>` : ""}
+        <svg viewBox="0 0 240 240" width="240" height="240" class="absolute inset-0">
+          ${ticks}
+          <circle cx="120" cy="120" r="${R}" fill="none" stroke="${trkCol}" stroke-width="12"/>
+          <circle id="sk-arc" cx="120" cy="120" r="${R}" fill="none" stroke="${days>=goal?"#FFD63B":"#FF3B3B"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset 0.55s var(--ease-spring), stroke 0.25s"/>
+        </svg>
+        <div id="sk-knob" class="absolute w-8 h-8 rounded-full bg-[#0A0A0D] grid place-items-center pointer-events-none" style="left:${(kx-16).toFixed(1)}px;top:${(ky-16).toFixed(1)}px;transition:left 0.55s var(--ease-spring), top 0.55s var(--ease-spring)">
+          ${mascotSVG({ body: days>=goal?"#FFD63B":"#F4F0E8", eyes:"#0A0A0D", size:18, expr: days>=goal?"wink":"normal" })}
+        </div>
+        <div class="relative z-10 text-center">
+          <div class="overflow-hidden h-[56px] flex items-center justify-center">
+            <span class="text-[52px] font-black tracking-[-0.06em] leading-none tabular-nums anim-roll-up">${days}</span>
+          </div>
+          <div class="text-[11px] font-bold opacity-50 tracking-[0.14em] uppercase -mt-0.5">/ ${goal} hari</div>
+        </div>
+      </div>
+      <button id="sk-bump-btn" class="px-6 py-2.5 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13px] font-bold cursor-pointer tactile hover:opacity-90">${days>=goal?"Ulang streak":"+1 Hari baca"}</button>
+    </div>`;
+  } else if (id === "chappill") {
+    meta = { num: "31", group: "SHAPES & PLAY", title: "DexChapterPills", desc: "Kapsul chapter switcher serba bulat (rounded-full) dengan sliding pill indikator halus & tombol panah lingkaran." };
+    const chs = ["368","369","370","371","372"];
+    const isCardCream = stageBg !== "cream";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">CHAPTER AKTIF: <span id="cp-lbl" class="text-[#FF3B3B] font-black">CH. ${chs[st.chapIdx]}</span></span><span class="mono text-[10px] text-dim">KLIK NOMOR / PANAH</span></div>`;
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex flex-col items-center justify-center gap-4 p-8">
+      <div class="inline-flex items-center gap-3">
+        <button id="cp-prev" class="w-11 h-11 rounded-full grid place-items-center text-sm font-black cursor-pointer tactile ${isCardCream?"paper-grain hover:bg-[#FF3B3B] hover:text-[#F4F0E8]":"carbon-plate hover:bg-[#FF3B3B]"} ${st.chapIdx===0?"opacity-30":""}">←</button>
+        <div id="cp-track" class="relative inline-flex items-center p-1.5 rounded-full ${isCardCream?"paper-grain":"carbon-plate"}">
+          <span id="cp-pill" class="absolute top-1.5 bottom-1.5 rounded-full pointer-events-none" style="left:6px;width:60px;background:${isCardCream?"#0A0A0D":"#FF3B3B"};transition:left 0.34s var(--ease-spring), width 0.34s var(--ease-spring)"></span>
+          ${chs.map((ch, idx) => `<button data-cp="${idx}" class="cp-btn relative z-10 px-4 sm:px-5 py-2.5 rounded-full text-[13px] font-black tabular-nums cursor-pointer transition-colors duration-200" style="color:${idx===st.chapIdx?"#F4F0E8":(isCardCream?"#0A0A0D":"#F4F0E8")}">${idx===chs.length-1?`<span class="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#FFD63B]"></span>`:""}${ch}</button>`).join("")}
+        </div>
+        <button id="cp-next" class="w-11 h-11 rounded-full grid place-items-center text-sm font-black cursor-pointer tactile ${isCardCream?"paper-grain hover:bg-[#FF3B3B] hover:text-[#F4F0E8]":"carbon-plate hover:bg-[#FF3B3B]"} ${st.chapIdx===chs.length-1?"opacity-30":""}">→</button>
+      </div>
+      <span class="mono text-[10px] opacity-45 tracking-[0.14em]">TITIK KUNING = CHAPTER TERBARU</span>
+    </div>`;
+  } else if (id === "fab") {
+    meta = { num: "32", group: "SHAPES & PLAY", title: "DexMoodFab", desc: "Tombol bulat FAB melayang yang mekar jadi 4 aksi cepat melengkung (quarter arc) — cocok untuk toolbar mobile reader." };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="fab-toggle-ctrl" class="ctrl-btn tactile">${st.fabOpen?"Tutup Fan Menu":"Buka Fan Menu"}</button><span class="mono text-[10px] text-dim hidden sm:inline">KLIK TOMBOL MERAH +</span></div>`;
+    const acts = [
+      { key:"bookmark", label:"Simpan", ico:"★", bg:"#FFD63B", fg:"#0A0A0D" },
+      { key:"comment",  label:"Komentar", ico:"●", bg:"#F4F0E8", fg:"#0A0A0D" },
+      { key:"share",    label:"Bagikan", ico:"↗", bg:"#F4F0E8", fg:"#0A0A0D" },
+      { key:"top",      label:"Ke atas", ico:"↑", bg:"#0A0A0D", fg:"#F4F0E8" },
+    ];
+    stageHtml = `<div class="relative min-h-[300px] ${getStageClass()} flex items-end justify-end p-10 sm:p-14 overflow-hidden">
+      <div class="absolute left-8 top-8 mono text-[10px] opacity-40 tracking-[0.14em]">DEXKOMIK · MOBILE READER TOOLBAR</div>
+      <div class="relative w-14 h-14">
+        ${acts.map((a, i) => {
+          const deg = 180 + (i / (acts.length - 1)) * 90;
+          const rad = deg * Math.PI / 180;
+          const dist = st.fabOpen ? 124 : 0;
+          const tx = Math.cos(rad) * dist;
+          const ty = Math.sin(rad) * dist;
+          const isDark = a.bg === "#0A0A0D";
+          return `<button data-fab-act="${a.key}" class="absolute inset-0 m-auto w-12 h-12 rounded-full grid place-items-center text-base font-black cursor-pointer group hover:z-30 ${isDark?"border border-white/25":"border border-black/10"}" style="background:${a.bg};color:${a.fg};transform:translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${st.fabOpen?1:0.4});opacity:${st.fabOpen?1:0};pointer-events:${st.fabOpen?"auto":"none"};transition:transform 0.38s var(--ease-pop) ${i*0.045}s, opacity 0.22s ease ${i*0.04}s">
+            <span>${a.ico}</span>
+            <span class="absolute right-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#0A0A0D] text-[#F4F0E8] border border-white/15 text-[10px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">${a.label}</span>
+          </button>`;
+        }).join("")}
+        <button id="fab-core" class="relative z-10 w-14 h-14 rounded-full bg-[#FF3B3B] text-[#F4F0E8] grid place-items-center text-2xl font-bold cursor-pointer tactile" style="transform:rotate(${st.fabOpen?45:0}deg);transition:transform 0.32s var(--ease-pop)">+</button>
+      </div>
+    </div>`;
+  } else if (id === "stamp") {
+    meta = { num: "33", group: "SHAPES & PLAY", title: "DexBookmarkStamp", desc: "Pass baca berbentuk lengkung (arch / goshuin) dengan tekstur kertas halus & cap stempel bulat merah yang nge-slam saat diklik!" };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="st-toggle-ctrl" class="ctrl-btn tactile">${st.stampDone?"Hapus Cap":"Cap Sudah Dibaca"}</button><span class="mono text-[10px] text-dim">${st.stampDone?"TERCATAT ✓":"BELUM DICAP"}</span></div>`;
+    const isCardCream = stageBg !== "cream";
+    stageHtml = `<div class="min-h-[410px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="relative w-[248px] rounded-t-full rounded-b-[32px] overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}">
+        <div class="relative h-[136px] bg-[#FF3B3B] flex flex-col items-center justify-end pb-5 overflow-hidden">
+          <div class="absolute inset-0 halftone-dark opacity-60 pointer-events-none"></div>
+          <div class="relative z-10" style="transition:transform 0.3s var(--ease-pop);transform:${st.stampDone?"scale(1.1) translateY(-4px)":"scale(1)"}">
+            ${mascotSVG({ body:"#110909", eyes:"#F4F0E8", size:62, expr: st.stampDone?"wink":"normal", eyeClass: st.stampDone?"":"anim-blink" })}
+          </div>
+        </div>
+        <div class="relative px-6 pt-6 pb-6 text-center">
+          <div class="mono text-[10px] font-bold tracking-[0.16em] uppercase opacity-45">28 DES 2026</div>
+          <h3 class="mt-1.5 text-[22px] font-black tracking-[-0.03em] leading-tight">Blue Lock</h3>
+          <div class="mt-1 text-xs font-bold text-[#FF3B3B] tabular-nums">Ch. 372</div>
+          ${st.stampDone ? `<div class="pointer-events-none absolute right-3 -top-8 w-[64px] h-[64px] rounded-full border-[3px] border-[#FF3B3B] text-[#FF3B3B] flex flex-col items-center justify-center anim-round-stamp z-20" style="background:rgba(244,240,232,0.92)">
+            <span class="mono text-[9px] font-black tracking-[0.14em] leading-none">DIBACA</span>
+            <span class="text-[11px] font-black leading-none mt-0.5">✓</span>
+          </div>` : ""}
+          <button id="st-btn" class="mt-5 w-full py-2.5 rounded-full text-[12px] font-bold cursor-pointer tactile bg-[#0A0A0D]" style="color:${st.stampDone?"#FFD63B":"#F4F0E8"}">${st.stampDone?"Hapus cap":"Cap sudah dibaca"}</button>
+        </div>
+      </div>
+    </div>`;
   }
 
   return `
@@ -2029,7 +2242,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">29 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">34 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -2612,6 +2825,80 @@ function wireEvents() {
       row.addEventListener("click", () => activateRank(idx));
     });
   }
+
+  // DexSpeechBubble
+  c.querySelectorAll("[data-bv]").forEach(btn => btn.addEventListener("click", () => {
+    st.bubbleVariant = btn.dataset.bv;
+    renderAll();
+  }));
+  document.getElementById("bv-cycle")?.addEventListener("click", () => {
+    if (st.bubbleVariant !== "dialogue") return;
+    st.bubbleIdx = (st.bubbleIdx + 1) % 3;
+    renderAll();
+  });
+
+  // DexStreakDial
+  const bumpStreak = () => {
+    st.streakDays = st.streakDays >= 30 ? 1 : st.streakDays + 1;
+    st.streakBurst += 1;
+    renderAll();
+  };
+  document.getElementById("sk-add")?.addEventListener("click", bumpStreak);
+  document.getElementById("sk-bump-btn")?.addEventListener("click", bumpStreak);
+  document.getElementById("sk-reset")?.addEventListener("click", () => {
+    st.streakDays = 14;
+    st.streakBurst = 0;
+    renderAll();
+  });
+
+  // DexChapterPills — gliding capsule pill synced to exact button offset
+  const cpTrack = document.getElementById("cp-track");
+  const cpPill = document.getElementById("cp-pill");
+  if (cpTrack && cpPill) {
+    const chs = ["368","369","370","371","372"];
+    const btns = Array.from(cpTrack.querySelectorAll(".cp-btn"));
+    const isCardCream = stageBg !== "cream";
+    const positionPill = (idx) => {
+      const btn = btns[idx];
+      if (!btn) return;
+      cpPill.style.left = btn.offsetLeft + "px";
+      cpPill.style.width = btn.offsetWidth + "px";
+      btns.forEach((b, i) => {
+        b.style.color = i === idx ? "#F4F0E8" : (isCardCream ? "#0A0A0D" : "#F4F0E8");
+      });
+      const lbl = document.getElementById("cp-lbl");
+      if (lbl) lbl.textContent = "CH. " + chs[idx];
+      document.getElementById("cp-prev")?.classList.toggle("opacity-30", idx === 0);
+      document.getElementById("cp-next")?.classList.toggle("opacity-30", idx === chs.length - 1);
+    };
+    requestAnimationFrame(() => positionPill(st.chapIdx));
+    btns.forEach((btn, i) => btn.addEventListener("click", () => {
+      st.chapIdx = i;
+      positionPill(i);
+    }));
+    document.getElementById("cp-prev")?.addEventListener("click", () => {
+      st.chapIdx = Math.max(0, st.chapIdx - 1);
+      positionPill(st.chapIdx);
+    });
+    document.getElementById("cp-next")?.addEventListener("click", () => {
+      st.chapIdx = Math.min(chs.length - 1, st.chapIdx + 1);
+      positionPill(st.chapIdx);
+    });
+  }
+
+  // DexMoodFab
+  const toggleFab = () => { st.fabOpen = !st.fabOpen; renderAll(); };
+  document.getElementById("fab-core")?.addEventListener("click", toggleFab);
+  document.getElementById("fab-toggle-ctrl")?.addEventListener("click", toggleFab);
+  c.querySelectorAll("[data-fab-act]").forEach(btn => btn.addEventListener("click", () => {
+    st.fabOpen = false;
+    renderAll();
+  }));
+
+  // DexBookmarkStamp
+  const toggleStamp = () => { st.stampDone = !st.stampDone; renderAll(); };
+  document.getElementById("st-btn")?.addEventListener("click", toggleStamp);
+  document.getElementById("st-toggle-ctrl")?.addEventListener("click", toggleStamp);
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {

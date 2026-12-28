@@ -1,10 +1,10 @@
-# DexUI v2.0
+# DexUI v2.1
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, & motion-crafted comic components untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, motion-crafted cards, & organic rounded components untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
-- `index.html` — Aplikasi showcase & dokumentasi interaktif (**28 komponen** + tokens).
+- `index.html` — Aplikasi showcase & dokumentasi interaktif (**33 komponen** + tokens).
 - `vercel.json` — Konfigurasi statis agar Vercel menyajikan root `index.html`.
 - `src/components/` — Komponen React / Next.js + Tailwind tanpa dependency eksternal:
   - `DexMascot.tsx` — Maskot geometris miring (5 ekspresi, 4 colorway, cursor eye-tracking).
@@ -16,6 +16,7 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, & motion-
   - `DexExtras.tsx` — `DexAvatar`, `DexBadge`, `DexSkeletonCard` (3D tilt + Ben-Day halftone + slide-up CTA).
   - `DexCommunity.tsx` — `DexReactionBar` (ink-flood fill), `DexRating` (magnetic wave + verdict roll), `DexNotificationBell`, `DexCookieBanner` (reactive mascot), `DexMaintenance` (living kinetic poster).
   - `DexComicKit.tsx` — `DexPollCard` (perforated ballot + stamp), `DexCommentBox` (ink-wipe spoiler + burst ring), `DexProgressBar` (velocity runner), `DexModal` (choreographed dialog), `DexRankList` (gliding cursor + live poster sparkline).
+  - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
@@ -23,18 +24,18 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, & motion-
 
 ```tsx
 import {
-  DexPollCard,
-  DexCommentBox,
-  DexProgressBar,
-  DexModal,
-  DexRankList,
+  DexSpeechBubble,
+  DexStreakDial,
+  DexChapterPills,
+  DexMoodFab,
+  DexBookmarkStamp,
 } from "@/components/dexui";
 
-<DexPollCard onVote={(id) => console.log("vote", id)} />
-<DexCommentBox author="dexpie" chapter="Ch. 372" spoiler />
-<DexProgressBar value={64} variant="runner" />
-<DexModal open={open} onConfirm={join} onClose={close} />
-<DexRankList onSelect={(item, rank) => console.log(rank, item.title)} />
+<DexSpeechBubble variant="dialogue" />
+<DexStreakDial initialDays={14} goal={30} />
+<DexChapterPills chapters={["368", "369", "370", "371", "372"]} latest="372" />
+<DexMoodFab onAction={(key) => console.log(key)} />
+<DexBookmarkStamp title="Blue Lock" chapter="Ch. 372" />
 ```
 
 ## Palet Token
