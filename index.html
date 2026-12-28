@@ -152,12 +152,14 @@
   @keyframes d-av-nod { 0%,70%,100%{transform:rotate(0)} 80%{transform:rotate(5deg)} 90%{transform:rotate(-3deg)} }
   @keyframes d-dot-ping { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.55);opacity:.45} }
   @keyframes d-sweep { from { transform: translateX(-120%); } to { transform: translateX(240%); } }
+  @keyframes d-bell { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-14deg)} 40%{transform:rotate(12deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(4deg)} }
 
   .anim-av-idle { animation: d-av-idle 2.4s ease-in-out infinite; }
   .anim-av-hype { animation: d-av-hype 0.9s cubic-bezier(.36,0,.2,1) infinite; }
   .anim-av-nod { animation: d-av-nod 2.6s ease-in-out infinite; }
   .anim-dot-ping { animation: d-dot-ping 1.2s ease-in-out infinite; }
   .anim-sweep { animation: d-sweep 1.35s cubic-bezier(.4,0,.2,1) infinite; }
+  .bell-btn:hover .bell-ico { animation: d-bell 0.55s ease-in-out; }
 
   .anim-hop { animation: d-hop 1.45s cubic-bezier(.36,0,.2,1) infinite; }
   .anim-breath { animation: d-breath 1.85s cubic-bezier(.36,0,.2,1) infinite; }
@@ -240,7 +242,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.3</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.4</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -269,7 +271,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (18 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (23 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -303,8 +305,15 @@ const NAV_GROUPS = [
     { id: "badge",    num: "17", title: "DexBadge" },
     { id: "skeleton", num: "18", title: "DexSkeletonCard" },
   ]},
+  { label: "COMMUNITY & SYSTEM", items: [
+    { id: "react",  num: "19", title: "DexReactionBar" },
+    { id: "rating", num: "20", title: "DexRating" },
+    { id: "bell",   num: "21", title: "DexNotificationBell" },
+    { id: "cookie", num: "22", title: "DexCookieBanner" },
+    { id: "maint",  num: "23", title: "DexMaintenance" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "19", title: "Tokens & Spec" },
+    { id: "tokens",  num: "24", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -398,6 +407,22 @@ const st = {
   avShape: "squircle",
   avStatus: "online",
   skelLoading: true,
+  reactions: [
+    { key: "hype",   label: "PEAK",    count: 42, active: true },
+    { key: "love",   label: "SUKA",    count: 28, active: false },
+    { key: "wow",    label: "KAGET",   count: 15, active: false },
+    { key: "sleepy", label: "NGANTUK", count: 3,  active: false },
+    { key: "cool",   label: "KEREN",   count: 19, active: false },
+  ],
+  rating: 4,
+  bellOpen: true,
+  notifs: [
+    { id: "1", title: "Blue Lock · Ch. 372 rilis", time: "2m", unread: true },
+    { id: "2", title: "Wind Breaker · Ch. 240 rilis", time: "18m", unread: true },
+    { id: "3", title: "DexKomik Wrapped 2026 siap", time: "1j", unread: false },
+  ],
+  cookieChoice: "pending", // pending | accepted | declined
+  maintState: "maintenance", // 500 | maintenance | offline
 };
 
 let flipInterval = null;
@@ -663,6 +688,43 @@ const CODE_SNIPPETS = {
 <DexSkeletonCard loading={isFetching} title="Blue Lock" chapter="Ch. 372" origin="JP" />`,
     html: `<!-- Flat card skeleton dengan hard diagonal sweep #FF3B3B/15 (lihat DexExtras.tsx) -->`
   },
+  react: {
+    tsx: `import { DexReactionBar } from "@/components/dexui";
+
+<DexReactionBar onReact={(key, active) => console.log(key, active)} />`,
+    html: `<!-- Flat hairline reaction grid dengan mood mini maskot (DexCommunity.tsx) -->`
+  },
+  rating: {
+    tsx: `import { DexRating } from "@/components/dexui";
+
+<DexRating value={score} onChange={setScore} />`,
+    html: `<!-- 5 slot DexMascot yang berubah dari sleepy -> normal -> wink saat 5/5 -->`
+  },
+  bell: {
+    tsx: `import { DexNotificationBell } from "@/components/dexui";
+
+<DexNotificationBell />`,
+    html: `<!-- Hover bell shake + badge kuning + empty state wink saat semua dibaca -->`
+  },
+  cookie: {
+    tsx: `import { DexCookieBanner } from "@/components/dexui";
+
+<DexCookieBanner
+  open={!consentSaved}
+  onAccept={() => saveConsent(true)}
+  onDecline={() => saveConsent(false)}
+/>`,
+    html: `<!-- Cookie consent Neo-Swiss dengan maskot ngintip dari tepi atas -->`
+  },
+  maint: {
+    tsx: `import { DexMaintenance } from "@/components/dexui";
+
+<DexMaintenance
+  state="maintenance" // "500" | "maintenance" | "offline"
+  onRetry={() => window.location.reload()}
+/>`,
+    html: `<!-- Poster system state untuk error 500, maintenance, & mode offline -->`
+  },
 };
 
 function renderSidebar() {
@@ -740,6 +802,11 @@ function renderOverview() {
     { id: "avatar",   num: "16", name: "DexAvatar", desc: "Avatar animasi 6 mood, 6 palet warna, & status dot." },
     { id: "badge",    num: "17", name: "DexBadge", desc: "Badge status & origin flat (HOT, NEW, BETA, JP/KR)." },
     { id: "skeleton", num: "18", name: "DexSkeletonCard", desc: "Card skeleton Neo-Swiss dengan diagonal sweep halus." },
+    { id: "react",  num: "19", name: "DexReactionBar", desc: "Bar reaksi chapter/komentar dengan 5 mood mini maskot." },
+    { id: "rating", num: "20", name: "DexRating", desc: "Rating 5 maskot interaktif (sleepy → normal → wink 5/5)." },
+    { id: "bell",   num: "21", name: "DexNotificationBell", desc: "Lonceng update goyang saat hover + dropdown notif." },
+    { id: "cookie", num: "22", name: "DexCookieBanner", desc: "Kartu izin cookie Neo-Swiss dengan maskot ngintip." },
+    { id: "maint",  num: "23", name: "DexMaintenance", desc: "Poster sistem untuk error 500, Maintenance, & Offline." },
   ];
 
   return `
@@ -761,7 +828,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">18 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">23 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -1334,6 +1401,117 @@ function renderComponent(id) {
       ${card("Wind Breaker","Ch. 240","JP","WIND","#FFD63B")}
       <div class="hidden sm:block">${card("Regressor Instr.","Ch. 217","KR","REG.","#F6F2EB")}</div>
     </div>`;
+  } else if (id === "react") {
+    meta = { num: "19", group: "COMMUNITY & SYSTEM", title: "DexReactionBar", desc: "Bar reaksi interaktif untuk chapter & komentar — tiap tombol memakai ekspresi mini maskot Dex." };
+    const moodSvg = (kind, body, eyes) => {
+      let e = `<rect x="-15" y="-24" width="9" height="20" rx="4.5" fill="${eyes}"/><rect x="6" y="-24" width="9" height="20" rx="4.5" fill="${eyes}"/>`;
+      if (kind==="cool") e = `<rect x="-24" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="3" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="-4" y="-19" width="8" height="4" fill="${eyes}"/>`;
+      else if (kind==="sleepy") e = `<rect x="-16" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`;
+      else if (kind==="wow") e = `<circle cx="-11" cy="-14" r="6" fill="${eyes}"/><circle cx="11" cy="-14" r="6" fill="${eyes}"/>`;
+      else if (kind==="love") e = `<rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`;
+      return `<svg viewBox="-65 -72 130 144" width="22" height="24"><g transform="rotate(8)"><path d="M-29-32L-25-54L-8-38Z" fill="${body}"/><path d="M29-32L25-54L8-38Z" fill="${body}"/><rect x="-32" y="-42" width="64" height="88" rx="18" fill="${body}"/>${e}</g></svg>`;
+    };
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center gap-5 px-4">
+      <div class="inline-flex flex-wrap justify-center border-t border-l border-white/15 bg-[#0A0A0D]">
+        ${st.reactions.map(it => {
+          const bg = it.active ? (it.key==="hype"||it.key==="love" ? "#FF3B3B" : "#FFD63B") : "transparent";
+          const fg = it.active ? "#0A0A0D" : "#F6F2EB";
+          return `<button data-rk="${it.key}" class="flex items-center gap-2 px-3.5 py-2.5 border-r border-b border-white/15 cursor-pointer transition-transform active:scale-95 ${it.active?"anim-pop":""}" style="background:${bg};color:${fg}">
+            ${moodSvg(it.key, fg, it.active ? bg : "#0A0A0D")}
+            <span class="mono text-[11px] font-black tracking-[0.08em]">${it.label}</span>
+            <span class="mono text-xs font-bold opacity-75">${it.count}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <span class="mono text-[11px] opacity-50">KLIK REAKSI UNTUK TOGGLE</span>
+    </div>`;
+  } else if (id === "rating") {
+    meta = { num: "20", group: "COMMUNITY & SYSTEM", title: "DexRating", desc: "Rating 1–5 tanpa bintang klise: setiap slot adalah maskot kecil yang bangun dari sleepy → normal → wink di 5/5!" };
+    const verdicts = ["PILIH","SKIP","MEH","OKE","BAGUS","PEAK!"];
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-4">
+      <div class="inline-flex items-center gap-4 px-5 py-4 border border-white/15 bg-[#0A0A0D] text-[#F6F2EB]">
+        <div class="flex items-center gap-2">
+          ${[1,2,3,4,5].map(n => {
+            const lit = n <= st.rating;
+            const body = lit ? (st.rating===5 ? "#FFD63B" : "#FF3B3B") : "#2A2A34";
+            const eyes = lit ? "#0A0A0D" : "#0A0A0D";
+            const expr = n===5 && lit ? "wink" : lit ? "normal" : "sleepy";
+            return `<button data-rt="${n}" class="cursor-pointer transition-transform duration-150" style="transform:${lit?"translateY(-3px) scale(1.08)":"scale(0.95)"}">
+              ${mascotSVG({ body, eyes, size: 36, expr, tilt: lit?8:-4 })}
+            </button>`;
+          }).join("")}
+        </div>
+        <div class="pl-3.5 border-l border-white/15 text-left min-w-[76px]">
+          <div class="mono text-lg font-black leading-none">${st.rating}<span class="text-white/35 text-xs">/5</span></div>
+          <div class="mt-1 mono text-[10px] font-bold tracking-[0.14em] text-[#FF3B3B]">${verdicts[st.rating]}</div>
+        </div>
+      </div>
+    </div>`;
+  } else if (id === "bell") {
+    meta = { num: "21", group: "COMMUNITY & SYSTEM", title: "DexNotificationBell", desc: "Lonceng update chapter dengan animasi goyang saat hover, badge kuning, & empty state wink setelah semua dibaca." };
+    const unread = st.notifs.filter(x => x.unread).length;
+    stageHtml = `<div class="h-[310px] ${getStageClass()} flex flex-col items-center justify-start pt-10 px-4">
+      <div class="relative inline-block">
+        <button id="bell-toggle" class="bell-btn relative w-12 h-12 bg-[#14141A] border border-white/20 text-[#F6F2EB] grid place-items-center cursor-pointer hover:border-[#FF3B3B]">
+          <svg class="bell-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          ${unread > 0 ? `<span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[#FFD63B] text-[#0A0A0D] mono text-[10px] font-black grid place-items-center">${unread}</span>` : ""}
+        </button>
+        ${st.bellOpen ? `<div class="absolute left-1/2 -translate-x-1/2 mt-2 w-[300px] bg-[#0A0A0D] text-[#F6F2EB] border border-white/20 z-20 anim-pop">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15">
+            <span class="mono text-[11px] font-bold tracking-[0.14em]">UPDATE</span>
+            <button id="bell-read" class="mono text-[10px] font-bold text-[#FF3B3B] cursor-pointer hover:underline">${unread>0?"TANDAI DIBACA":"RESET"}</button>
+          </div>
+          ${unread===0
+            ? `<div class="py-6 flex flex-col items-center gap-2">${mascotSVG({ body:"#F6F2EB", eyes:"#0A0A0D", size:38, expr:"wink" })}<span class="mono text-[11px] text-white/50">SEMUA SUDAH DIBACA</span></div>`
+            : `<div class="divide-y divide-white/10">${st.notifs.map(it => `<div class="px-4 py-2.5 flex items-start justify-between gap-3"><div class="flex items-start gap-2.5"><span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${it.unread?"bg-[#FF3B3B]":"bg-white/20"}"></span><span class="text-xs font-bold">${it.title}</span></div><span class="mono text-[10px] text-white/40">${it.time}</span></div>`).join("")}</div>`}
+        </div>` : ""}
+      </div>
+    </div>`;
+  } else if (id === "cookie") {
+    meta = { num: "22", group: "COMMUNITY & SYSTEM", title: "DexCookieBanner", desc: "Redesign popup consent cookie iklan DexKomik agar tetap bersih, tajam, dan lucu dengan maskot ngintip dari tepi atas." };
+    controls = `<div class="flex gap-1.5"><button id="ck-reset" class="ctrl-btn">↻ Reset Banner</button></div>`;
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center px-4">
+      ${st.cookieChoice === "pending" ? `<div class="relative w-full max-w-[350px] pt-9 anim-pop">
+        <div class="absolute left-6 top-0 h-11 overflow-hidden flex items-end pointer-events-none">
+          <div class="-mb-3 anim-peek-up">${mascotSVG({ body:"#FF3B3B", eyes:"#0A0A0D", size:50, tilt:6, eyeClass:"anim-blink" })}</div>
+        </div>
+        <div class="bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 p-5">
+          <div class="flex justify-between mono text-[10px] font-bold tracking-[0.16em]"><span class="text-[#FFD63B]">COOKIE · IKLAN</span><span class="text-white/40">DEXKOMIK</span></div>
+          <p class="mt-2.5 text-xs text-white/75 leading-relaxed">Izinkan cookie iklan untuk mendukung server DexKomik tetap gratis dan cepat?</p>
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button data-ck="declined" class="py-2 border border-white/25 text-xs font-bold uppercase tracking-[0.1em] hover:border-white cursor-pointer">Tolak</button>
+            <button data-ck="accepted" class="py-2 bg-[#FF3B3B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.1em] hover:opacity-90 cursor-pointer">Izinkan</button>
+          </div>
+        </div>
+      </div>` : `<div class="flex flex-col items-center gap-3 anim-pop">
+        ${mascotSVG({ body: st.cookieChoice==="accepted"?"#FF3B3B":"#B8B2AA", eyes:"#0A0A0D", size:60, expr: st.cookieChoice==="accepted"?"wink":"normal" })}
+        <span class="mono text-xs font-bold tracking-[0.14em] uppercase">${st.cookieChoice==="accepted"?"DIIZINKAN — MAKASIH!":"DITOLAK — TETAP AMAN"}</span>
+      </div>`}
+    </div>`;
+  } else if (id === "maint") {
+    meta = { num: "23", group: "COMMUNITY & SYSTEM", title: "DexMaintenance", desc: "Satu komponen poster sistem Neo-Swiss untuk 3 kondisi darurat: 500 Server Error, Maintenance, dan Offline." };
+    controls = `<div class="flex flex-wrap gap-1.5">${[["500","500 Error"],["maintenance","Maintenance"],["offline","Offline"]].map(([k,l]) => `<button data-mt="${k}" class="ctrl-btn ${st.maintState===k?"on":""}">${l}</button>`).join("")}</div>`;
+    const mc = {
+      "500": { code:"ERR · 500", acc:"#FF3B3B", title:"Server lagi kaget.", sub:"Ada kendala di sisi server. Coba muat ulang sebentar lagi.", btn:"Muat Ulang", expr:"confused" },
+      maintenance: { code:"SYS · MAINT", acc:"#FFD63B", title:"Lagi dirapiin sebentar.", sub:"Update reader engine sedang berlangsung. Kembali lagi nanti.", btn:"Cek Status", expr:"sleepy" },
+      offline: { code:"NET · OFFLINE", acc:"#B8B2AA", title:"Koneksi terputus.", sub:"Periksa internetmu untuk lanjut membaca chapter terbaru.", btn:"Coba Lagi", expr:"upsideDown" },
+    }[st.maintState];
+    stageHtml = `<div class="bg-[#0A0A0D] text-[#F6F2EB] flex flex-col justify-between overflow-hidden">
+      <div class="px-6 py-3.5 flex justify-between border-b border-white/15 mono text-[11px] font-bold tracking-[0.16em]">
+        <span style="color:${mc.acc}">${mc.code}</span><span class="text-white/40">DEXKOMIK.WEB.ID</span>
+      </div>
+      <div class="px-6 py-9 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-[18px] grid place-items-center mb-4" style="background:${mc.acc}">
+          ${mascotSVG({ body:"#0A0A0D", eyes:mc.acc, size:42, expr:mc.expr, eyeClass:mc.expr==="confused"?"anim-look":"" })}
+        </div>
+        <div class="text-2xl font-black tracking-tight">${mc.title}</div>
+        <p class="mt-1.5 text-xs text-white/60 max-w-sm">${mc.sub}</p>
+        <button class="mt-5 px-5 py-2 text-xs font-black uppercase tracking-[0.14em] text-[#0A0A0D] cursor-pointer" style="background:${mc.acc}">↻ ${mc.btn}</button>
+      </div>
+      <div class="h-2 grid" style="grid-template-columns:3fr 2fr 1fr 1fr">
+        <div style="background:${mc.acc}"></div><div class="bg-[#F6F2EB]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#1B1B22]"></div>
+      </div>
+    </div>`;
   }
 
   return `
@@ -1363,7 +1541,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">19 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">24 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -1623,6 +1801,48 @@ function wireEvents() {
     st.skelLoading = !st.skelLoading;
     renderAll();
   });
+
+  // DexReactionBar
+  c.querySelectorAll("[data-rk]").forEach(btn => btn.addEventListener("click", () => {
+    const k = btn.dataset.rk;
+    st.reactions = st.reactions.map(it => it.key === k ? { ...it, active: !it.active, count: it.count + (it.active ? -1 : 1) } : it);
+    renderAll();
+  }));
+
+  // DexRating
+  c.querySelectorAll("[data-rt]").forEach(btn => btn.addEventListener("click", () => {
+    st.rating = Number(btn.dataset.rt);
+    renderAll();
+  }));
+
+  // DexNotificationBell
+  document.getElementById("bell-toggle")?.addEventListener("click", () => {
+    st.bellOpen = !st.bellOpen;
+    renderAll();
+  });
+  document.getElementById("bell-read")?.addEventListener("click", () => {
+    const hasUnread = st.notifs.some(x => x.unread);
+    st.notifs = hasUnread
+      ? st.notifs.map(x => ({ ...x, unread: false }))
+      : st.notifs.map((x, i) => ({ ...x, unread: i < 2 }));
+    renderAll();
+  });
+
+  // DexCookieBanner
+  c.querySelectorAll("[data-ck]").forEach(btn => btn.addEventListener("click", () => {
+    st.cookieChoice = btn.dataset.ck;
+    renderAll();
+  }));
+  document.getElementById("ck-reset")?.addEventListener("click", () => {
+    st.cookieChoice = "pending";
+    renderAll();
+  });
+
+  // DexMaintenance
+  c.querySelectorAll("[data-mt]").forEach(btn => btn.addEventListener("click", () => {
+    st.maintState = btn.dataset.mt;
+    renderAll();
+  }));
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {

@@ -33,3 +33,17 @@ export type {
   DexAvatarStatus,
   DexBadgeTone,
 } from "./DexExtras";
+
+export {
+  DexReactionBar,
+  DexRating,
+  DexNotificationBell,
+  DexCookieBanner,
+  DexMaintenance,
+} from "./DexCommunity";
+export type {
+  DexReactionKey,
+  DexReactionItem,
+  DexNotifItem,
+  DexSystemState,
+} from "./DexCommunity";
