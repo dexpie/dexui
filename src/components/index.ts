@@ -47,3 +47,16 @@ export type {
   DexNotifItem,
   DexSystemState,
 } from "./DexCommunity";
+
+export {
+  DexPollCard,
+  DexCommentBox,
+  DexProgressBar,
+  DexModal,
+  DexRankList,
+} from "./DexComicKit";
+export type {
+  DexPollOption,
+  DexProgressVariant,
+  DexRankItem,
+} from "./DexComicKit";

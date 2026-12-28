@@ -242,7 +242,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.4</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.5</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -271,7 +271,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (23 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (28 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -312,8 +312,15 @@ const NAV_GROUPS = [
     { id: "cookie", num: "22", title: "DexCookieBanner" },
     { id: "maint",  num: "23", title: "DexMaintenance" },
   ]},
+  { label: "COMIC KIT", items: [
+    { id: "poll",     num: "24", title: "DexPollCard" },
+    { id: "comment",  num: "25", title: "DexCommentBox" },
+    { id: "progress", num: "26", title: "DexProgressBar" },
+    { id: "modal",    num: "27", title: "DexModal" },
+    { id: "rank",     num: "28", title: "DexRankList" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "24", title: "Tokens & Spec" },
+    { id: "tokens",  num: "29", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -423,6 +430,18 @@ const st = {
   ],
   cookieChoice: "pending", // pending | accepted | declined
   maintState: "maintenance", // 500 | maintenance | offline
+  pollOptions: [
+    { id: "wrapped", label: "Sudah coba DexKomik Wrapped 2026", votes: 18 },
+    { id: "android", label: "Lagi nunggu update APK v0.8.1", votes: 11 },
+    { id: "both",    label: "Dua-duanya gas!", votes: 24 },
+  ],
+  pollVoted: null,
+  commentRevealed: false,
+  commentLiked: false,
+  progValue: 64,
+  progVariant: "runner", // hairline | segments | runner
+  modalOpen: false,
+  rankPicked: "Wind Breaker",
 };
 
 let flipInterval = null;
@@ -725,6 +744,66 @@ const CODE_SNIPPETS = {
 />`,
     html: `<!-- Poster system state untuk error 500, maintenance, & mode offline -->`
   },
+  poll: {
+    tsx: `import { DexPollCard } from "@/components/dexui";
+
+<DexPollCard
+  question="Fitur DexKomik favoritmu minggu ini?"
+  options={[
+    { id: "wrapped", label: "Sudah coba DexKomik Wrapped 2026", votes: 18 },
+    { id: "android", label: "Lagi nunggu update APK v0.8.1", votes: 11 },
+    { id: "both", label: "Dua-duanya gas!", votes: 24 },
+  ]}
+  onVote={(id) => console.log("vote:", id)}
+/>`,
+    html: `<!-- Polling flat hairline + bar merah #FF3B3B + tabular vote count -->`
+  },
+  comment: {
+    tsx: `import { DexCommentBox } from "@/components/dexui";
+
+<DexCommentBox
+  author="dexpie"
+  chapter="Ch. 372"
+  time="4m lalu"
+  text="Plot twist di panel terakhir gila banget, nggak nyangka akhirnya dia balik!"
+  spoiler
+  initialLikes={14}
+/>`,
+    html: `<!-- Komentar reader dengan DexAvatar, pill chapter kuning, like & spoiler toggle solid -->`
+  },
+  progress: {
+    tsx: `import { DexProgressBar } from "@/components/dexui";
+
+<DexProgressBar
+  value={64}
+  variant="runner" // "hairline" | "segments" | "runner"
+  label="PROGRES BACA"
+/>`,
+    html: `<!-- Progress bar 3 varian; mode runner pakai maskot geser (wink di 100%) -->`
+  },
+  modal: {
+    tsx: `import { DexModal } from "@/components/dexui";
+
+<DexModal
+  open={open}
+  title="Join Discord DexKomik"
+  description="Dapatkan notif rilis chapter baru, request komik, dan ngobrol bareng pembaca lain."
+  confirmLabel="Join Sekarang →"
+  cancelLabel="Nanti"
+  onConfirm={() => setOpen(false)}
+  onClose={() => setOpen(false)}
+/>`,
+    html: `<!-- Dialog Neo-Swiss zero-blur dengan maskot ngintip di atas hairline -->`
+  },
+  rank: {
+    tsx: `import { DexRankList } from "@/components/dexui";
+
+<DexRankList
+  heading="KOMIK TERPOPULER"
+  onSelect={(item, rank) => console.log(rank, item.title)}
+/>`,
+    html: `<!-- Leaderboard Swiss 01–05 dengan angka tabular-nums & indikator tren kuning -->`
+  },
 };
 
 function renderSidebar() {
@@ -807,6 +886,11 @@ function renderOverview() {
     { id: "bell",   num: "21", name: "DexNotificationBell", desc: "Lonceng update goyang saat hover + dropdown notif." },
     { id: "cookie", num: "22", name: "DexCookieBanner", desc: "Kartu izin cookie Neo-Swiss dengan maskot ngintip." },
     { id: "maint",  num: "23", name: "DexMaintenance", desc: "Poster sistem untuk error 500, Maintenance, & Offline." },
+    { id: "poll",     num: "24", name: "DexPollCard", desc: "Polling komunitas flat hairline dengan bar merah & tabular vote." },
+    { id: "comment",  num: "25", name: "DexCommentBox", desc: "Komentar reader dengan DexAvatar, pill chapter, like & spoiler toggle." },
+    { id: "progress", num: "26", name: "DexProgressBar", desc: "Progress bar 3 varian: hairline, segments, & runner maskot." },
+    { id: "modal",    num: "27", name: "DexModal", desc: "Dialog konfirmasi zero-blur dengan maskot ngintip di atas hairline." },
+    { id: "rank",     num: "28", name: "DexRankList", desc: "Leaderboard Swiss 01–05 untuk daftar komik terpopuler." },
   ];
 
   return `
@@ -828,7 +912,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">23 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">28 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -1512,6 +1596,187 @@ function renderComponent(id) {
         <div style="background:${mc.acc}"></div><div class="bg-[#F6F2EB]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#1B1B22]"></div>
       </div>
     </div>`;
+  } else if (id === "poll") {
+    meta = { num: "24", group: "COMIC KIT", title: "DexPollCard", desc: "Polling komunitas flat hairline untuk dexkomik.web.id: bar merah #FF3B3B animasi saat vote, angka tabular-nums, dan maskot wink konfirmasi." };
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">${st.pollVoted ? "VOTE TERCATAT: " + st.pollVoted.toUpperCase() : "KLIK SALAH SATU OPSI UNTUK VOTE"}</span><button id="poll-reset" class="ctrl-btn">↻ Reset Poll</button></div>`;
+    const total = st.pollOptions.reduce((acc, o) => acc + o.votes, 0) || 1;
+    stageHtml = `<div class="min-h-[330px] ${getStageClass()} flex items-center justify-center p-6">
+      <div class="w-full max-w-[420px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden">
+        <div class="px-5 py-3 border-b border-white/15 flex items-center justify-between mono text-[11px] font-bold tracking-[0.14em]">
+          <span class="text-[#FFD63B]">POLL · KOMUNITAS</span>
+          <span class="text-white/50 tabular-nums">${total} VOTE</span>
+        </div>
+        <div class="p-5">
+          <h3 class="text-base font-black tracking-tight leading-snug">Fitur DexKomik favoritmu minggu ini?</h3>
+          <div class="mt-4 space-y-2">
+            ${st.pollOptions.map(o => {
+              const pct = Math.round((o.votes / total) * 100);
+              const isPicked = st.pollVoted === o.id;
+              return `<button data-poll="${o.id}" class="relative w-full text-left border overflow-hidden px-3.5 py-2.5 cursor-pointer transition-colors ${isPicked ? "border-[#FF3B3B]" : "border-white/15 hover:border-white/40"}">
+                ${st.pollVoted && !isPicked ? `<span class="absolute inset-y-0 left-0 transition-[width] duration-300 ease-out" style="width:${pct}%;background:rgba(246,242,235,0.12)"></span>` : ""}
+                <span class="relative z-10 flex items-center justify-between gap-3">
+                  <span class="text-xs font-bold text-white/90">${o.label}</span>
+                  ${st.pollVoted ? `<span class="mono text-xs font-black tabular-nums text-white/60">${pct}%</span>` : ""}
+                </span>
+                ${isPicked ? `<span aria-hidden="true" class="absolute inset-0 z-20 px-3.5 py-2.5 flex items-center justify-between gap-3 bg-[#FF3B3B] text-[#0A0A0D] transition-[clip-path] duration-300 ease-out pointer-events-none" style="clip-path:inset(0 ${100 - pct}% 0 0)">
+                  <span class="text-xs font-bold">${o.label}</span>
+                  <span class="mono text-xs font-black tabular-nums">${pct}%</span>
+                </span>` : ""}
+              </button>`;
+            }).join("")}
+          </div>
+          ${st.pollVoted ? `<div class="mt-3.5 flex items-center gap-2 mono text-[11px] text-white/60 anim-pop">
+            ${mascotSVG({ body: "#FF3B3B", eyes: "#0A0A0D", size: 22, expr: "wink" })}
+            <span>TERIMA KASIH SUDAH VOTE</span>
+          </div>` : ""}
+        </div>
+      </div>
+    </div>`;
+  } else if (id === "comment") {
+    meta = { num: "25", group: "COMIC KIT", title: "DexCommentBox", desc: "Komentar reader dengan DexAvatar animasi, pill chapter kuning, toggle like, dan tombol spoiler solid tanpa border putus-putus." };
+    controls = `<div class="flex flex-wrap gap-1.5">
+      <button id="cm-toggle-spoiler" class="ctrl-btn">${st.commentRevealed ? "Sembunyikan Spoiler" : "Buka Spoiler"}</button>
+      <button id="cm-reset" class="ctrl-btn">↻ Reset</button>
+    </div>`;
+    const likes = 14 + (st.commentLiked ? 1 : 0);
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-6">
+      <div class="w-full max-w-[440px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] p-4">
+        <div class="flex items-start gap-3">
+          <div class="relative shrink-0 w-10 h-10 rounded-[12px] bg-[#FF3B3B] flex items-center justify-center">
+            ${mascotSVG({ body: "#110909", eyes: "#F6F2EB", size: 26, expr: st.commentLiked ? "wink" : "normal", eyeClass: st.commentLiked ? "" : "anim-blink" })}
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#22C55E] border-2 border-[#0A0A0D]"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-black tracking-tight truncate">@dexpie</span>
+                <span class="px-1.5 py-0.5 bg-[#FFD63B] text-[#0A0A0D] mono text-[10px] font-black shrink-0">Ch. 372</span>
+              </div>
+              <span class="mono text-[10px] text-white/40 shrink-0">4m lalu</span>
+            </div>
+            <div class="mt-2.5">
+              ${st.commentRevealed
+                ? `<p class="text-xs text-white/90 leading-relaxed">Plot twist di panel terakhir gila banget, nggak nyangka akhirnya dia balik!</p>`
+                : `<button id="cm-reveal" class="w-full py-2.5 px-3.5 border border-white/20 bg-[#14141A] text-left flex items-center justify-between cursor-pointer hover:border-[#FF3B3B] transition-colors">
+                    <span class="mono text-[11px] font-black tracking-[0.12em] text-[#FF3B3B]">SPOILER — BUKA</span>
+                    <span class="mono text-[11px] text-white/50">→</span>
+                  </button>`}
+            </div>
+            <div class="mt-3 flex items-center gap-4 mono text-[11px]">
+              <button id="cm-like" class="font-bold cursor-pointer transition ${st.commentLiked ? "text-[#FF3B3B]" : "text-white/50 hover:text-white"}">${st.commentLiked ? "♥" : "♡"} ${likes}</button>
+              ${st.commentRevealed ? `<button id="cm-hide" class="text-white/40 hover:text-white cursor-pointer">SEMBUNYIKAN</button>` : ""}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  } else if (id === "progress") {
+    meta = { num: "26", group: "COMIC KIT", title: "DexProgressBar", desc: "Progress baca & unduhan dalam 3 varian flat: hairline, segments (10 blok, kuning di 100%), dan runner dengan maskot geser." };
+    controls = `<div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex gap-1.5">${[["hairline","Hairline"],["segments","Segments"],["runner","Runner"]].map(([k,l]) => `<button data-pv="${k}" class="ctrl-btn ${st.progVariant===k?"on":""}">${l}</button>`).join("")}</div>
+      <div class="flex items-center gap-2.5">
+        <span class="mono text-[10px] font-bold text-dim">VALUE</span>
+        <input id="prog-slider" type="range" min="0" max="100" value="${st.progValue}" class="w-32 sm:w-44 accent-[#FF3B3B] cursor-pointer" />
+        <span id="prog-ctrl-val" class="mono text-[11px] font-black w-9 text-right tabular-nums">${st.progValue}%</span>
+      </div>
+    </div>`;
+    const pct = Math.max(0, Math.min(100, Math.round(st.progValue)));
+    const isCream = stageBg === "cream";
+    const trackBg = isCream ? "rgba(10,10,13,0.14)" : "rgba(246,242,235,0.14)";
+    const labelCol = isCream ? "text-[#0A0A0D]/60" : "text-white/60";
+    const runnerBody = pct === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F6F2EB");
+    const runnerEye = pct === 100 ? "#0A0A0D" : (isCream ? "#F6F2EB" : "#0A0A0D");
+    stageHtml = `<div class="min-h-[240px] ${getStageClass()} flex items-center justify-center p-8">
+      <div id="prog-stage" class="w-full max-w-[420px]">
+        <div class="flex items-center justify-between mono text-[11px] font-bold tracking-[0.14em] mb-2">
+          <span class="${labelCol}">PROGRES BACA</span>
+          <span id="prog-pct" class="tabular-nums text-[#FF3B3B]">${pct}%</span>
+        </div>
+        ${st.progVariant === "hairline" ? `<div class="w-full h-1.5 overflow-hidden" style="background:${trackBg}">
+          <div id="prog-fill" class="h-full bg-[#FF3B3B] transition-[width] duration-150" style="width:${pct}%"></div>
+        </div>` : ""}
+        ${st.progVariant === "segments" ? `<div id="prog-segs" class="grid grid-cols-10 gap-1 h-3">
+          ${Array.from({ length: 10 }).map((_, i) => {
+            const lit = pct >= (i + 1) * 10;
+            return `<div class="transition-colors duration-150" style="background:${lit ? (pct === 100 ? "#FFD63B" : "#FF3B3B") : trackBg}"></div>`;
+          }).join("")}
+        </div>` : ""}
+        ${st.progVariant === "runner" ? `<div class="relative pt-8">
+          <div class="w-full h-2 overflow-hidden" style="background:${trackBg}">
+            <div id="prog-fill" class="h-full bg-[#FF3B3B] transition-[width] duration-150" style="width:${pct}%"></div>
+          </div>
+          <div id="prog-runner" class="absolute top-0 -translate-x-1/2 transition-[left] duration-150" style="left:${Math.max(5, Math.min(95, pct))}%">
+            ${mascotSVG({ body: runnerBody, eyes: runnerEye, size: 28, expr: pct === 100 ? "wink" : "normal" })}
+          </div>
+        </div>` : ""}
+      </div>
+    </div>`;
+  } else if (id === "modal") {
+    meta = { num: "27", group: "COMIC KIT", title: "DexModal", desc: "Dialog konfirmasi Neo-Swiss zero-blur (tanpa backdrop blur atau drop shadow) dengan maskot ngintip rapi di atas hairline." };
+    controls = `<div class="flex gap-1.5">
+      <button id="md-toggle" class="ctrl-btn ${st.modalOpen ? "on" : ""}">${st.modalOpen ? "Tutup Dialog" : "Buka Dialog"}</button>
+    </div>`;
+    stageHtml = `<div class="relative h-[340px] ${getStageClass()} flex flex-col items-center justify-center p-6 overflow-hidden">
+      <div class="text-center">
+        <div class="mono text-[10px] font-bold tracking-[0.16em] opacity-50 mb-3">DEXKOMIK · READER PAGE</div>
+        <button id="md-open" class="px-5 py-2.5 bg-[#FF3B3B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.12em] cursor-pointer hover:opacity-90">
+          Buka Dialog →
+        </button>
+      </div>
+      ${st.modalOpen ? `<div id="md-backdrop" class="absolute inset-0 bg-black/75 flex items-center justify-center p-5 z-20">
+        <div class="relative w-full max-w-[380px] pt-8 anim-pop">
+          <div class="absolute left-6 top-0 h-10 overflow-hidden flex items-end pointer-events-none">
+            <div class="-mb-3">${mascotSVG({ body: "#FF3B3B", eyes: "#0A0A0D", size: 48, tilt: 6, eyeClass: "anim-blink" })}</div>
+          </div>
+          <div class="bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-white/15 mono text-[10px] font-bold tracking-[0.16em]">
+              <span class="text-[#FF3B3B]">DEXKOMIK · DIALOG</span>
+              <button data-md-close class="text-white/50 hover:text-white cursor-pointer">ESC</button>
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-black tracking-tight">Join Discord DexKomik</h3>
+              <p class="mt-2 text-xs text-white/70 leading-relaxed">Dapatkan notif rilis chapter baru, request komik, dan ngobrol bareng pembaca lain.</p>
+              <div class="mt-5 grid grid-cols-[1fr_1.6fr] gap-2">
+                <button data-md-close class="py-2.5 border border-white/20 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer hover:border-white">Nanti</button>
+                <button data-md-close class="py-2.5 bg-[#FF3B3B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.12em] cursor-pointer hover:opacity-90">Join Sekarang →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>` : ""}
+    </div>`;
+  } else if (id === "rank") {
+    meta = { num: "28", group: "COMIC KIT", title: "DexRankList", desc: "Leaderboard Swiss 01–05 untuk KOMIK TERPOPULER dexkomik.web.id dengan angka tabular-nums dan indikator tren kuning." };
+    const items = [
+      { title: "Wind Breaker", meta: "Manga · Ch. 240", trend: "up" },
+      { title: "KAMUDO", meta: "Manga · Ch. 5.1", trend: "up" },
+      { title: "Blue Lock", meta: "Manga · Ch. 372", trend: "same" },
+      { title: "Hitoribocchi no Isekai", meta: "Manga · Ch. 343", trend: "up" },
+      { title: "Kanojo Okarishimasu", meta: "Manga · Ch. 453", trend: "same" },
+    ];
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">DIPILIH: <span class="text-[#FF3B3B] font-black">${st.rankPicked.toUpperCase()}</span></span><span class="mono text-[10px] text-dim">KLIK ITEM</span></div>`;
+    stageHtml = `<div class="min-h-[360px] ${getStageClass()} flex items-center justify-center p-6">
+      <div class="w-full max-w-[380px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden">
+        <div class="px-4 py-3 border-b border-white/15 flex items-center justify-between">
+          <span class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">KOMIK TERPOPULER</span>
+          <span class="mono text-[10px] text-white/40">TOP ${items.length}</span>
+        </div>
+        <div class="divide-y divide-white/10">
+          ${items.map((item, idx) => {
+            const isFirst = idx === 0;
+            const isSel = st.rankPicked === item.title;
+            return `<button data-rank="${item.title}" class="w-full px-4 py-3 flex items-center gap-4 text-left hover:bg-white/5 transition-all group cursor-pointer ${isSel ? "bg-white/5 border-l-2 border-[#FF3B3B]" : "border-l-2 border-transparent"}">
+              <span class="mono text-2xl font-black tracking-tighter tabular-nums w-8 shrink-0 ${isFirst || isSel ? "text-[#FF3B3B]" : "text-white/40 group-hover:text-white"}">0${idx + 1}</span>
+              <div class="flex-1 min-w-0">
+                <div class="text-sm font-black tracking-tight truncate group-hover:translate-x-1 transition-transform">${item.title}</div>
+                <div class="mono text-[10px] text-white/50 mt-0.5">${item.meta}</div>
+              </div>
+              <span class="mono text-xs font-bold ${item.trend === "up" ? "text-[#FFD63B]" : "text-white/25"}">${item.trend === "up" ? "▲" : "—"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+      </div>
+    </div>`;
   }
 
   return `
@@ -1541,7 +1806,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">24 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">29 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -1841,6 +2106,84 @@ function wireEvents() {
   // DexMaintenance
   c.querySelectorAll("[data-mt]").forEach(btn => btn.addEventListener("click", () => {
     st.maintState = btn.dataset.mt;
+    renderAll();
+  }));
+
+  // DexPollCard
+  c.querySelectorAll("[data-poll]").forEach(btn => btn.addEventListener("click", () => {
+    const pid = btn.dataset.poll;
+    if (st.pollVoted === pid) return;
+    st.pollOptions = st.pollOptions.map(o => {
+      if (o.id === pid) return { ...o, votes: o.votes + 1 };
+      if (o.id === st.pollVoted) return { ...o, votes: Math.max(0, o.votes - 1) };
+      return o;
+    });
+    st.pollVoted = pid;
+    renderAll();
+  }));
+  document.getElementById("poll-reset")?.addEventListener("click", () => {
+    st.pollOptions = [
+      { id: "wrapped", label: "Sudah coba DexKomik Wrapped 2026", votes: 18 },
+      { id: "android", label: "Lagi nunggu update APK v0.8.1", votes: 11 },
+      { id: "both",    label: "Dua-duanya gas!", votes: 24 },
+    ];
+    st.pollVoted = null;
+    renderAll();
+  });
+
+  // DexCommentBox
+  document.getElementById("cm-reveal")?.addEventListener("click", () => { st.commentRevealed = true; renderAll(); });
+  document.getElementById("cm-hide")?.addEventListener("click", () => { st.commentRevealed = false; renderAll(); });
+  document.getElementById("cm-toggle-spoiler")?.addEventListener("click", () => { st.commentRevealed = !st.commentRevealed; renderAll(); });
+  document.getElementById("cm-like")?.addEventListener("click", () => { st.commentLiked = !st.commentLiked; renderAll(); });
+  document.getElementById("cm-reset")?.addEventListener("click", () => { st.commentRevealed = false; st.commentLiked = false; renderAll(); });
+
+  // DexProgressBar
+  c.querySelectorAll("[data-pv]").forEach(btn => btn.addEventListener("click", () => {
+    st.progVariant = btn.dataset.pv;
+    renderAll();
+  }));
+  document.getElementById("prog-slider")?.addEventListener("input", (e) => {
+    const val = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+    st.progValue = val;
+    const ctrlVal = document.getElementById("prog-ctrl-val");
+    const pctEl = document.getElementById("prog-pct");
+    if (ctrlVal) ctrlVal.textContent = val + "%";
+    if (pctEl) pctEl.textContent = val + "%";
+    const fill = document.getElementById("prog-fill");
+    if (fill) fill.style.width = val + "%";
+    const runner = document.getElementById("prog-runner");
+    if (runner) {
+      runner.style.left = Math.max(5, Math.min(95, val)) + "%";
+      const isCream = stageBg === "cream";
+      const body = val === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F6F2EB");
+      const eyes = val === 100 ? "#0A0A0D" : (isCream ? "#F6F2EB" : "#0A0A0D");
+      runner.innerHTML = mascotSVG({ body, eyes, size: 28, expr: val === 100 ? "wink" : "normal" });
+    }
+    const segs = document.getElementById("prog-segs");
+    if (segs) {
+      const trackBg = stageBg === "cream" ? "rgba(10,10,13,0.14)" : "rgba(246,242,235,0.14)";
+      Array.from(segs.children).forEach((el, i) => {
+        const lit = val >= (i + 1) * 10;
+        el.style.background = lit ? (val === 100 ? "#FFD63B" : "#FF3B3B") : trackBg;
+      });
+    }
+  });
+
+  // DexModal
+  document.getElementById("md-open")?.addEventListener("click", () => { st.modalOpen = true; renderAll(); });
+  document.getElementById("md-toggle")?.addEventListener("click", () => { st.modalOpen = !st.modalOpen; renderAll(); });
+  c.querySelectorAll("[data-md-close]").forEach(btn => btn.addEventListener("click", () => {
+    st.modalOpen = false;
+    renderAll();
+  }));
+  document.getElementById("md-backdrop")?.addEventListener("click", (e) => {
+    if (e.target.id === "md-backdrop") { st.modalOpen = false; renderAll(); }
+  });
+
+  // DexRankList
+  c.querySelectorAll("[data-rank]").forEach(btn => btn.addEventListener("click", () => {
+    st.rankPicked = btn.dataset.rank;
     renderAll();
   }));
 

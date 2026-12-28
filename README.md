@@ -1,10 +1,10 @@
-# DexUI v1.4
+# DexUI v1.5
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community reactions, & brand kit untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community reactions, comic kit, & brand kit untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
-- `index.html` — Aplikasi showcase & dokumentasi interaktif (**23 komponen** + tokens).
+- `index.html` — Aplikasi showcase & dokumentasi interaktif (**28 komponen** + tokens).
 - `vercel.json` — Konfigurasi statis agar Vercel menyajikan root `index.html`.
 - `src/components/` — Komponen React / Next.js + Tailwind tanpa dependency eksternal:
   - `DexMascot.tsx` — Maskot geometris miring (5 ekspresi, 4 colorway, cursor eye-tracking).
@@ -15,6 +15,7 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community
   - `DexInteractive.tsx` — `DexCommandPalette`, `DexDock`, `DexToggleTabs`, `DexReaderHUD`.
   - `DexExtras.tsx` — `DexAvatar` (6 mood animasi, 6 palet, status dot), `DexBadge`, `DexSkeletonCard`.
   - `DexCommunity.tsx` — `DexReactionBar`, `DexRating`, `DexNotificationBell`, `DexCookieBanner`, `DexMaintenance`.
+  - `DexComicKit.tsx` — `DexPollCard`, `DexCommentBox`, `DexProgressBar`, `DexModal`, `DexRankList`.
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
@@ -22,18 +23,18 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community
 
 ```tsx
 import {
-  DexReactionBar,
-  DexRating,
-  DexNotificationBell,
-  DexCookieBanner,
-  DexMaintenance,
+  DexPollCard,
+  DexCommentBox,
+  DexProgressBar,
+  DexModal,
+  DexRankList,
 } from "@/components/dexui";
 
-<DexReactionBar onReact={(key, active) => console.log(key, active)} />
-<DexRating value={score} onChange={setScore} />
-<DexNotificationBell />
-<DexCookieBanner open={!consent} onAccept={accept} onDecline={decline} />
-<DexMaintenance state="maintenance" onRetry={() => location.reload()} />
+<DexPollCard onVote={(id) => console.log("vote", id)} />
+<DexCommentBox author="dexpie" chapter="Ch. 372" spoiler />
+<DexProgressBar value={64} variant="runner" />
+<DexModal open={open} onConfirm={join} onClose={close} />
+<DexRankList onSelect={(item, rank) => console.log(rank, item.title)} />
 ```
 
 ## Palet Token
