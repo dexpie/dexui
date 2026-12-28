@@ -1,10 +1,10 @@
-# DexUI v2.1
+# DexUI v2.2
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, motion-crafted cards, & organic rounded components untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, & cute micro-interactions untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
-- `index.html` — Aplikasi showcase & dokumentasi interaktif (**33 komponen** + tokens).
+- `index.html` — Aplikasi showcase & dokumentasi interaktif (**38 komponen** + tokens).
 - `vercel.json` — Konfigurasi statis agar Vercel menyajikan root `index.html`.
 - `src/components/` — Komponen React / Next.js + Tailwind tanpa dependency eksternal:
   - `DexMascot.tsx` — Maskot geometris miring (5 ekspresi, 4 colorway, cursor eye-tracking).
@@ -17,6 +17,7 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, motion-cr
   - `DexCommunity.tsx` — `DexReactionBar` (ink-flood fill), `DexRating` (magnetic wave + verdict roll), `DexNotificationBell`, `DexCookieBanner` (reactive mascot), `DexMaintenance` (living kinetic poster).
   - `DexComicKit.tsx` — `DexPollCard` (perforated ballot + stamp), `DexCommentBox` (ink-wipe spoiler + burst ring), `DexProgressBar` (velocity runner), `DexModal` (choreographed dialog), `DexRankList` (gliding cursor + live poster sparkline).
   - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
+  - `DexCute.tsx` — `DexThemeToggle`, `DexLikeOrb`, `DexSearchPill`, `DexVolumePill`, `DexScrollPet` (cute rounded micro-interactions).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
@@ -24,18 +25,18 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, motion-cr
 
 ```tsx
 import {
-  DexSpeechBubble,
-  DexStreakDial,
-  DexChapterPills,
-  DexMoodFab,
-  DexBookmarkStamp,
+  DexThemeToggle,
+  DexLikeOrb,
+  DexSearchPill,
+  DexVolumePill,
+  DexScrollPet,
 } from "@/components/dexui";
 
-<DexSpeechBubble variant="dialogue" />
-<DexStreakDial initialDays={14} goal={30} />
-<DexChapterPills chapters={["368", "369", "370", "371", "372"]} latest="372" />
-<DexMoodFab onAction={(key) => console.log(key)} />
-<DexBookmarkStamp title="Blue Lock" chapter="Ch. 372" />
+<DexThemeToggle dark={isDark} onChange={setIsDark} />
+<DexLikeOrb initialCount={128} />
+<DexSearchPill onSearch={(q) => console.log(q)} />
+<DexVolumePill label="Lo-Fi Baca" />
+<DexScrollPet progress={scrollPct} />
 ```
 
 ## Palet Token

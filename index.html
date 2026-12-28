@@ -316,8 +316,17 @@
   .anim-round-stamp { animation: d-round-stamp 0.38s var(--ease-pop) both; }
   .anim-pulse-ring { animation: d-pulse-ring 0.65s var(--ease-spring) forwards; }
 
+  @keyframes d-eq { 0%,100%{transform:scaleY(.28)} 50%{transform:scaleY(1)} }
+  @keyframes d-twinkle { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(.45);opacity:.25} }
+  @keyframes d-dot-burst { 0%{transform:translate(0,0) scale(1);opacity:1} 45%{opacity:1} 100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0} }
+  @keyframes d-orb-pop { 0%{transform:scale(.84)} 45%{transform:scale(1.13)} 75%{transform:scale(.97)} 100%{transform:scale(1)} }
+  .anim-eq { transform-origin:center; animation: d-eq 0.82s ease-in-out infinite; }
+  .anim-twinkle { animation: d-twinkle 1.8s ease-in-out infinite; }
+  .anim-dot-burst { animation: d-dot-burst 0.72s var(--ease-spring) forwards; }
+  .anim-orb-pop { animation: d-orb-pop 0.42s var(--ease-pop); }
+
   @media (prefers-reduced-motion: reduce) {
-    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop {
       animation: none !important;
     }
   }
@@ -350,7 +359,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.1</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.2</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -379,7 +388,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (33 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (38 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -434,8 +443,15 @@ const NAV_GROUPS = [
     { id: "fab",      num: "32", title: "DexMoodFab" },
     { id: "stamp",    num: "33", title: "DexBookmarkStamp" },
   ]},
+  { label: "MICRO & CUTE", items: [
+    { id: "themetoggle", num: "34", title: "DexThemeToggle" },
+    { id: "likeorb",     num: "35", title: "DexLikeOrb" },
+    { id: "searchpill",  num: "36", title: "DexSearchPill" },
+    { id: "volpill",     num: "37", title: "DexVolumePill" },
+    { id: "scrollpet",   num: "38", title: "DexScrollPet" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "34", title: "Tokens & Spec" },
+    { id: "tokens",  num: "39", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -564,6 +580,13 @@ const st = {
   chapIdx: 4,
   fabOpen: true,
   stampDone: false,
+  cuteDark: true,
+  likeOrbOn: false,
+  likeOrbBurst: 0,
+  searchOpen: true,
+  searchQuery: "",
+  volOn: true,
+  petPct: 48,
 };
 
 let flipInterval = null;
@@ -967,6 +990,39 @@ const CODE_SNIPPETS = {
 />`,
     html: `<!-- Kartu pass berbentuk lengkung (arch) dengan cap stempel bulat interaktif -->`
   },
+  themetoggle: {
+    tsx: `import { DexThemeToggle } from "@/components/dexui";
+
+<DexThemeToggle dark={isDark} onChange={setIsDark} />`,
+    html: `<!-- Toggle pill siang/malam dengan maskot ngantuk & bintang berkedip -->`
+  },
+  likeorb: {
+    tsx: `import { DexLikeOrb } from "@/components/dexui";
+
+<DexLikeOrb initialCount={128} onToggle={(liked) => console.log(liked)} />`,
+    html: `<!-- Tombol suka bulat membal dengan letupan titik geometris & angka roll -->`
+  },
+  searchpill: {
+    tsx: `import { DexSearchPill } from "@/components/dexui";
+
+<DexSearchPill
+  suggestions={["Blue Lock", "Wind Breaker", "KAMUDO", "Plaything"]}
+  onSearch={(q) => console.log(q)}
+/>`,
+    html: `<!-- Kapsul pencarian melebar halus dari tombol bulat + saran pill -->`
+  },
+  volpill: {
+    tsx: `import { DexVolumePill } from "@/components/dexui";
+
+<DexVolumePill label="Lo-Fi Baca" onChange={(on) => console.log(on)} />`,
+    html: `<!-- Kapsul audio baca dengan 5 bar equalizer menari & maskot toggle -->`
+  },
+  scrollpet: {
+    tsx: `import { DexScrollPet } from "@/components/dexui";
+
+<DexScrollPet progress={scrollPct} />`,
+    html: `<!-- Companion orb melayang: sleepy → normal → hype → wink kuning di 100% -->`
+  },
 };
 
 function renderSidebar() {
@@ -1059,6 +1115,11 @@ function renderOverview() {
     { id: "chappill", num: "31", name: "DexChapterPills", desc: "Kapsul chapter switcher dengan sliding pill indikator halus." },
     { id: "fab",      num: "32", name: "DexMoodFab", desc: "Tombol bulat FAB yang mekar jadi 4 aksi melengkung (quarter arc)." },
     { id: "stamp",    num: "33", name: "DexBookmarkStamp", desc: "Pass baca berbentuk lengkung (arch) dengan cap stempel bulat." },
+    { id: "themetoggle", num: "34", name: "DexThemeToggle", desc: "Toggle pill siang/malam dengan maskot ngantuk & bintang berkedip." },
+    { id: "likeorb",     num: "35", name: "DexLikeOrb", desc: "Tombol suka bulat membal dengan letupan titik geometris." },
+    { id: "searchpill",  num: "36", name: "DexSearchPill", desc: "Kapsul pencarian yang melebar halus dari tombol bulat." },
+    { id: "volpill",     num: "37", name: "DexVolumePill", desc: "Kapsul audio baca dengan 5 bar equalizer menari." },
+    { id: "scrollpet",   num: "38", name: "DexScrollPet", desc: "Companion orb lucu yang berubah ekspresi sesuai progres baca." },
   ];
 
   return `
@@ -1080,7 +1141,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">33 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">38 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -2213,6 +2274,122 @@ function renderComponent(id) {
         </div>
       </div>
     </div>`;
+  } else if (id === "themetoggle") {
+    meta = { num: "34", group: "MICRO & CUTE", title: "DexThemeToggle", desc: "Toggle pill siang/malam dengan maskot lucu yang berubah dari bangun (matahari kuning) ke ngantuk goyang (bintang berkedip)." };
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">MODE: <span class="text-[#FF3B3B] font-black">${st.cuteDark?"MALAM":"SIANG"}</span></span><span class="mono text-[10px] text-dim">KLIK TOGGLE</span></div>`;
+    const isDark = st.cuteDark;
+    stageHtml = `<div class="min-h-[260px] flex flex-col items-center justify-center gap-4 p-8 transition-colors duration-300" style="background:${isDark?"#0A0A0D":"#EFEAE0"};color:${isDark?"#F4F0E8":"#0A0A0D"}">
+      <button id="tt-btn" class="relative w-[132px] h-[62px] rounded-full p-2 cursor-pointer flex items-center transition-colors duration-300 tactile" style="background:${isDark?"#17171F":"#F4F0E8"};border:1px solid ${isDark?"rgba(255,255,255,0.14)":"rgba(10,10,13,0.12)"}">
+        <span class="absolute left-5 top-3.5 w-1.5 h-1.5 rounded-full bg-[#FFD63B] anim-twinkle" style="opacity:${isDark?1:0}"></span>
+        <span class="absolute left-9 bottom-4 w-1 h-1 rounded-full bg-[#F4F0E8] anim-twinkle" style="opacity:${isDark?0.75:0};animation-delay:0.6s"></span>
+        <span class="absolute left-12 top-5 w-1 h-1 rounded-full bg-[#FFD63B] anim-twinkle" style="opacity:${isDark?0.6:0};animation-delay:1.1s"></span>
+        <span class="absolute right-5 top-4 w-2 h-2 rounded-full bg-[#FF3B3B] transition-opacity duration-300" style="opacity:${isDark?0:0.85}"></span>
+        <span class="absolute right-9 bottom-3.5 w-1.5 h-1.5 rounded-full bg-[#FFD63B] transition-opacity duration-300" style="opacity:${isDark?0:1}"></span>
+        <span class="relative z-10 w-[46px] h-[46px] rounded-full grid place-items-center" style="background:${isDark?"#F4F0E8":"#FFD63B"};transform:translateX(${isDark?68:0}px);transition:transform 0.42s var(--ease-pop), background-color 0.3s">
+          <span class="${isDark?"anim-rock":""}">
+            ${mascotSVG({ body:"#0A0A0D", eyes:isDark?"#F4F0E8":"#FFD63B", size:28, expr:isDark?"sleepy":"normal", tilt:isDark?-4:8 })}
+          </span>
+        </span>
+      </button>
+      <span class="text-xs font-bold opacity-55">${isDark?"Mode malam — nyaman baca lama":"Mode siang — cerah & bersih"}</span>
+    </div>`;
+  } else if (id === "likeorb") {
+    meta = { num: "35", group: "MICRO & CUTE", title: "DexLikeOrb", desc: "Tombol suka bulat membal (squash & pop) dengan letupan 6 titik geometris merah-kuning, maskot wink, & angka roll!" };
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">${st.likeOrbOn?"DISUKAI ♥":"KLIK TOMBOL SUKA"}</span><button id="lo-reset" class="ctrl-btn tactile">↻ Reset</button></div>`;
+    const isCardCream = stageBg !== "cream";
+    const liked = st.likeOrbOn;
+    const count = 128 + (liked ? 1 : 0);
+    const dots = [
+      { bx:"-104px", by:"-42px", c:"#FF3B3B", s:8 },
+      { bx:"102px",  by:"-44px", c:"#FFD63B", s:9 },
+      { bx:"-118px", by:"6px",   c:"#FFD63B", s:7 },
+      { bx:"116px",  by:"8px",   c:"#FF3B3B", s:7 },
+      { bx:"-72px",  by:"48px",  c:"#FF3B3B", s:7 },
+      { bx:"74px",   by:"46px",  c:"#FFD63B", s:8 },
+    ];
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="relative inline-flex items-center justify-center">
+        ${st.likeOrbBurst > 0 && liked ? `<div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">${dots.map(d => `<span class="absolute rounded-full anim-dot-burst" style="width:${d.s+2}px;height:${d.s+2}px;background:${d.c};--bx:${d.bx};--by:${d.by}"></span>`).join("")}</div>` : ""}
+        <button id="lo-btn" class="relative z-10 inline-flex items-center gap-3.5 pl-3 pr-7 py-2.5 rounded-full cursor-pointer tactile ${liked?"bg-[#FF3B3B] text-[#F4F0E8] anim-orb-pop":(isCardCream?"paper-grain":"carbon-plate")}">
+          <span class="w-11 h-11 rounded-full grid place-items-center transition-colors duration-200" style="background:${liked?"#0A0A0D":(isCardCream?"#FF3B3B":"#1F1F28")}">
+            ${mascotSVG({ body:liked?"#FF3B3B":"#F4F0E8", eyes:liked?"#0A0A0D":"#110909", size:25, expr:liked?"wink":"normal" })}
+          </span>
+          <span class="text-[15px] font-black tracking-[-0.02em]">${liked?"Suka!":"Suka"}</span>
+          <span class="inline-block overflow-hidden h-[20px] leading-[20px]">
+            <span class="inline-block mono text-[14px] font-black tabular-nums ${liked?"anim-roll-up":"opacity-60"}">${count}</span>
+          </span>
+        </button>
+      </div>
+    </div>`;
+  } else if (id === "searchpill") {
+    meta = { num: "36", group: "MICRO & CUTE", title: "DexSearchPill", desc: "Kapsul pencarian hemat ruang yang melebar halus dari tombol bulat + saran komik berbentuk pill!" };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="sp-toggle-ctrl" class="ctrl-btn tactile">${st.searchOpen?"Kecilkan jadi Bulat":"Buka Kapsul"}</button><span class="mono text-[10px] text-dim hidden sm:inline">KETIK ATAU KLIK PILL</span></div>`;
+    const isCardCream = stageBg !== "cream";
+    const list = ["Blue Lock","Wind Breaker","KAMUDO","Plaything"];
+    const filtered = list.filter(x => x.toLowerCase().includes(st.searchQuery.toLowerCase()));
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex flex-col items-center justify-center p-8">
+      <div id="sp-shell" class="relative flex items-center rounded-full h-[54px] overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}" style="width:${st.searchOpen?320:54}px;transition:width 0.42s var(--ease-spring)">
+        <button id="sp-icon-btn" aria-label="Cari komik" class="w-[54px] h-[54px] shrink-0 rounded-full grid place-items-center cursor-pointer tactile">
+          ${mascotSVG({ body:isCardCream?"#0A0A0D":"#FF3B3B", eyes:isCardCream?"#F4F0E8":"#0A0A0D", size:26, expr:st.searchQuery.length?"wink":"normal", tilt:st.searchOpen?6:8 })}
+        </button>
+        ${st.searchOpen ? `<input id="sp-input" type="text" value="${escapeHtml(st.searchQuery)}" placeholder="Cari manga, manhwa..." class="flex-1 min-w-0 bg-transparent text-[13.5px] font-semibold focus:outline-none placeholder:opacity-40" />
+        <button id="sp-clear" class="w-9 h-9 mr-2 shrink-0 rounded-full grid place-items-center text-sm font-black opacity-55 hover:opacity-100 hover:bg-[#FF3B3B] hover:text-[#F4F0E8] cursor-pointer transition-colors">×</button>` : ""}
+      </div>
+      ${st.searchOpen && filtered.length ? `<div class="mt-3.5 flex flex-wrap justify-center gap-1.5 max-w-[330px] anim-slide-up">
+        ${filtered.map(item => `<button data-sp-pick="${item}" class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer tactile ${st.searchQuery===item?"bg-[#FF3B3B] text-[#F4F0E8]":(isCardCream?"bg-[#F4F0E8] text-[#0A0A0D] hover:bg-[#FFD63B]":"bg-white/10 text-[#F4F0E8] hover:bg-[#FF3B3B]")}">${item}</button>`).join("")}
+      </div>` : ""}
+    </div>`;
+  } else if (id === "volpill") {
+    meta = { num: "37", group: "MICRO & CUTE", title: "DexVolumePill", desc: "Kapsul audio baca santai dengan 5 bar equalizer membal saat ON — otomatis tidur (sleepy + dot datar) saat OFF." };
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">AUDIO: <span class="text-[#FF3B3B] font-black">${st.volOn?"ON":"OFF"}</span></span><span class="mono text-[10px] text-dim">KLIK KAPSUL</span></div>`;
+    const isCardCream = stageBg !== "cream";
+    const on = st.volOn;
+    const delays = [0, 0.22, 0.1, 0.34, 0.18];
+    stageHtml = `<div class="min-h-[250px] ${getStageClass()} flex items-center justify-center p-8">
+      <button id="vp-btn" class="inline-flex items-center gap-4 pl-2.5 pr-6 py-2.5 rounded-full cursor-pointer tactile ${isCardCream?"paper-grain":"carbon-plate"}">
+        <span class="w-11 h-11 rounded-full grid place-items-center transition-colors duration-300" style="background:${on?"#FF3B3B":(isCardCream?"#0A0A0D":"#24242E")}">
+          ${mascotSVG({ body:"#F4F0E8", eyes:on?"#FF3B3B":(isCardCream?"#0A0A0D":"#24242E"), size:23, expr:on?"normal":"sleepy" })}
+        </span>
+        <div class="flex items-center gap-1 h-5">
+          ${delays.map((d, i) => `<span class="w-1 h-full rounded-full transition-all duration-300 ${on?"anim-eq":""}" style="background:${on?(i%2===0?"#FF3B3B":(isCardCream?"#0A0A0D":"#F4F0E8")):"rgba(128,128,136,0.4)"};${on?"":"transform:scaleY(0.22)"};animation-delay:${d}s"></span>`).join("")}
+        </div>
+        <span class="text-[13px] font-black tracking-[-0.01em] whitespace-nowrap">${on?"Lo-Fi Baca":"Mati"}</span>
+      </button>
+    </div>`;
+  } else if (id === "scrollpet") {
+    meta = { num: "38", group: "MICRO & CUTE", title: "DexScrollPet", desc: "Orb teman baca melayang dengan progress ring — ekspresi berubah otomatis: 0–25% ngantuk, 26–74% asik baca, 75–99% lompat hype, 100% wink kuning!" };
+    controls = `<div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex gap-1.5">${[[15,"Zzz"],[48,"Baca"],[88,"Hype"],[100,"100%"]].map(([v,l]) => `<button data-pet-set="${v}" class="ctrl-btn tactile ${st.petPct===v?"on":""}">${l}</button>`).join("")}</div>
+      <div class="flex items-center gap-2.5">
+        <span class="mono text-[10px] font-bold text-dim">SCROLL</span>
+        <input id="pet-slider" type="range" min="0" max="100" value="${st.petPct}" class="w-32 sm:w-44 accent-[#FF3B3B] cursor-pointer" />
+        <span id="pet-ctrl-val" class="mono text-[11px] font-black w-9 text-right tabular-nums">${st.petPct}%</span>
+      </div>
+    </div>`;
+    const isCardCream = stageBg !== "cream";
+    const pct = st.petPct;
+    const isDone = pct === 100, isHype = pct >= 75 && pct < 100, isSleepy = pct <= 25;
+    const R = 36, C = 2 * Math.PI * R, offset = C * (1 - pct / 100);
+    const moodLbl = isDone ? "Selesai!" : isHype ? "Dikit lagi!" : isSleepy ? "Zzz..." : "Asik baca";
+    const animCls = isDone ? "anim-orb-pop" : isHype ? "anim-av-hype" : isSleepy ? "anim-rock" : "";
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="inline-flex items-center gap-5">
+        <div id="pet-orb" class="relative w-[88px] h-[88px] rounded-full grid place-items-center transition-colors duration-300 ${isDone?"bg-[#FFD63B] text-[#0A0A0D]":(isCardCream?"paper-grain":"carbon-plate")}">
+          ${isDone ? `<span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] pointer-events-none anim-pulse-ring"></span>` : ""}
+          <svg viewBox="0 0 84 84" width="88" height="88" class="absolute inset-0">
+            <circle cx="42" cy="42" r="${R}" fill="none" stroke="${isCardCream?"rgba(10,10,13,0.1)":"rgba(244,240,232,0.12)"}" stroke-width="5"/>
+            <circle id="pet-arc" cx="42" cy="42" r="${R}" fill="none" stroke="${isDone?"#FFD63B":"#FF3B3B"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset 0.2s var(--ease-spring)"/>
+          </svg>
+          <div id="pet-face" class="${animCls}">
+            ${mascotSVG({ body:isDone?"#0A0A0D":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:isDone?"#FFD63B":(isCardCream?"#F4F0E8":"#111116"), size:36, expr:isDone?"wink":(isSleepy?"sleepy":"normal") })}
+          </div>
+        </div>
+        <div class="min-w-[96px]">
+          <div id="pet-pct" class="text-3xl font-black tracking-[-0.04em] leading-none tabular-nums" style="color:${isDone?"#FFD63B":"#FF3B3B"}">${pct}%</div>
+          <div id="pet-lbl" class="mt-1.5 text-xs font-bold opacity-70">${moodLbl}</div>
+        </div>
+      </div>
+    </div>`;
   }
 
   return `
@@ -2242,7 +2419,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">34 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">39 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -2899,6 +3076,94 @@ function wireEvents() {
   const toggleStamp = () => { st.stampDone = !st.stampDone; renderAll(); };
   document.getElementById("st-btn")?.addEventListener("click", toggleStamp);
   document.getElementById("st-toggle-ctrl")?.addEventListener("click", toggleStamp);
+
+  // DexThemeToggle
+  document.getElementById("tt-btn")?.addEventListener("click", () => {
+    st.cuteDark = !st.cuteDark;
+    renderAll();
+  });
+
+  // DexLikeOrb
+  document.getElementById("lo-btn")?.addEventListener("click", () => {
+    st.likeOrbOn = !st.likeOrbOn;
+    if (st.likeOrbOn) st.likeOrbBurst += 1;
+    renderAll();
+  });
+  document.getElementById("lo-reset")?.addEventListener("click", () => {
+    st.likeOrbOn = false;
+    st.likeOrbBurst = 0;
+    renderAll();
+  });
+
+  // DexSearchPill
+  document.getElementById("sp-icon-btn")?.addEventListener("click", () => {
+    st.searchOpen = !st.searchOpen;
+    renderAll();
+  });
+  document.getElementById("sp-toggle-ctrl")?.addEventListener("click", () => {
+    st.searchOpen = !st.searchOpen;
+    renderAll();
+  });
+  document.getElementById("sp-clear")?.addEventListener("click", () => {
+    if (st.searchQuery) st.searchQuery = "";
+    else st.searchOpen = false;
+    renderAll();
+  });
+  document.getElementById("sp-input")?.addEventListener("input", (e) => {
+    st.searchQuery = e.target.value;
+    const val = st.searchQuery;
+    const pos = e.target.selectionStart;
+    renderAll();
+    const inp = document.getElementById("sp-input");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+  c.querySelectorAll("[data-sp-pick]").forEach(btn => btn.addEventListener("click", () => {
+    st.searchQuery = btn.dataset.spPick;
+    renderAll();
+  }));
+
+  // DexVolumePill
+  document.getElementById("vp-btn")?.addEventListener("click", () => {
+    st.volOn = !st.volOn;
+    renderAll();
+  });
+
+  // DexScrollPet — live scrubber updates ring, mood, color, and animation
+  const applyPet = (val) => {
+    st.petPct = val;
+    const isDone = val === 100, isHype = val >= 75 && val < 100, isSleepy = val <= 25;
+    const R = 36, C = 2 * Math.PI * R, offset = C * (1 - val / 100);
+    const arc = document.getElementById("pet-arc");
+    const orb = document.getElementById("pet-orb");
+    const face = document.getElementById("pet-face");
+    const pctEl = document.getElementById("pet-pct");
+    const lblEl = document.getElementById("pet-lbl");
+    const ctrlVal = document.getElementById("pet-ctrl-val");
+    const isCardCream = stageBg !== "cream";
+    if (ctrlVal) ctrlVal.textContent = val + "%";
+    if (pctEl) { pctEl.textContent = val + "%"; pctEl.style.color = isDone ? "#FFD63B" : "#FF3B3B"; }
+    if (lblEl) lblEl.textContent = isDone ? "Selesai!" : isHype ? "Dikit lagi!" : isSleepy ? "Zzz..." : "Asik baca";
+    if (arc) { arc.setAttribute("stroke-dashoffset", offset.toFixed(1)); arc.setAttribute("stroke", isDone ? "#FFD63B" : "#FF3B3B"); }
+    if (orb) {
+      orb.className = `relative w-[88px] h-[88px] rounded-full grid place-items-center transition-colors duration-300 ${isDone ? "bg-[#FFD63B] text-[#0A0A0D]" : (isCardCream ? "paper-grain" : "carbon-plate")}`;
+    }
+    if (face) {
+      face.className = isDone ? "anim-orb-pop" : isHype ? "anim-av-hype" : isSleepy ? "anim-rock" : "";
+      face.innerHTML = mascotSVG({
+        body: isDone ? "#0A0A0D" : (isCardCream ? "#0A0A0D" : "#F4F0E8"),
+        eyes: isDone ? "#FFD63B" : (isCardCream ? "#F4F0E8" : "#111116"),
+        size: 36,
+        expr: isDone ? "wink" : (isSleepy ? "sleepy" : "normal"),
+      });
+    }
+  };
+  document.getElementById("pet-slider")?.addEventListener("input", (e) => {
+    applyPet(Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)));
+  });
+  c.querySelectorAll("[data-pet-set]").forEach(btn => btn.addEventListener("click", () => {
+    st.petPct = Number(btn.dataset.petSet);
+    renderAll();
+  }));
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {

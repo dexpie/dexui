@@ -73,3 +73,11 @@ export type {
   DexBubbleVariant,
   DexFabAction,
 } from "./DexShapes";
+
+export {
+  DexThemeToggle,
+  DexLikeOrb,
+  DexSearchPill,
+  DexVolumePill,
+  DexScrollPet,
+} from "./DexCute";
