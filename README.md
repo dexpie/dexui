@@ -1,6 +1,6 @@
-# DexUI v1.6
+# DexUI v2.0
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community reactions, comic kit, & brand kit untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, & motion-crafted comic components untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
@@ -13,9 +13,9 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, community
   - `DexUIStates.tsx` — `Dex404` (`grid`, `split`, `marquee`), `DexEmptyState`, `DexChapterEnd`, `DexTrackedLogo`, `DexChapterToast`.
   - `DexAppSplash.tsx` — Boot splash 3-cut (`~1.9s`) + onboarding 3 langkah interaktif untuk APK Android `v0.8.0`.
   - `DexInteractive.tsx` — `DexCommandPalette`, `DexDock`, `DexToggleTabs`, `DexReaderHUD`.
-  - `DexExtras.tsx` — `DexAvatar` (6 mood animasi, 6 palet, status dot), `DexBadge`, `DexSkeletonCard` (borderless cover card).
-  - `DexCommunity.tsx` — `DexReactionBar`, `DexRating`, `DexNotificationBell`, `DexCookieBanner`, `DexMaintenance` (full-bleed color posters).
-  - `DexComicKit.tsx` — `DexPollCard`, `DexCommentBox`, `DexProgressBar`, `DexModal`, `DexRankList` (editorial print layout, `tone="cream" | "dark"`).
+  - `DexExtras.tsx` — `DexAvatar`, `DexBadge`, `DexSkeletonCard` (3D tilt + Ben-Day halftone + slide-up CTA).
+  - `DexCommunity.tsx` — `DexReactionBar` (ink-flood fill), `DexRating` (magnetic wave + verdict roll), `DexNotificationBell`, `DexCookieBanner` (reactive mascot), `DexMaintenance` (living kinetic poster).
+  - `DexComicKit.tsx` — `DexPollCard` (perforated ballot + stamp), `DexCommentBox` (ink-wipe spoiler + burst ring), `DexProgressBar` (velocity runner), `DexModal` (choreographed dialog), `DexRankList` (gliding cursor + live poster sparkline).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 

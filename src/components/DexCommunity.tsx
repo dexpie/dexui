@@ -1,11 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { DexMascot } from "./DexMascot";
 import type { DexCardTone } from "./DexComicKit";
 
+const COMM_CSS = `
+  .dx-paper { background:#F4F0E8; color:#0A0A0D; background-image:radial-gradient(rgba(10,10,13,.055) 1px,transparent 0); background-size:7px 7px; }
+  .dx-carbon { background:#111116; color:#F4F0E8; box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 0 0 1px rgba(255,255,255,.08); }
+  .dx-halftone { background-image:radial-gradient(rgba(10,10,13,.16) 1.15px,transparent 0); background-size:6px 6px; }
+  @keyframes dx-roll { from{transform:translateY(110%);opacity:0} to{transform:translateY(0);opacity:1} }
+  @keyframes dx-slide { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes dx-bell { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-14deg)} 40%{transform:rotate(12deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(4deg)} }
+  @keyframes dx-drift { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes dx-spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+  @keyframes dx-ping { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.55);opacity:.45} }
+  .dx-roll { animation:dx-roll .28s cubic-bezier(.22,1,.36,1) both; }
+  .dx-slide { animation:dx-slide .34s cubic-bezier(.22,1,.36,1) both; }
+  .dx-drift { animation:dx-drift 18s linear infinite; }
+  .dx-ping { animation:dx-ping 1.2s ease-in-out infinite; }
+  .dx-bell-btn:hover .dx-bell-ico { animation:dx-bell .55s ease-in-out; }
+  .dx-retry:hover .dx-retry-g { animation:dx-spin .55s cubic-bezier(.22,1,.36,1); }
+  .dx-tactile { transition:transform .14s cubic-bezier(.22,1,.36,1); }
+  .dx-tactile:active { transform:scale(.965); }
+  @media (prefers-reduced-motion:reduce) { .dx-roll,.dx-slide,.dx-drift,.dx-ping { animation:none!important; } }
+`;
+
 /* =========================================================
-   1. DexReactionBar — Tactile Flat Neo-Swiss Reactions
+   1. DexReactionBar — Ink-Flood Fill + Rolling Counts
    ========================================================= */
 export type DexReactionKey = "hype" | "love" | "wow" | "sleepy" | "cool";
 
@@ -26,7 +47,7 @@ const DEFAULT_REACTIONS: DexReactionItem[] = [
 
 function MiniMoodIcon({ kind, body, eyes }: { kind: DexReactionKey; body: string; eyes: string }) {
   return (
-    <svg viewBox="-65 -72 130 144" width="20" height="22" aria-hidden="true">
+    <svg viewBox="-65 -72 130 144" width="21" height="23" aria-hidden="true">
       <g transform="rotate(8)">
         <path d="M -29 -32 L -25 -54 L -8 -38 Z" fill={body} />
         <path d="M 29 -32 L 25 -54 L 8 -38 Z" fill={body} />
@@ -89,25 +110,37 @@ export function DexReactionBar({
   };
 
   return (
-    <div className={`inline-flex flex-wrap gap-1.5 ${className}`}>
+    <div className={`inline-flex flex-wrap gap-2 ${className}`}>
+      <style>{COMM_CSS}</style>
       {items.map((it) => {
-        const activeBg = it.key === "hype" || it.key === "love" ? "#FF3B3B" : "#FFD63B";
-        const bg = it.active ? activeBg : isCream ? "#F6F2EB" : "#15151B";
-        const fg = it.active ? "#0A0A0D" : isCream ? "#0A0A0D" : "#F6F2EB";
+        const flood = it.key === "hype" || it.key === "love" ? "#FF3B3B" : "#FFD63B";
+        const fg = it.active ? "#0A0A0D" : isCream ? "#0A0A0D" : "#F4F0E8";
+        const eyes = it.active ? flood : isCream ? "#F4F0E8" : "#111116";
         return (
           <button
             key={it.key}
             onClick={() => toggle(it.key)}
-            className="flex items-center gap-2 px-3.5 py-2 transition-transform active:scale-95 cursor-pointer"
-            style={{ background: bg, color: fg }}
+            className={`relative overflow-hidden flex items-center gap-2 px-4 py-2.5 cursor-pointer dx-tactile ${
+              isCream ? "dx-paper" : "dx-carbon"
+            }`}
           >
-            <MiniMoodIcon
-              kind={it.key}
-              body={fg}
-              eyes={bg}
+            <span
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: flood,
+                transform: `translateY(${it.active ? "0%" : "105%"})`,
+                transition: "transform 0.3s cubic-bezier(0.22,1,0.36,1)",
+              }}
             />
-            <span className="text-[12px] font-bold tracking-[-0.01em]">{it.label}</span>
-            <span className="text-[12px] font-black tabular-nums opacity-65">{it.count}</span>
+            <span className="relative z-10 flex items-center gap-2" style={{ color: fg }}>
+              <MiniMoodIcon kind={it.key} body={fg} eyes={eyes} />
+              <span className="text-[13px] font-bold tracking-[-0.01em]">{it.label}</span>
+              <span className="inline-block overflow-hidden h-[18px] leading-[18px]">
+                <span key={it.count} className={`inline-block font-mono text-[12px] font-black tabular-nums opacity-75 ${it.active ? "dx-roll" : ""}`}>
+                  {it.count}
+                </span>
+              </span>
+            </span>
           </button>
         );
       })}
@@ -116,7 +149,7 @@ export function DexReactionBar({
 }
 
 /* =========================================================
-   2. DexRating — Open Editorial 5-Mascot Rating
+   2. DexRating — Magnetic Wave Proximity + Masked Verdict Roll
    ========================================================= */
 const VERDICTS = ["Pilih", "Skip", "Meh", "Oke", "Bagus", "Peak!"];
 
@@ -132,40 +165,47 @@ export function DexRating({
   className?: string;
 }) {
   const [inner, setInner] = useState(value ?? 4);
-  const [hover, setHover] = useState(0);
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const current = value ?? inner;
-  const shown = hover || current;
+  const shown = hoverIdx ?? current;
   const isCream = tone === "cream";
-
-  const pick = (n: number) => {
-    setInner(n);
-    onChange?.(n);
-  };
 
   return (
     <div
-      onMouseLeave={() => setHover(0)}
-      className={`inline-flex items-center gap-6 px-6 py-5 border-t-[3px] ${
-        isCream
-          ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]"
-          : "bg-[#111116] text-[#F6F2EB] border-[#FF3B3B]"
+      onMouseLeave={() => setHoverIdx(null)}
+      className={`relative overflow-hidden inline-flex items-center gap-7 px-8 py-6 ${
+        isCream ? "dx-paper" : "dx-carbon"
       } ${className}`}
     >
-      <div className="flex items-center gap-2">
+      <style>{COMM_CSS}</style>
+      <div
+        className="absolute top-0 inset-x-0 h-[3px] transition-colors duration-300"
+        style={{ background: shown === 5 ? "#FFD63B" : shown >= 4 ? "#FF3B3B" : "#0A0A0D" }}
+      />
+      <div className="flex items-end gap-2.5 h-[52px]">
         {[1, 2, 3, 4, 5].map((n) => {
           const lit = n <= shown;
+          const dist = hoverIdx === null ? 3 : Math.abs(n - hoverIdx);
+          const wave = hoverIdx === null ? (lit ? 0.35 : 0) : Math.max(0, 1 - dist * 0.42);
           return (
             <button
               key={n}
-              onMouseEnter={() => setHover(n)}
-              onClick={() => pick(n)}
+              onMouseEnter={() => setHoverIdx(n)}
+              onClick={() => {
+                setInner(n);
+                onChange?.(n);
+              }}
               aria-label={`Beri nilai ${n} dari 5`}
-              className="cursor-pointer transition-transform duration-150"
-              style={{ transform: lit ? "translateY(-3px) scale(1.06)" : "scale(0.92)", opacity: lit ? 1 : 0.35 }}
+              className="cursor-pointer"
+              style={{
+                transform: `translateY(${(-2 - wave * 10).toFixed(1)}px) scale(${(0.94 + wave * 0.2).toFixed(2)})`,
+                opacity: lit ? 1 : 0.24,
+                transition: "transform 0.24s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s",
+              }}
             >
               <DexMascot
                 bare
-                size={34}
+                size={38}
                 expression={n === 5 && lit ? "wink" : lit ? "normal" : "sleepy"}
                 colorway={lit ? (shown === 5 ? "yellow" : "crimson") : isCream ? "cream" : "dark"}
                 tilt={lit ? 8 : -4}
@@ -174,12 +214,22 @@ export function DexRating({
           );
         })}
       </div>
-      <div className="text-right min-w-[68px]">
-        <div className="text-2xl font-black tracking-[-0.04em] leading-none tabular-nums">
-          {shown}<span className="text-xs font-bold opacity-40">/5</span>
+
+      <div className={`text-right min-w-[78px] pl-5 border-l ${isCream ? "border-[#0A0A0D]/15" : "border-white/15"}`}>
+        <div className="flex items-baseline justify-end gap-0.5 overflow-hidden h-[34px]">
+          <span key={shown} className="inline-block text-[32px] font-black tracking-[-0.05em] leading-none tabular-nums dx-roll">
+            {shown}
+          </span>
+          <span className="text-xs font-bold opacity-40">/5</span>
         </div>
-        <div className="mt-1 text-xs font-bold text-[#FF3B3B]">
-          {VERDICTS[shown]}
+        <div className="overflow-hidden h-[18px]">
+          <div
+            key={VERDICTS[shown]}
+            className="text-[12px] font-black tracking-[-0.01em] dx-roll"
+            style={{ color: shown === 5 ? "#B8860B" : "#FF3B3B" }}
+          >
+            {VERDICTS[shown]}
+          </div>
         </div>
       </div>
     </div>
@@ -187,7 +237,7 @@ export function DexRating({
 }
 
 /* =========================================================
-   3. DexNotificationBell — Clean Editorial Update Sheet
+   3. DexNotificationBell — Cascade + Click-to-Dismiss
    ========================================================= */
 export interface DexNotifItem {
   id: string;
@@ -215,60 +265,75 @@ export function DexNotificationBell({
   const [items, setItems] = useState(initial);
   const unreadCount = items.filter((i) => i.unread).length;
   const isCream = tone === "cream";
-  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
-  const topRule = isCream ? "border-[#0A0A0D]" : "border-[#FF3B3B]";
-  const rowRule = isCream ? "border-[#0A0A0D]/15" : "border-white/15";
+  const rowRule = isCream ? "border-[#0A0A0D]/15" : "border-white/10";
   const muted = isCream ? "text-[#0A0A0D]/50" : "text-white/50";
-
-  const markAll = () => setItems((prev) => prev.map((i) => ({ ...i, unread: false })));
 
   return (
     <div className={`relative inline-block ${className}`}>
-      <style>{`
-        @keyframes dx-bell { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-14deg)} 40%{transform:rotate(12deg)} 60%{transform:rotate(-8deg)} 80%{transform:rotate(4deg)} }
-        .dx-bell-btn:hover .dx-bell-ico { animation: dx-bell 0.55s ease-in-out; }
-      `}</style>
+      <style>{COMM_CSS}</style>
       <button
         onClick={() => setOpen((o) => !o)}
-        className={`dx-bell-btn relative w-11 h-11 grid place-items-center cursor-pointer transition-colors ${
-          isCream ? "bg-[#F6F2EB] text-[#0A0A0D] hover:bg-[#FFD63B]" : "bg-[#15151B] text-[#F6F2EB] hover:bg-[#FF3B3B]"
+        className={`dx-bell-btn dx-tactile relative w-12 h-12 grid place-items-center cursor-pointer ${
+          isCream ? "dx-paper hover:bg-[#FFD63B]" : "dx-carbon hover:bg-[#FF3B3B]"
         }`}
         aria-label="Notifikasi"
       >
-        <svg className="dx-bell-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+        <svg className="dx-bell-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
         {unreadCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[#FF3B3B] text-[#F6F2EB] text-[10px] font-black tabular-nums grid place-items-center">
+          <span key={unreadCount} className="absolute -top-1.5 -right-1.5 min-w-[21px] h-[21px] px-1 bg-[#FF3B3B] text-[#F4F0E8] text-[10px] font-black tabular-nums grid place-items-center">
             {unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className={`absolute right-0 mt-2.5 w-[310px] ${surface} border-t-[3px] ${topRule} z-30`}>
+        <div
+          className={`absolute right-0 mt-3 w-[320px] z-30 dx-slide ${isCream ? "dx-paper" : "dx-carbon"}`}
+          style={{ borderTop: `3px solid ${isCream ? "#0A0A0D" : "#FF3B3B"}` }}
+        >
           <div className="flex items-baseline justify-between px-5 pt-4 pb-3">
-            <span className="text-[18px] font-black tracking-[-0.03em]">Pembaruan</span>
-            <button onClick={markAll} className={`text-[11px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}`}>
-              {unreadCount > 0 ? "Tandai dibaca" : "Reset"}
+            <div className="flex items-center gap-2">
+              <span className="text-[18px] font-black tracking-[-0.03em]">Pembaruan</span>
+              {unreadCount > 0 && <span className="w-1.5 h-1.5 rounded-full bg-[#FF3B3B] dx-ping" />}
+            </div>
+            <button
+              onClick={() =>
+                setItems((prev) =>
+                  unreadCount > 0 ? prev.map((i) => ({ ...i, unread: false })) : initial
+                )
+              }
+              className={`text-[11px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}`}
+            >
+              {unreadCount > 0 ? "Tandai semua" : "Reset"}
             </button>
           </div>
           {unreadCount === 0 ? (
-            <div className={`border-t ${rowRule} py-7 flex flex-col items-center gap-2`}>
-              <DexMascot bare colorway={isCream ? "cream" : "dark"} expression="wink" size={34} />
-              <span className={`text-xs font-medium ${muted}`}>Semua sudah dibaca</span>
+            <div className={`border-t ${rowRule} py-8 flex flex-col items-center gap-2.5 dx-slide`}>
+              <DexMascot bare colorway={isCream ? "cream" : "dark"} expression="wink" size={38} />
+              <span className={`text-xs font-semibold ${muted}`}>Semua pembaruan sudah dibaca</span>
             </div>
           ) : (
             <div className={`border-t ${rowRule}`}>
-              {items.map((it) => (
-                <div key={it.id} className={`px-5 py-3.5 flex items-start justify-between gap-3 border-b ${rowRule}`}>
+              {items.map((it, i) => (
+                <button
+                  key={it.id}
+                  onClick={() =>
+                    setItems((prev) => prev.map((x) => (x.id === it.id ? { ...x, unread: false } : x)))
+                  }
+                  className={`w-full text-left px-5 py-3.5 flex items-start justify-between gap-3 border-b ${rowRule} cursor-pointer hover:bg-[#FF3B3B]/10 transition-colors dx-slide`}
+                  style={{ animationDelay: `${i * 0.055}s` }}
+                >
                   <div className="flex items-start gap-2.5 min-w-0">
                     <span className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${it.unread ? "bg-[#FF3B3B]" : isCream ? "bg-[#0A0A0D]/15" : "bg-white/20"}`} />
-                    <span className={`text-[13px] leading-snug ${it.unread ? "font-bold" : "font-medium opacity-70"}`}>{it.title}</span>
+                    <span className={`text-[13px] leading-snug ${it.unread ? "font-bold" : "font-medium opacity-50 line-through"}`}>
+                      {it.title}
+                    </span>
                   </div>
-                  <span className={`text-[11px] tabular-nums shrink-0 ${muted}`}>{it.time}</span>
-                </div>
+                  <span className={`font-mono text-[10px] tabular-nums shrink-0 ${muted}`}>{it.time}</span>
+                </button>
               ))}
             </div>
           )}
@@ -279,8 +344,7 @@ export function DexNotificationBell({
 }
 
 /* =========================================================
-   4. DexCookieBanner — Flat Cream Sheet w/ Peeking Mascot
-   No mono header bar slop.
+   4. DexCookieBanner — Reactive Mascot Consent Strip
    ========================================================= */
 export function DexCookieBanner({
   open = true,
@@ -295,37 +359,56 @@ export function DexCookieBanner({
   onDecline?: () => void;
   className?: string;
 }) {
+  const [mood, setMood] = useState<"normal" | "wink" | "sleepy">("normal");
   if (!open) return null;
   const isCream = tone === "cream";
-  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
-  const muted = isCream ? "text-[#0A0A0D]/65" : "text-white/65";
+  const muted = isCream ? "text-[#0A0A0D]/60" : "text-white/60";
 
   return (
-    <div className={`relative w-full max-w-[360px] pt-9 ${className}`}>
-      <div className="absolute left-6 top-0 h-11 overflow-hidden flex items-end pointer-events-none">
-        <div className="-mb-3">
-          <DexMascot bare colorway={isCream ? "crimson" : "cream"} size={50} tilt={6} />
+    <div className={`relative w-full max-w-[540px] pt-10 ${className}`}>
+      <style>{COMM_CSS}</style>
+      <div className="absolute left-7 top-0 h-14 overflow-hidden flex items-end pointer-events-none">
+        <div
+          className="-mb-2.5"
+          style={{
+            transform: mood === "wink" ? "translateY(-4px) scale(1.04) rotate(-3deg)" : mood === "sleepy" ? "translateY(8px) scale(0.95) rotate(6deg)" : "translateY(0)",
+            transition: "transform 0.3s cubic-bezier(0.34,1.56,0.64,1)",
+          }}
+        >
+          <DexMascot
+            bare
+            colorway={mood === "sleepy" ? "dark" : isCream ? "crimson" : "cream"}
+            size={52}
+            tilt={6}
+            expression={mood === "wink" ? "wink" : mood === "sleepy" ? "sleepy" : "normal"}
+          />
         </div>
       </div>
 
-      <div className={`${surface} p-6`}>
-        <h3 className="text-[19px] font-black tracking-[-0.03em]">Cookie iklan</h3>
-        <p className={`mt-1.5 text-[13px] leading-relaxed ${muted}`}>
-          Izinkan cookie untuk mendukung server DexKomik tetap gratis dan cepat.
-        </p>
-        <div className="mt-5 flex items-center gap-3">
+      <div className={`${isCream ? "dx-paper" : "dx-carbon"} px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}>
+        <div className="min-w-0">
+          <div className="text-[16px] font-black tracking-[-0.02em]">Cookie iklan</div>
+          <p className={`mt-0.5 text-[12px] leading-relaxed ${muted}`}>
+            Bantu server DexKomik tetap gratis dan kencang.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 shrink-0">
           <button
-            onClick={onAccept}
-            className="flex-1 py-2.5 bg-[#0A0A0D] text-[#F6F2EB] text-[13px] font-bold hover:bg-[#FF3B3B] cursor-pointer transition-colors"
-            style={isCream ? undefined : { background: "#FF3B3B", color: "#F6F2EB" }}
-          >
-            Izinkan
-          </button>
-          <button
+            onMouseEnter={() => setMood("sleepy")}
+            onMouseLeave={() => setMood("normal")}
             onClick={onDecline}
-            className={`py-2.5 px-4 text-[13px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}`}
+            className={`px-3 py-2 text-[12px] font-semibold underline underline-offset-4 cursor-pointer dx-tactile hover:text-[#FF3B3B] ${muted}`}
           >
             Tolak
+          </button>
+          <button
+            onMouseEnter={() => setMood("wink")}
+            onMouseLeave={() => setMood("normal")}
+            onClick={onAccept}
+            className="px-5 py-2.5 text-[12px] font-bold cursor-pointer dx-tactile"
+            style={isCream ? { background: "#0A0A0D", color: "#F4F0E8" } : { background: "#FF3B3B", color: "#F4F0E8" }}
+          >
+            Izinkan
           </button>
         </div>
       </div>
@@ -334,15 +417,15 @@ export function DexCookieBanner({
 }
 
 /* =========================================================
-   5. DexMaintenance — Full-Bleed Solid Swiss Poster
-   No wireframe card box, no fake mono chrome header, no stripe formula.
+   5. DexMaintenance — Living Full-Bleed Kinetic Poster
    ========================================================= */
 export type DexSystemState = "500" | "maintenance" | "offline";
 
-const SYSTEM_COPY: Record<DexSystemState, { bg: string; label: string; title: string; sub: string; btn: string }> = {
+const SYSTEM_COPY: Record<DexSystemState, { bg: string; label: string; wm: string; title: string; sub: string; btn: string }> = {
   "500": {
     bg: "#FF3B3B",
     label: "500",
+    wm: "SERVER ERROR · 500 · ",
     title: "Server lagi kaget.",
     sub: "Ada kendala sementara di sisi server. Coba muat ulang sebentar lagi.",
     btn: "Muat ulang",
@@ -350,13 +433,15 @@ const SYSTEM_COPY: Record<DexSystemState, { bg: string; label: string; title: st
   maintenance: {
     bg: "#FFD63B",
     label: "MAINT",
+    wm: "SYSTEM UPDATE · MAINT · ",
     title: "Lagi dirapiin sebentar.",
     sub: "Pembaruan reader engine sedang berlangsung. Kembali beberapa saat lagi.",
     btn: "Cek status",
   },
   offline: {
-    bg: "#F6F2EB",
+    bg: "#F4F0E8",
     label: "OFF",
+    wm: "SIGNAL LOST · OFFLINE · ",
     title: "Koneksi terputus.",
     sub: "Periksa internetmu untuk lanjut membaca chapter terbaru.",
     btn: "Coba lagi",
@@ -373,33 +458,66 @@ export function DexMaintenance({
   className?: string;
 }) {
   const c = SYSTEM_COPY[state];
+  const ref = useRef<HTMLDivElement>(null);
+  const [look, setLook] = useState({ x: 0, y: 0 });
+
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = ref.current?.getBoundingClientRect();
+    if (!r) return;
+    const dx = e.clientX - (r.left + r.width * 0.78);
+    const dy = e.clientY - (r.top + r.height * 0.65);
+    const len = Math.hypot(dx, dy) || 1;
+    setLook({
+      x: (dx / Math.max(len, 120)) * 8,
+      y: (dy / Math.max(len, 120)) * 8,
+    });
+  };
+
   return (
     <div
-      className={`w-full text-[#0A0A0D] p-8 sm:p-11 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 overflow-hidden ${className}`}
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={() => setLook({ x: 0, y: 0 })}
+      className={`relative w-full text-[#0A0A0D] min-h-[340px] p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 overflow-hidden ${className}`}
       style={{ background: c.bg }}
     >
-      <div className="max-w-md">
-        <div className="text-6xl sm:text-7xl font-black tracking-[-0.06em] leading-[0.88] tabular-nums">
+      <style>{COMM_CSS}</style>
+      <div className="absolute inset-0 dx-halftone opacity-50 pointer-events-none" />
+      <div className="absolute top-3 left-0 right-0 overflow-hidden pointer-events-none select-none">
+        <div className="flex whitespace-nowrap dx-drift text-[84px] sm:text-[116px] font-black tracking-[-0.06em] leading-none" style={{ color: "rgba(10,10,13,0.07)" }}>
+          <span>{c.wm.repeat(4)}</span>
+          <span>{c.wm.repeat(4)}</span>
+        </div>
+      </div>
+
+      <div className="relative z-10 max-w-md dx-slide">
+        <div className="inline-flex items-center gap-2 mb-3 text-[11px] font-black uppercase tracking-[0.14em] opacity-70">
+          <span className="w-2 h-2 rounded-full bg-[#0A0A0D] dx-ping" />
+          <span>Status</span>
+        </div>
+        <div className="text-6xl sm:text-7xl font-black tracking-[-0.06em] leading-[0.86] tabular-nums">
           {c.label}
         </div>
         <h2 className="mt-4 text-2xl sm:text-3xl font-black tracking-[-0.03em] leading-tight">
           {c.title}
         </h2>
-        <p className="mt-2 text-[13px] font-medium leading-relaxed opacity-75">
-          {c.sub}
-        </p>
+        <p className="mt-2 text-[13px] font-medium leading-relaxed opacity-75">{c.sub}</p>
         <button
           onClick={onRetry}
-          className="mt-6 px-6 py-2.5 bg-[#0A0A0D] text-[#F6F2EB] text-[13px] font-bold cursor-pointer hover:opacity-85 transition-opacity"
+          className="dx-retry dx-tactile mt-6 px-6 py-3 bg-[#0A0A0D] text-[#F4F0E8] text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer hover:opacity-90"
         >
-          {c.btn}
+          <span className="dx-retry-g inline-block">↻</span>
+          <span>{c.btn}</span>
         </button>
       </div>
 
-      <div className="shrink-0 self-end">
+      <div
+        className="relative z-10 shrink-0 self-end transition-transform duration-150"
+        style={{ transform: `translate(${look.x * 0.6}px, ${look.y * 0.4}px)` }}
+      >
         <DexMascot
           bare
-          size={84}
+          size={138}
           expression={state === "maintenance" ? "sleepy" : state === "500" ? "confused" : "upsideDown"}
           colorway={state === "maintenance" ? "yellow" : state === "500" ? "crimson" : "cream"}
         />

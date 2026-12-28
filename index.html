@@ -208,8 +208,109 @@
     color: var(--active-fg);
     border-color: var(--active-bg);
   }
+  /* ===== DexUI v2.0 Motion & Tactile Surface System ===== */
+  :root {
+    --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .paper-grain {
+    background-color: #F4F0E8;
+    color: #0A0A0D;
+    background-image: radial-gradient(rgba(10,10,13,0.055) 1px, transparent 0);
+    background-size: 7px 7px;
+  }
+  .carbon-plate {
+    background-color: #111116;
+    color: #F4F0E8;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.075), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .halftone-dark {
+    background-image: radial-gradient(rgba(10,10,13,0.16) 1.15px, transparent 0);
+    background-size: 6px 6px;
+  }
+  .halftone-light {
+    background-image: radial-gradient(rgba(244,240,232,0.14) 1.15px, transparent 0);
+    background-size: 6px 6px;
+  }
+  .spoiler-tape {
+    background-color: #0A0A0D;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(244,240,232,0.07) 0px,
+      rgba(244,240,232,0.07) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+  .spoiler-tape-light {
+    background-color: #F4F0E8;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(10,10,13,0.08) 0px,
+      rgba(10,10,13,0.08) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  }
+  @keyframes d-stamp {
+    0%   { opacity: 0; transform: scale(1.75) rotate(-18deg); }
+    55%  { opacity: 1; transform: scale(0.92) rotate(-3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-5deg); }
+  }
+  @keyframes d-wipe-in {
+    from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+    to   { clip-path: inset(0 0% 0 0); opacity: 1; }
+  }
+  @keyframes d-wipe-out {
+    from { clip-path: inset(0 0 0 0); }
+    to   { clip-path: inset(0 0 0 100%); }
+  }
+  @keyframes d-ring-burst {
+    0%   { transform: scale(0.45); opacity: 0.9; }
+    100% { transform: scale(2.15); opacity: 0; }
+  }
+  @keyframes d-roll-up {
+    from { transform: translateY(110%); opacity: 0; }
+    to   { transform: translateY(0%); opacity: 1; }
+  }
+  @keyframes d-slide-up {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes d-modal-in {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes d-draw-line {
+    from { stroke-dashoffset: 180; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes d-spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes d-poster-drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .anim-stamp { animation: d-stamp 0.36s var(--ease-pop) both; }
+  .anim-wipe-in { animation: d-wipe-in 0.42s var(--ease-snap) both; }
+  .anim-roll-up { animation: d-roll-up 0.28s var(--ease-spring) both; }
+  .anim-slide-up { animation: d-slide-up 0.38s var(--ease-spring) both; }
+  .anim-modal-in { animation: d-modal-in 0.38s var(--ease-spring) both; }
+  .anim-draw { stroke-dasharray: 180; animation: d-draw-line 0.65s var(--ease-spring) both; }
+  .anim-ring-burst { animation: d-ring-burst 0.52s var(--ease-spring) forwards; }
+  .anim-poster-drift { animation: d-poster-drift 18s linear infinite; }
+  .btn-retry:hover .retry-glyph { animation: d-spin-slow 0.55s var(--ease-spring); }
+  .tactile { transition: transform 0.14s var(--ease-spring), background-color 0.2s var(--ease-spring), color 0.2s var(--ease-spring), opacity 0.2s; }
+  .tactile:active { transform: scale(0.965); }
+
+  /* Ballot notch moved inline to dashed header for exact pixel alignment */
+  .ballot-notch { position: relative; }
+
   @media (prefers-reduced-motion: reduce) {
-    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift {
       animation: none !important;
     }
   }
@@ -242,7 +343,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v1.6</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.0</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -1456,216 +1557,280 @@ function renderComponent(id) {
       </div>
     </div>`;
   } else if (id === "skeleton") {
-    meta = { num: "18", group: "PROFILE & FEEDBACK", title: "DexSkeletonCard", desc: "Kartu cover manga borderless ala katalog cetak — loading sweep halus tanpa kotak wireframe gelap." };
-    controls = `<div class="flex gap-1.5"><button id="skel-toggle" class="ctrl-btn ${st.skelLoading?"on":""}">${st.skelLoading?"State: LOADING":"State: LOADED"}</button></div>`;
+    meta = { num: "18", group: "PROFILE & FEEDBACK", title: "DexSkeletonCard", desc: "Kartu cover manga interaktif dengan perspektif tilt 3D halus, tekstur Ben-Day halftone, kilau kertas subtle, & slide-up action bar saat hover." };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="skel-toggle" class="ctrl-btn tactile ${st.skelLoading?"on":""}">${st.skelLoading?"State: LOADING":"State: LOADED"}</button><span class="mono text-[10px] text-dim hidden sm:inline">ARAHKAN KURSOR KE COVER</span></div>`;
     const isCreamBg = stageBg === "cream";
-    const skBg = isCreamBg ? "#DDD7CC" : "#1D1D24";
-    const skSweep = isCreamBg ? "rgba(10,10,13,0.08)" : "rgba(255,255,255,0.1)";
-    const titleCol = isCreamBg ? "text-[#0A0A0D]" : "text-[#F6F2EB]";
-    const card = (title, ch, org, code, bg) => st.skelLoading
-      ? `<div class="w-[178px]">
-          <div class="relative h-[200px] overflow-hidden" style="background:${skBg}">
-            <div class="anim-sweep absolute inset-y-0 w-20 -skew-x-12" style="background:${skSweep}"></div>
-            <div class="absolute top-3 left-3 w-7 h-4" style="background:${skSweep}"></div>
-          </div>
-          <div class="pt-3 space-y-2">
-            <div class="relative h-4 w-4/5 overflow-hidden" style="background:${skBg}"><div class="anim-sweep absolute inset-y-0 w-14 -skew-x-12" style="background:${skSweep}"></div></div>
-            <div class="h-3 w-1/3 bg-[#FF3B3B]/40"></div>
-          </div>
-        </div>`
-      : `<div class="w-[178px] anim-pop">
-          <div class="relative h-[200px] flex flex-col justify-between p-4 overflow-hidden" style="background:${bg}">
-            <div class="flex items-center justify-between">
-              <span class="px-1.5 py-0.5 bg-[#0A0A0D] text-[#F6F2EB] text-[10px] font-black">${org}</span>
-              <span class="text-[10px] font-bold text-[#0A0A0D]/70 tabular-nums">${ch}</span>
+    const skBg = isCreamBg ? "#DFD9CE" : "#18181F";
+    const skSweep = isCreamBg ? "rgba(10,10,13,0.08)" : "rgba(255,255,255,0.09)";
+    const titleCol = isCreamBg ? "text-[#0A0A0D]" : "text-[#F4F0E8]";
+    const cards = [
+      { title:"Blue Lock", ch:"Ch. 372", org:"JP", code:"LOCK", vol:"VOL. 31", bg:"#FF3B3B", fg:"#0A0A0D", genre:"Sport" },
+      { title:"Wind Breaker", ch:"Ch. 240", org:"JP", code:"WIND", vol:"VOL. 19", bg:"#FFD63B", fg:"#0A0A0D", genre:"Action" },
+      { title:"Regressor Instr.", ch:"Ch. 217", org:"KR", code:"REG.", vol:"S2", bg:"#F4F0E8", fg:"#0A0A0D", genre:"Fantasy", hideSm:true },
+    ];
+    stageHtml = `<div class="min-h-[370px] ${getStageClass()} flex flex-wrap items-center justify-center gap-7 px-6 py-9" style="perspective:900px">
+      ${cards.map((it, idx) => st.skelLoading
+        ? `<div class="w-[186px] ${it.hideSm?"hidden sm:block":""}">
+            <div class="relative h-[236px] overflow-hidden" style="background:${skBg}">
+              <div class="anim-sweep absolute inset-y-0 w-24 -skew-x-12" style="background:${skSweep};animation-delay:${idx*0.14}s"></div>
+              <div class="absolute top-3.5 left-3.5 w-8 h-5" style="background:${skSweep}"></div>
+              <div class="absolute bottom-4 left-3.5 right-3.5 h-8" style="background:${skSweep}"></div>
             </div>
-            <span class="text-4xl font-black tracking-[-0.06em] text-[#0A0A0D] leading-[0.86]">${code}</span>
-          </div>
-          <div class="pt-3 flex items-baseline justify-between gap-2 ${titleCol}">
-            <div class="text-[14px] font-black tracking-[-0.02em] truncate">${title}</div>
-            <span class="text-[11px] font-bold text-[#FF3B3B] shrink-0">Baru</span>
-          </div>
-        </div>`;
-    stageHtml = `<div class="min-h-[320px] ${getStageClass()} flex flex-wrap items-center justify-center gap-6 px-6 py-8">
-      ${card("Blue Lock","Ch. 372","JP","LOCK","#FF3B3B")}
-      ${card("Wind Breaker","Ch. 240","JP","WIND","#FFD63B")}
-      <div class="hidden sm:block">${card("Regressor Instr.","Ch. 217","KR","REG.","#F6F2EB")}</div>
+            <div class="pt-3.5 space-y-2">
+              <div class="relative h-4 w-4/5 overflow-hidden" style="background:${skBg}"><div class="anim-sweep absolute inset-y-0 w-16 -skew-x-12" style="background:${skSweep}"></div></div>
+              <div class="flex justify-between items-center"><div class="h-3 w-14 bg-[#FF3B3B]/40"></div><div class="h-3 w-10" style="background:${skBg}"></div></div>
+            </div>
+          </div>`
+        : `<div class="w-[186px] group cursor-pointer anim-slide-up ${it.hideSm?"hidden sm:block":""}" style="animation-delay:${idx*0.06}s">
+            <div data-tilt class="relative h-[236px] flex flex-col justify-between p-4 overflow-hidden transition-transform duration-200 ease-out" style="background:${it.bg};color:${it.fg};transform-style:preserve-3d;will-change:transform">
+              <div class="absolute inset-0 halftone-dark opacity-70 pointer-events-none"></div>
+              <div data-sheen class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-200"></div>
+              <div class="relative z-10 flex items-center justify-between">
+                <span class="px-1.5 py-0.5 bg-[#0A0A0D] text-[#F4F0E8] text-[10px] font-black tracking-[0.06em]">${it.org}</span>
+                <span class="mono text-[10px] font-bold opacity-70">${it.vol}</span>
+              </div>
+              <div class="relative z-10 transition-transform duration-300 group-hover:-translate-y-8" style="transition-timing-function:var(--ease-spring)">
+                <div class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-60 mb-1">${it.genre}</div>
+                <div class="text-[46px] font-black tracking-[-0.07em] leading-[0.82] -ml-0.5">${it.code}</div>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 z-20 bg-[#0A0A0D] text-[#F4F0E8] px-4 py-2.5 flex items-center justify-between text-[11px] font-bold translate-y-full group-hover:translate-y-0 transition-transform duration-300" style="transition-timing-function:var(--ease-spring)">
+                <span>Baca ${it.ch}</span>
+                <span>→</span>
+              </div>
+            </div>
+            <div class="pt-3 flex items-baseline justify-between gap-2 ${titleCol}">
+              <div class="text-[14px] font-black tracking-[-0.02em] truncate">${it.title}</div>
+              <span class="mono text-[11px] font-bold text-[#FF3B3B] shrink-0">${it.ch}</span>
+            </div>
+          </div>`
+      ).join("")}
     </div>`;
   } else if (id === "react") {
-    meta = { num: "19", group: "COMMUNITY & SYSTEM", title: "DexReactionBar", desc: "Chip reaksi solid datar untuk chapter & komentar — tanpa bingkai wireframe kotak-kotak." };
+    meta = { num: "19", group: "COMMUNITY & SYSTEM", title: "DexReactionBar", desc: "Chip reaksi dengan ink-flood fill dari bawah, odometer count roll, dan animasi ekspresi maskot berbeda untuk tiap mood." };
     const isCardCream = stageBg !== "cream";
-    const moodSvg = (kind, body, eyes) => {
+    const moodSvg = (kind, body, eyes, active) => {
       let e = `<rect x="-15" y="-24" width="9" height="20" rx="4.5" fill="${eyes}"/><rect x="6" y="-24" width="9" height="20" rx="4.5" fill="${eyes}"/>`;
-      if (kind==="cool") e = `<rect x="-24" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="3" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="-4" y="-19" width="8" height="4" fill="${eyes}"/>`;
-      else if (kind==="sleepy") e = `<rect x="-16" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`;
-      else if (kind==="wow") e = `<circle cx="-11" cy="-14" r="6" fill="${eyes}"/><circle cx="11" cy="-14" r="6" fill="${eyes}"/>`;
-      else if (kind==="love") e = `<rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`;
-      return `<svg viewBox="-65 -72 130 144" width="20" height="22"><g transform="rotate(8)"><path d="M-29-32L-25-54L-8-38Z" fill="${body}"/><path d="M29-32L25-54L8-38Z" fill="${body}"/><rect x="-32" y="-42" width="64" height="88" rx="18" fill="${body}"/>${e}</g></svg>`;
+      let wrapCls = "";
+      if (kind==="cool") { e = `<rect x="-24" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="3" y="-22" width="21" height="12" rx="3" fill="${eyes}"/><rect x="-4" y="-19" width="8" height="4" fill="${eyes}"/>`; if (active) wrapCls="anim-av-nod"; }
+      else if (kind==="sleepy") { e = `<rect x="-16" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`; if (active) wrapCls="anim-rock"; }
+      else if (kind==="wow") { e = `<circle cx="-11" cy="-14" r="6" fill="${eyes}"/><circle cx="11" cy="-14" r="6" fill="${eyes}"/>`; if (active) wrapCls="anim-pop"; }
+      else if (kind==="love") { e = `<rect x="-15" y="-22" width="9" height="17" rx="4.5" fill="${eyes}"/><rect x="5" y="-16" width="11" height="5" rx="2.5" fill="${eyes}"/>`; if (active) wrapCls="anim-breath"; }
+      else if (active) wrapCls="anim-av-hype";
+      return `<span class="inline-flex ${wrapCls}"><svg viewBox="-65 -72 130 144" width="21" height="23"><g transform="rotate(8)"><path d="M-29-32L-25-54L-8-38Z" fill="${body}"/><path d="M29-32L25-54L8-38Z" fill="${body}"/><rect x="-32" y="-42" width="64" height="88" rx="18" fill="${body}"/>${e}</g></svg></span>`;
     };
     const labelMap = { hype:"Peak", love:"Suka", wow:"Kaget", sleepy:"Ngantuk", cool:"Keren" };
-    stageHtml = `<div class="h-[280px] ${getStageClass()} flex flex-col items-center justify-center gap-5 px-6">
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center gap-4 px-6">
       <div class="inline-flex flex-wrap justify-center gap-2">
         ${st.reactions.map(it => {
-          const activeBg = it.key==="hype"||it.key==="love" ? "#FF3B3B" : "#FFD63B";
-          const bg = it.active ? activeBg : (isCardCream ? "#F6F2EB" : "#0A0A0D");
-          const fg = it.active ? "#0A0A0D" : (isCardCream ? "#0A0A0D" : "#F6F2EB");
-          return `<button data-rk="${it.key}" class="flex items-center gap-2 px-4 py-2.5 cursor-pointer transition-transform active:scale-95 ${it.active?"anim-pop":""}" style="background:${bg};color:${fg}">
-            ${moodSvg(it.key, fg, bg)}
-            <span class="text-[13px] font-bold tracking-[-0.01em]">${labelMap[it.key] || it.label}</span>
-            <span class="text-[13px] font-black tabular-nums opacity-60">${it.count}</span>
+          const floodBg = it.key==="hype"||it.key==="love" ? "#FF3B3B" : "#FFD63B";
+          const baseCls = isCardCream ? "paper-grain text-[#0A0A0D]" : "carbon-plate text-[#F4F0E8]";
+          const fg = it.active ? "#0A0A0D" : (isCardCream ? "#0A0A0D" : "#F4F0E8");
+          const eyes = it.active ? floodBg : (isCardCream ? "#F4F0E8" : "#111116");
+          return `<button data-rk="${it.key}" class="relative overflow-hidden flex items-center gap-2 px-4 py-2.5 cursor-pointer tactile ${baseCls}">
+            <span class="absolute inset-0 transition-transform duration-300 pointer-events-none" style="background:${floodBg};transform:translateY(${it.active?"0%":"105%"});transition-timing-function:var(--ease-spring)"></span>
+            <span class="relative z-10 flex items-center gap-2" style="color:${fg}">
+              ${moodSvg(it.key, fg, eyes, it.active)}
+              <span class="text-[13px] font-bold tracking-[-0.01em]">${labelMap[it.key] || it.label}</span>
+              <span class="inline-block overflow-hidden h-[18px] leading-[18px]">
+                <span class="inline-block mono text-[12px] font-black tabular-nums ${it.active?"anim-roll-up":""}" style="opacity:0.75">${it.count}</span>
+              </span>
+            </span>
           </button>`;
         }).join("")}
       </div>
+      <span class="mono text-[10px] tracking-[0.14em] opacity-40">KLIK UNTUK FLOOD FILL &amp; MOOD ANIMATION</span>
     </div>`;
   } else if (id === "rating") {
-    meta = { num: "20", group: "COMMUNITY & SYSTEM", title: "DexRating", desc: "Rating 1–5 editorial di atas kertas krem dengan 5 maskot interaktif (sleepy → normal → wink di 5/5)." };
+    meta = { num: "20", group: "COMMUNITY & SYSTEM", title: "DexRating", desc: "Rating 5 maskot dengan gelombang magnetik mengikuti kursor (proximity wave) & masked slot roller untuk skor dan verdict." };
     const verdicts = ["Pilih","Skip","Meh","Oke","Bagus","Peak!"];
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB] border-[#FF3B3B]";
-    stageHtml = `<div class="h-[280px] ${getStageClass()} flex items-center justify-center px-4">
-      <div class="inline-flex items-center gap-6 px-7 py-5 border-t-[3px] ${surf}">
-        <div class="flex items-center gap-2">
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
+    const score = st.rating;
+    stageHtml = `<div class="h-[290px] ${getStageClass()} flex flex-col items-center justify-center gap-4 px-4">
+      <div id="rt-wrap" class="${plateCls} inline-flex items-center gap-7 px-8 py-6 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-[3px] transition-colors duration-300" style="background:${score===5?"#FFD63B":score>=4?"#FF3B3B":"#0A0A0D"}"></div>
+        <div id="rt-row" class="flex items-end gap-2.5 h-[52px]">
           ${[1,2,3,4,5].map(n => {
-            const lit = n <= st.rating;
-            const body = lit ? (st.rating===5 ? "#FFD63B" : "#FF3B3B") : (isCardCream ? "#0A0A0D" : "#F6F2EB");
-            const eyes = lit ? "#0A0A0D" : (isCardCream ? "#F6F2EB" : "#0A0A0D");
+            const lit = n <= score;
+            const body = lit ? (score===5 ? "#FFD63B" : "#FF3B3B") : (isCardCream ? "#0A0A0D" : "#F4F0E8");
+            const eyes = lit ? "#0A0A0D" : (isCardCream ? "#F4F0E8" : "#111116");
             const expr = n===5 && lit ? "wink" : lit ? "normal" : "sleepy";
-            return `<button data-rt="${n}" class="cursor-pointer transition-transform duration-150" style="transform:${lit?"translateY(-3px) scale(1.06)":"scale(0.92)"};opacity:${lit?1:0.25}">
-              ${mascotSVG({ body, eyes, size: 36, expr, tilt: lit?8:-4 })}
+            return `<button data-rt="${n}" class="rt-item cursor-pointer will-change-transform" style="transition:transform 0.24s var(--ease-pop), opacity 0.2s;opacity:${lit?1:0.22};transform:${lit?"translateY(-4px) scale(1.06)":"scale(0.92)"}">
+              ${mascotSVG({ body, eyes, size: 38, expr, tilt: lit?8:-4 })}
             </button>`;
           }).join("")}
         </div>
-        <div class="text-right min-w-[68px]">
-          <div class="text-2xl font-black tracking-[-0.04em] leading-none tabular-nums">${st.rating}<span class="text-xs font-bold opacity-40">/5</span></div>
-          <div class="mt-1 text-xs font-bold text-[#FF3B3B]">${verdicts[st.rating]}</div>
+        <div class="text-right min-w-[78px] pl-5 border-l ${isCardCream?"border-[#0A0A0D]/15":"border-white/15"}">
+          <div class="flex items-baseline justify-end gap-0.5 overflow-hidden h-[34px]">
+            <span id="rt-num" class="inline-block text-[32px] font-black tracking-[-0.05em] leading-none tabular-nums anim-roll-up">${score}</span>
+            <span class="text-xs font-bold opacity-40">/5</span>
+          </div>
+          <div class="overflow-hidden h-[18px]">
+            <div id="rt-verdict" class="text-[12px] font-black tracking-[-0.01em] anim-roll-up" style="color:${score===5?"#B8860B":"#FF3B3B"}">${verdicts[score]}</div>
+          </div>
         </div>
       </div>
+      <span class="mono text-[10px] tracking-[0.14em] opacity-40">GESER KURSOR DI ATAS MASKOT</span>
     </div>`;
   } else if (id === "bell") {
-    meta = { num: "21", group: "COMMUNITY & SYSTEM", title: "DexNotificationBell", desc: "Lonceng update dengan sheet kertas editorial bersih — garis atas tegas, tipografi jelas, tanpa bar mono klise." };
+    meta = { num: "21", group: "COMMUNITY & SYSTEM", title: "DexNotificationBell", desc: "Lonceng mekanis dengan stagger cascade items — klik item untuk dismiss halus & badge otomatis menghitung ulang." };
     const unread = st.notifs.filter(x => x.unread).length;
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB] border-[#FF3B3B]";
-    const rowRule = isCardCream ? "border-[#0A0A0D]/15" : "border-white/15";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
+    const rowRule = isCardCream ? "border-[#0A0A0D]/15" : "border-white/10";
     const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
-    const btnCls = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] hover:bg-[#FFD63B]" : "bg-[#0A0A0D] text-[#F6F2EB] hover:bg-[#FF3B3B]";
-    stageHtml = `<div class="h-[340px] ${getStageClass()} flex flex-col items-center justify-start pt-8 px-4">
+    const btnCls = isCardCream ? "paper-grain hover:bg-[#FFD63B]" : "carbon-plate hover:bg-[#FF3B3B]";
+    stageHtml = `<div class="h-[360px] ${getStageClass()} flex flex-col items-center justify-start pt-8 px-4">
       <div class="relative inline-block">
-        <button id="bell-toggle" class="bell-btn relative w-11 h-11 grid place-items-center cursor-pointer transition-colors ${btnCls}">
-          <svg class="bell-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          ${unread > 0 ? `<span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 bg-[#FF3B3B] text-[#F6F2EB] text-[10px] font-black tabular-nums grid place-items-center">${unread}</span>` : ""}
+        <button id="bell-toggle" class="bell-btn relative w-12 h-12 grid place-items-center cursor-pointer tactile ${btnCls}">
+          <svg class="bell-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          ${unread > 0 ? `<span class="absolute -top-1.5 -right-1.5 min-w-[21px] h-[21px] px-1 bg-[#FF3B3B] text-[#F4F0E8] text-[10px] font-black tabular-nums grid place-items-center anim-stamp">${unread}</span>` : ""}
         </button>
-        ${st.bellOpen ? `<div class="absolute left-1/2 -translate-x-1/2 mt-3 w-[310px] border-t-[3px] z-20 anim-pop ${surf}">
+        ${st.bellOpen ? `<div class="absolute left-1/2 -translate-x-1/2 mt-3 w-[320px] z-20 anim-modal-in ${plateCls}" style="border-top:3px solid ${isCardCream?"#0A0A0D":"#FF3B3B"}">
           <div class="flex items-baseline justify-between px-5 pt-4 pb-3">
-            <span class="text-[18px] font-black tracking-[-0.03em]">Pembaruan</span>
-            <button id="bell-read" class="text-[11px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">${unread>0?"Tandai dibaca":"Reset"}</button>
+            <div class="flex items-center gap-2">
+              <span class="text-[18px] font-black tracking-[-0.03em]">Pembaruan</span>
+              ${unread>0?`<span class="w-1.5 h-1.5 rounded-full bg-[#FF3B3B] anim-dot-ping"></span>`:""}
+            </div>
+            <button id="bell-read" class="text-[11px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">${unread>0?"Tandai semua":"Reset"}</button>
           </div>
           ${unread===0
-            ? `<div class="border-t ${rowRule} py-7 flex flex-col items-center gap-2">${mascotSVG({ body: isCardCream?"#0A0A0D":"#F6F2EB", eyes: isCardCream?"#F6F2EB":"#0A0A0D", size:34, expr:"wink" })}<span class="text-xs font-medium ${muted}">Semua sudah dibaca</span></div>`
-            : `<div class="border-t ${rowRule}">${st.notifs.map(it => `<div class="px-5 py-3.5 flex items-start justify-between gap-3 border-b ${rowRule}"><div class="flex items-start gap-2.5"><span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${it.unread?"bg-[#FF3B3B]":(isCardCream?"bg-[#0A0A0D]/15":"bg-white/20")}"></span><span class="text-[13px] leading-snug ${it.unread?"font-bold":"font-medium opacity-60"}">${it.title}</span></div><span class="text-[11px] tabular-nums shrink-0 ${muted}">${it.time}</span></div>`).join("")}</div>`}
+            ? `<div class="border-t ${rowRule} py-8 flex flex-col items-center gap-2.5 anim-slide-up">${mascotSVG({ body: isCardCream?"#0A0A0D":"#F4F0E8", eyes: isCardCream?"#F4F0E8":"#0A0A0D", size:38, expr:"wink" })}<span class="text-xs font-semibold ${muted}">Semua pembaruan sudah dibaca</span></div>`
+            : `<div class="border-t ${rowRule}">${st.notifs.map((it, i) => `<button data-notif-read="${it.id}" class="w-full text-left px-5 py-3.5 flex items-start justify-between gap-3 border-b ${rowRule} cursor-pointer group hover:bg-[#FF3B3B]/10 transition-colors anim-slide-up" style="animation-delay:${i*0.055}s"><div class="flex items-start gap-2.5 min-w-0"><span class="mt-1.5 w-2 h-2 rounded-full shrink-0 transition-transform ${it.unread?"bg-[#FF3B3B] group-hover:scale-125":(isCardCream?"bg-[#0A0A0D]/15":"bg-white/20")}"></span><span class="text-[13px] leading-snug ${it.unread?"font-bold":"font-medium opacity-50 line-through"}">${it.title}</span></div><span class="mono text-[10px] tabular-nums shrink-0 ${muted}">${it.time}</span></button>`).join("")}</div>`}
         </div>` : ""}
       </div>
     </div>`;
   } else if (id === "cookie") {
-    meta = { num: "22", group: "COMMUNITY & SYSTEM", title: "DexCookieBanner", desc: "Kartu izin cookie solid datar dengan maskot ngintip — langsung ke inti tanpa header bar mono yang berisik." };
-    controls = `<div class="flex gap-1.5"><button id="ck-reset" class="ctrl-btn">↻ Reset Banner</button></div>`;
+    meta = { num: "22", group: "COMMUNITY & SYSTEM", title: "DexCookieBanner", desc: "Consent strip taktil dengan maskot reaktif: hover Izinkan → wink antusias, hover Tolak → ngantuk / ngumpet sedikit." };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="ck-reset" class="ctrl-btn tactile">↻ Reset Banner</button><span class="mono text-[10px] text-dim hidden sm:inline">HOVER IZINKAN VS TOLAK</span></div>`;
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB]";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
     const muted = isCardCream ? "text-[#0A0A0D]/60" : "text-white/60";
-    stageHtml = `<div class="h-[300px] ${getStageClass()} flex flex-col items-center justify-center px-4">
-      ${st.cookieChoice === "pending" ? `<div class="relative w-full max-w-[360px] pt-9 anim-pop">
-        <div class="absolute left-6 top-0 h-11 overflow-hidden flex items-end pointer-events-none">
-          <div class="-mb-3 anim-peek-up">${mascotSVG({ body: isCardCream?"#FF3B3B":"#F6F2EB", eyes:"#0A0A0D", size:50, tilt:6, eyeClass:"anim-blink" })}</div>
-        </div>
-        <div class="${surf} p-6">
-          <h3 class="text-[19px] font-black tracking-[-0.03em]">Cookie iklan</h3>
-          <p class="mt-1.5 text-[13px] leading-relaxed ${muted}">Izinkan cookie untuk mendukung server DexKomik tetap gratis dan cepat.</p>
-          <div class="mt-5 flex items-center gap-3">
-            <button data-ck="accepted" class="flex-1 py-2.5 text-[13px] font-bold cursor-pointer transition-colors ${isCardCream?"bg-[#0A0A0D] text-[#F6F2EB] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F6F2EB] hover:opacity-90"}">Izinkan</button>
-            <button data-ck="declined" class="py-2.5 px-4 text-[13px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Tolak</button>
+    stageHtml = `<div class="h-[300px] ${getStageClass()} flex flex-col items-center justify-end pb-10 px-4">
+      ${st.cookieChoice === "pending" ? `<div class="relative w-full max-w-[540px] pt-10 anim-slide-up">
+        <div class="absolute left-7 top-0 h-14 overflow-hidden flex items-end pointer-events-none">
+          <div id="ck-mascot" class="-mb-2.5" style="transition:transform 0.3s var(--ease-pop)">
+            ${mascotSVG({ body: isCardCream?"#FF3B3B":"#F4F0E8", eyes:"#0A0A0D", size:52, tilt:6, eyeClass:"anim-blink" })}
           </div>
         </div>
-      </div>` : `<div class="flex flex-col items-center gap-3 anim-pop">
-        ${mascotSVG({ body: st.cookieChoice==="accepted"?"#FF3B3B":"#B8B2AA", eyes:"#0A0A0D", size:56, expr: st.cookieChoice==="accepted"?"wink":"normal" })}
-        <span class="text-sm font-bold">${st.cookieChoice==="accepted"?"Cookie diizinkan — makasih!":"Cookie ditolak"}</span>
+        <div class="${plateCls} px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative">
+          <div class="min-w-0">
+            <div class="text-[16px] font-black tracking-[-0.02em]">Cookie iklan</div>
+            <p class="mt-0.5 text-[12px] leading-relaxed ${muted}">Bantu server DexKomik tetap gratis dan kencang.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <button data-ck="declined" id="ck-btn-no" class="px-3 py-2 text-[12px] font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] tactile ${muted}">Tolak</button>
+            <button data-ck="accepted" id="ck-btn-yes" class="px-5 py-2.5 text-[12px] font-bold cursor-pointer tactile ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">Izinkan</button>
+          </div>
+        </div>
+      </div>` : `<div class="flex flex-col items-center gap-3 pb-8 anim-stamp">
+        ${mascotSVG({ body: st.cookieChoice==="accepted"?"#FF3B3B":"#B8B2AA", eyes:"#0A0A0D", size:58, expr: st.cookieChoice==="accepted"?"wink":"sleepy" })}
+        <span class="text-sm font-black tracking-[-0.02em]">${st.cookieChoice==="accepted"?"Terima kasih, cookie aktif.":"Cookie iklan dinonaktifkan."}</span>
       </div>`}
     </div>`;
   } else if (id === "maint") {
-    meta = { num: "23", group: "COMMUNITY & SYSTEM", title: "DexMaintenance", desc: "Poster solid full-bleed (merah 500, kuning Maintenance, krem Offline) dengan tipografi monumental ala cetak Swiss." };
-    controls = `<div class="flex flex-wrap gap-1.5">${[["500","500 Error"],["maintenance","Maintenance"],["offline","Offline"]].map(([k,l]) => `<button data-mt="${k}" class="ctrl-btn ${st.maintState===k?"on":""}">${l}</button>`).join("")}</div>`;
+    meta = { num: "23", group: "COMMUNITY & SYSTEM", title: "DexMaintenance", desc: "Poster hidup full-bleed dengan watermark drifting di belakang, tekstur halftone, & maskot besar 148px yang mengikuti kursor." };
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><div class="flex gap-1.5">${[["500","500 Error"],["maintenance","Maintenance"],["offline","Offline"]].map(([k,l]) => `<button data-mt="${k}" class="ctrl-btn tactile ${st.maintState===k?"on":""}">${l}</button>`).join("")}</div><span class="mono text-[10px] text-dim hidden sm:inline">GERAKKAN KURSOR DI POSTER</span></div>`;
     const mc = {
-      "500": { bg:"#FF3B3B", label:"500", title:"Server lagi kaget.", sub:"Ada kendala sementara di sisi server. Coba muat ulang sebentar lagi.", btn:"Muat ulang", expr:"confused" },
-      maintenance: { bg:"#FFD63B", label:"MAINT", title:"Lagi dirapiin sebentar.", sub:"Pembaruan reader engine sedang berlangsung. Kembali beberapa saat lagi.", btn:"Cek status", expr:"sleepy" },
-      offline: { bg:"#F6F2EB", label:"OFF", title:"Koneksi terputus.", sub:"Periksa internetmu untuk lanjut membaca chapter terbaru.", btn:"Coba lagi", expr:"upsideDown" },
+      "500": { bg:"#FF3B3B", label:"500", wm:"SERVER ERROR · 500 · ", title:"Server lagi kaget.", sub:"Ada kendala sementara di sisi server. Coba muat ulang sebentar lagi.", btn:"Muat ulang", expr:"confused" },
+      maintenance: { bg:"#FFD63B", label:"MAINT", wm:"SYSTEM UPDATE · MAINT · ", title:"Lagi dirapiin sebentar.", sub:"Pembaruan reader engine sedang berlangsung. Kembali beberapa saat lagi.", btn:"Cek status", expr:"sleepy" },
+      offline: { bg:"#F4F0E8", label:"OFF", wm:"SIGNAL LOST · OFFLINE · ", title:"Koneksi terputus.", sub:"Periksa internetmu untuk lanjut membaca chapter terbaru.", btn:"Coba lagi", expr:"upsideDown" },
     }[st.maintState];
-    stageHtml = `<div class="text-[#0A0A0D] p-8 sm:p-11 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 overflow-hidden" style="background:${mc.bg}">
-      <div class="max-w-md">
-        <div class="text-6xl sm:text-7xl font-black tracking-[-0.06em] leading-[0.88] tabular-nums">${mc.label}</div>
+    stageHtml = `<div id="mt-poster" class="relative text-[#0A0A0D] min-h-[340px] p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8 overflow-hidden" style="background:${mc.bg}">
+      <div class="absolute inset-0 halftone-dark opacity-50 pointer-events-none"></div>
+      <div class="absolute top-3 left-0 right-0 overflow-hidden pointer-events-none select-none">
+        <div class="flex whitespace-nowrap anim-poster-drift text-[84px] sm:text-[116px] font-black tracking-[-0.06em] leading-none" style="color:rgba(10,10,13,0.07)">
+          <span>${mc.wm.repeat(4)}</span><span>${mc.wm.repeat(4)}</span>
+        </div>
+      </div>
+      <div class="relative z-10 max-w-md anim-slide-up">
+        <div class="inline-flex items-center gap-2 mb-3 text-[11px] font-black uppercase tracking-[0.14em] opacity-70">
+          <span class="w-2 h-2 rounded-full bg-[#0A0A0D] anim-dot-ping"></span>
+          <span>Status</span>
+        </div>
+        <div class="text-6xl sm:text-7xl font-black tracking-[-0.06em] leading-[0.86] tabular-nums">${mc.label}</div>
         <h2 class="mt-4 text-2xl sm:text-3xl font-black tracking-[-0.03em] leading-tight">${mc.title}</h2>
         <p class="mt-2 text-[13px] font-medium leading-relaxed opacity-75">${mc.sub}</p>
-        <button class="mt-6 px-6 py-2.5 bg-[#0A0A0D] text-[#F6F2EB] text-[13px] font-bold cursor-pointer hover:opacity-85 transition-opacity">${mc.btn}</button>
+        <button class="btn-retry mt-6 px-6 py-3 bg-[#0A0A0D] text-[#F4F0E8] text-[13px] font-bold inline-flex items-center gap-2 cursor-pointer tactile hover:opacity-90">
+          <span class="retry-glyph inline-block">↻</span>
+          <span>${mc.btn}</span>
+        </button>
       </div>
-      <div class="shrink-0 self-end">
-        ${mascotSVG({ body:"#0A0A0D", eyes:mc.bg, size:84, expr:mc.expr, eyeClass:mc.expr==="confused"?"anim-look":"" })}
+      <div id="mt-mascot-wrap" class="relative z-10 shrink-0 self-end anim-slide-up" style="animation-delay:0.1s">
+        ${mascotSVG({ body:"#0A0A0D", eyes:mc.bg, size:138, expr:mc.expr, earClass:"anim-ear" })}
       </div>
     </div>`;
   } else if (id === "poll") {
-    meta = { num: "24", group: "COMIC KIT", title: "DexPollCard", desc: "Polling komunitas model lembar cetak Swiss: baris hairline terbuka, bar hasil bersih di bawah teks (tanpa motong huruf!)." };
-    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">${st.pollVoted ? "VOTE: " + st.pollVoted.toUpperCase() : "KLIK SALAH SATU OPSI"}</span><button id="poll-reset" class="ctrl-btn">↻ Reset Poll</button></div>`;
+    meta = { num: "24", group: "COMIC KIT", title: "DexPollCard", desc: "Tiket polling Swiss dengan notch perforasi, angka count-up dinamis, bar hasil pegas di bawah teks, & stamp VOTED." };
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">${st.pollVoted ? "VOTE: " + st.pollVoted.toUpperCase() : "KLIK SALAH SATU OPSI UNTUK VOTE"}</span><button id="poll-reset" class="ctrl-btn tactile">↻ Reset Poll</button></div>`;
     const total = st.pollOptions.reduce((acc, o) => acc + o.votes, 0) || 1;
+    const maxVotes = Math.max(...st.pollOptions.map(o => o.votes));
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB] border-[#FF3B3B]";
-    const rule = isCardCream ? "border-[#0A0A0D]/15" : "border-white/15";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
+    const rule = isCardCream ? "border-[#0A0A0D]/15" : "border-white/10";
     const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
-    const barTrack = isCardCream ? "rgba(10,10,13,0.1)" : "rgba(246,242,235,0.12)";
-    const barOther = isCardCream ? "rgba(10,10,13,0.28)" : "rgba(246,242,235,0.3)";
-    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-8">
-      <div class="w-full max-w-[420px] border-t-[3px] p-6 sm:p-7 ${surf}">
-        <h3 class="text-[22px] font-black tracking-[-0.03em] leading-[1.15]">Fitur DexKomik favoritmu minggu ini?</h3>
-        <div class="mt-6 border-b ${rule}">
-          ${st.pollOptions.map(o => {
-            const pct = Math.round((o.votes / total) * 100);
-            const isPicked = st.pollVoted === o.id;
-            return `<button data-poll="${o.id}" class="w-full text-left border-t ${rule} py-3.5 cursor-pointer group">
-              <div class="flex items-baseline justify-between gap-4">
-                <div class="flex items-center gap-3 min-w-0">
-                  ${!st.pollVoted
-                    ? `<span class="w-3.5 h-3.5 shrink-0 border ${isCardCream?"border-[#0A0A0D]/50":"border-white/50"} group-hover:border-[#FF3B3B] group-hover:bg-[#FF3B3B] transition-colors"></span>`
-                    : `<span class="w-2.5 h-2.5 shrink-0" style="background:${isPicked?"#FF3B3B":(isCardCream?"rgba(10,10,13,0.2)":"rgba(246,242,235,0.2)")}"></span>`}
-                  <span class="text-[13px] leading-snug ${isPicked?"font-black":"font-semibold"}">${o.label}</span>
-                </div>
-                ${st.pollVoted ? `<span class="text-[15px] font-black tabular-nums tracking-tight shrink-0 ${isPicked?"text-[#FF3B3B]":muted}">${pct}%</span>` : ""}
-              </div>
-              ${st.pollVoted ? `<div class="mt-2.5 h-[6px] w-full overflow-hidden" style="background:${barTrack}">
-                <div class="h-full transition-[width] duration-300 ease-out" style="width:${pct}%;background:${isPicked?"#FF3B3B":barOther}"></div>
-              </div>` : ""}
-            </button>`;
-          }).join("")}
+    const notchBg = stageBg === "cream" ? "#F6F2EB" : "#0A0A0D";
+    const barTrack = isCardCream ? "rgba(10,10,13,0.09)" : "rgba(244,240,232,0.1)";
+    const barOther = isCardCream ? "rgba(10,10,13,0.28)" : "rgba(244,240,232,0.32)";
+    stageHtml = `<div class="min-h-[410px] ${getStageClass()} flex items-center justify-center p-6 sm:p-8">
+      <div class="w-full max-w-[440px] ballot-notch ${plateCls}" style="border-top:3px solid ${isCardCream?"#0A0A0D":"#FF3B3B"}">
+        <div class="relative px-7 pt-6 pb-5 border-b border-dashed ${rule} flex items-center justify-between">
+          <span class="absolute -left-[7px] bottom-0 translate-y-1/2 w-[14px] h-[14px] rounded-full pointer-events-none" style="background:${notchBg}"></span>
+          <span class="absolute -right-[7px] bottom-0 translate-y-1/2 w-[14px] h-[14px] rounded-full pointer-events-none" style="background:${notchBg}"></span>
+          <span class="mono text-[10px] font-bold tracking-[0.18em] ${muted}">DEXKOMIK · BALLOT #042</span>
+          <span class="mono text-[11px] font-black tabular-nums ${st.pollVoted?"text-[#FF3B3B]":muted} ${st.pollVoted?"anim-roll-up":""}">${total} suara</span>
         </div>
-        <div class="mt-4 flex items-center justify-between text-xs ${muted}">
-          <span class="tabular-nums font-medium">${total} suara</span>
-          <span>${st.pollVoted ? "Vote tercatat" : "Pilih satu"}</span>
+        <div class="px-7 pt-6 pb-7">
+          <h3 class="text-[22px] font-black tracking-[-0.03em] leading-[1.15]">Fitur DexKomik favoritmu minggu ini?</h3>
+          <div class="mt-6 border-b ${rule}">
+            ${st.pollOptions.map((o, idx) => {
+              const pct = Math.round((o.votes / total) * 100);
+              const isPicked = st.pollVoted === o.id;
+              const isLead = st.pollVoted && o.votes === maxVotes;
+              return `<button data-poll="${o.id}" class="relative w-full text-left border-t ${rule} py-4 cursor-pointer group tactile">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${!st.pollVoted
+                      ? `<span class="w-4 h-4 shrink-0 border-[1.5px] ${isCardCream?"border-[#0A0A0D]/40":"border-white/40"} group-hover:border-[#FF3B3B] group-hover:scale-110 transition-all"></span>`
+                      : `<span class="w-2.5 h-2.5 shrink-0 transition-transform" style="background:${isPicked?"#FF3B3B":isLead?"#FFD63B":(isCardCream?"rgba(10,10,13,0.18)":"rgba(244,240,232,0.2)")}"></span>`}
+                    <span class="text-[13.5px] leading-snug ${isPicked?"font-black":"font-semibold"}">${o.label}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    ${isPicked ? `<span class="px-1.5 py-0.5 bg-[#FF3B3B] text-[#F4F0E8] mono text-[9px] font-black tracking-[0.12em] anim-stamp">VOTED</span>` : ""}
+                    ${st.pollVoted ? `<span data-pct-target="${pct}" class="poll-pct text-[16px] font-black tabular-nums tracking-tight ${isPicked?"text-[#FF3B3B]":muted}">${pct}%</span>` : ""}
+                  </div>
+                </div>
+                ${st.pollVoted ? `<div class="mt-3 h-[6px] w-full overflow-hidden" style="background:${barTrack}">
+                  <div class="poll-bar h-full" data-w="${pct}" style="width:0%;background:${isPicked?"#FF3B3B":barOther};transition:width 0.55s var(--ease-spring) ${idx*0.06}s"></div>
+                </div>` : ""}
+              </button>`;
+            }).join("")}
+          </div>
+          <div class="mt-4 flex items-center justify-between text-[11px] ${muted}">
+            <span>${st.pollVoted ? "Klik opsi lain untuk pindah suara" : "Pilih satu opsi"}</span>
+            <span class="mono tabular-nums">ID · 2026</span>
+          </div>
         </div>
       </div>
     </div>`;
   } else if (id === "comment") {
-    meta = { num: "25", group: "COMIC KIT", title: "DexCommentBox", desc: "Komentar reader di atas lembar cetak bersih dengan sensor spoiler ala pita redaksi manga hitam pekat." };
+    meta = { num: "25", group: "COMIC KIT", title: "DexCommentBox", desc: "Catatan manga dengan tulang punggung merah, spoiler pita diagonal halftone yang terbuka via clip-path ink-wipe, & burst ring pada like." };
     controls = `<div class="flex flex-wrap gap-1.5">
-      <button id="cm-toggle-spoiler" class="ctrl-btn">${st.commentRevealed ? "Sembunyikan Spoiler" : "Buka Spoiler"}</button>
-      <button id="cm-reset" class="ctrl-btn">↻ Reset</button>
+      <button id="cm-toggle-spoiler" class="ctrl-btn tactile">${st.commentRevealed ? "Sembunyikan Spoiler" : "Buka Spoiler"}</button>
+      <button id="cm-reset" class="ctrl-btn tactile">↻ Reset</button>
     </div>`;
     const likes = 14 + (st.commentLiked ? 1 : 0);
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB] border-white/25";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
     const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
-    const chip = isCardCream ? "bg-[#0A0A0D] text-[#F6F2EB]" : "bg-[#FFD63B] text-[#0A0A0D]";
-    const redact = isCardCream ? "bg-[#0A0A0D] text-[#F6F2EB]" : "bg-[#F6F2EB] text-[#0A0A0D]";
-    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-6">
-      <div class="w-full max-w-[440px] border-t-[2px] p-5 sm:p-6 ${surf}">
-        <div class="flex items-start gap-3.5">
-          <div class="relative shrink-0 w-10 h-10 rounded-[12px] bg-[#FF3B3B] flex items-center justify-center">
-            ${mascotSVG({ body: "#110909", eyes: "#F6F2EB", size: 26, expr: st.commentLiked ? "wink" : "normal", eyeClass: st.commentLiked ? "" : "anim-blink" })}
-            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#22C55E] border-2" style="border-color:${isCardCream?"#F6F2EB":"#0A0A0D"}"></span>
+    const chip = isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8]" : "bg-[#FFD63B] text-[#0A0A0D]";
+    const tapeCls = isCardCream ? "spoiler-tape text-[#F4F0E8]" : "spoiler-tape-light text-[#0A0A0D]";
+    stageHtml = `<div class="min-h-[280px] ${getStageClass()} flex items-center justify-center p-6">
+      <div class="relative w-full max-w-[460px] ${plateCls} p-6 overflow-hidden" style="border-left:4px solid #FF3B3B">
+        <div class="flex items-start gap-4">
+          <div class="relative shrink-0 w-11 h-11 rounded-[12px] bg-[#FF3B3B] flex items-center justify-center ${st.commentLiked?"anim-pop":""}">
+            ${mascotSVG({ body: "#110909", eyes: "#F4F0E8", size: 28, expr: st.commentLiked ? "wink" : "normal", eyeClass: st.commentLiked ? "" : "anim-blink" })}
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#22C55E] border-2" style="border-color:${isCardCream?"#F4F0E8":"#111116"}"></span>
           </div>
           <div class="flex-1 min-w-0">
             <div class="flex items-baseline justify-between gap-3">
@@ -1673,132 +1838,165 @@ function renderComponent(id) {
                 <span class="text-[14px] font-black tracking-[-0.02em] truncate">@dexpie</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-bold tabular-nums shrink-0 ${chip}">Ch. 372</span>
               </div>
-              <span class="text-[11px] tabular-nums shrink-0 ${muted}">4m</span>
+              <span class="mono text-[10px] tabular-nums shrink-0 ${muted}">4m</span>
             </div>
-            <div class="mt-3">
+            <div class="mt-3.5 relative min-h-[42px] flex items-center">
               ${st.commentRevealed
-                ? `<p class="text-[13px] leading-relaxed font-medium">Plot twist di panel terakhir gila banget, nggak nyangka akhirnya dia balik!</p>`
-                : `<button id="cm-reveal" class="w-full py-2.5 px-3.5 flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[#FF3B3B] hover:text-[#F6F2EB] transition-colors ${redact}">
-                    <span>Spoiler</span>
-                    <span class="underline underline-offset-2 font-semibold">Tampilkan</span>
+                ? `<p class="text-[13.5px] leading-relaxed font-medium anim-wipe-in">Plot twist di panel terakhir gila banget — nggak nyangka dia balik tepat di halaman akhir!</p>`
+                : `<button id="cm-reveal" class="w-full py-3 px-4 flex items-center justify-between text-xs font-bold cursor-pointer tactile ${tapeCls} hover:opacity-90">
+                    <span class="tracking-[0.06em] uppercase text-[11px]">Spoiler · Panel akhir</span>
+                    <span class="underline underline-offset-2 font-semibold">Buka</span>
                   </button>`}
             </div>
-            <div class="mt-3.5 flex items-center gap-5 text-xs ${muted}">
-              <button id="cm-like" class="font-bold tabular-nums cursor-pointer transition-colors ${st.commentLiked ? "text-[#FF3B3B]" : "hover:text-[#FF3B3B]"}">${st.commentLiked ? "♥" : "♡"} ${likes}</button>
-              ${st.commentRevealed ? `<button id="cm-hide" class="font-medium cursor-pointer underline underline-offset-4 hover:text-[#FF3B3B]">Sembunyikan</button>` : ""}
+            <div class="mt-4 flex items-center gap-5 text-xs ${muted}">
+              <button id="cm-like" class="relative inline-flex items-center gap-1.5 font-bold tabular-nums cursor-pointer tactile ${st.commentLiked ? "text-[#FF3B3B]" : "hover:text-[#FF3B3B]"}">
+                ${st.commentLiked ? `<span class="absolute -left-1 w-6 h-6 rounded-full border border-[#FF3B3B] pointer-events-none anim-ring-burst"></span>` : ""}
+                <span class="${st.commentLiked?"anim-pop inline-block":""}">${st.commentLiked ? "♥" : "♡"}</span>
+                <span class="inline-block overflow-hidden h-[16px] leading-[16px]">
+                  <span class="inline-block ${st.commentLiked?"anim-roll-up":""}">${likes}</span>
+                </span>
+              </button>
+              ${st.commentRevealed ? `<button id="cm-hide" class="font-medium cursor-pointer underline underline-offset-4 hover:text-[#FF3B3B]">Tutup spoiler</button>` : ""}
             </div>
           </div>
         </div>
       </div>
     </div>`;
   } else if (id === "progress") {
-    meta = { num: "26", group: "COMIC KIT", title: "DexProgressBar", desc: "Progress baca & unduhan dalam 3 varian flat: hairline, segments (10 blok, kuning di 100%), dan runner dengan maskot geser." };
+    meta = { num: "26", group: "COMIC KIT", title: "DexProgressBar", desc: "Telemetri baca presisi dengan tick ruler & maskot runner velocity-aware (condong ke depan saat digeser kanan, condong belakang ke kiri, wink kuning di 100%)." };
     controls = `<div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex gap-1.5">${[["hairline","Hairline"],["segments","Segments"],["runner","Runner"]].map(([k,l]) => `<button data-pv="${k}" class="ctrl-btn ${st.progVariant===k?"on":""}">${l}</button>`).join("")}</div>
+      <div class="flex gap-1.5">${[["hairline","Hairline"],["segments","Segments"],["runner","Runner"]].map(([k,l]) => `<button data-pv="${k}" class="ctrl-btn tactile ${st.progVariant===k?"on":""}">${l}</button>`).join("")}</div>
       <div class="flex items-center gap-2.5">
-        <span class="mono text-[10px] font-bold text-dim">VALUE</span>
-        <input id="prog-slider" type="range" min="0" max="100" value="${st.progValue}" class="w-32 sm:w-44 accent-[#FF3B3B] cursor-pointer" />
+        <span class="mono text-[10px] font-bold text-dim">SCRUB</span>
+        <input id="prog-slider" type="range" min="0" max="100" value="${st.progValue}" class="w-36 sm:w-48 accent-[#FF3B3B] cursor-pointer" />
         <span id="prog-ctrl-val" class="mono text-[11px] font-black w-9 text-right tabular-nums">${st.progValue}%</span>
       </div>
     </div>`;
     const pct = Math.max(0, Math.min(100, Math.round(st.progValue)));
     const isCream = stageBg === "cream";
-    const trackBg = isCream ? "rgba(10,10,13,0.14)" : "rgba(246,242,235,0.14)";
+    const trackBg = isCream ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.12)";
     const labelCol = isCream ? "text-[#0A0A0D]/70" : "text-white/70";
-    const runnerBody = pct === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F6F2EB");
-    const runnerEye = pct === 100 ? "#0A0A0D" : (isCream ? "#F6F2EB" : "#0A0A0D");
-    stageHtml = `<div class="min-h-[240px] ${getStageClass()} flex items-center justify-center p-8">
-      <div id="prog-stage" class="w-full max-w-[420px]">
-        <div class="flex items-baseline justify-between mb-2.5">
-          <span class="text-[13px] font-bold tracking-[-0.01em] ${labelCol}">Progres baca</span>
-          <span id="prog-pct" class="text-xl font-black tracking-tight tabular-nums text-[#FF3B3B]">${pct}%</span>
+    const tickCol = isCream ? "text-[#0A0A0D]/35" : "text-white/30";
+    const runnerBody = pct === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F4F0E8");
+    const runnerEye = pct === 100 ? "#0A0A0D" : (isCream ? "#F4F0E8" : "#0A0A0D");
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-8">
+      <div id="prog-stage" class="w-full max-w-[440px]">
+        <div class="flex items-baseline justify-between mb-3">
+          <span class="text-[13px] font-bold tracking-[-0.01em] ${labelCol}">Blue Lock · Ch. 372</span>
+          <span id="prog-pct" class="text-2xl font-black tracking-[-0.04em] tabular-nums" style="color:${pct===100?"#FFD63B":"#FF3B3B"}">${pct}%</span>
         </div>
         ${st.progVariant === "hairline" ? `<div class="w-full h-1.5 overflow-hidden" style="background:${trackBg}">
-          <div id="prog-fill" class="h-full bg-[#FF3B3B] transition-[width] duration-150" style="width:${pct}%"></div>
+          <div id="prog-fill" class="h-full bg-[#FF3B3B]" style="width:${pct}%;transition:width 0.12s var(--ease-spring)"></div>
         </div>` : ""}
-        ${st.progVariant === "segments" ? `<div id="prog-segs" class="grid grid-cols-10 gap-1 h-3">
+        ${st.progVariant === "segments" ? `<div id="prog-segs" class="grid grid-cols-10 gap-1.5 h-3.5">
           ${Array.from({ length: 10 }).map((_, i) => {
             const lit = pct >= (i + 1) * 10;
-            return `<div class="transition-colors duration-150" style="background:${lit ? (pct === 100 ? "#FFD63B" : "#FF3B3B") : trackBg}"></div>`;
+            return `<div style="transition:background 0.18s var(--ease-spring), transform 0.18s var(--ease-pop);background:${lit ? (pct === 100 ? "#FFD63B" : "#FF3B3B") : trackBg};transform:${lit?"scaleY(1)":"scaleY(0.75)"}"></div>`;
           }).join("")}
         </div>` : ""}
-        ${st.progVariant === "runner" ? `<div class="relative pt-8">
+        ${st.progVariant === "runner" ? `<div class="relative pt-10">
           <div class="w-full h-2 overflow-hidden" style="background:${trackBg}">
-            <div id="prog-fill" class="h-full bg-[#FF3B3B] transition-[width] duration-150" style="width:${pct}%"></div>
+            <div id="prog-fill" class="h-full" style="width:${pct}%;background:${pct===100?"#FFD63B":"#FF3B3B"};transition:width 0.1s ease-out"></div>
           </div>
-          <div id="prog-runner" class="absolute top-0 -translate-x-1/2 transition-[left] duration-150" style="left:${Math.max(5, Math.min(95, pct))}%">
-            ${mascotSVG({ body: runnerBody, eyes: runnerEye, size: 28, expr: pct === 100 ? "wink" : "normal" })}
+          <div id="prog-runner" class="absolute top-0 -translate-x-1/2" style="left:${Math.max(5, Math.min(95, pct))}%;transition:left 0.12s ease-out, transform 0.18s var(--ease-spring)">
+            ${mascotSVG({ body: runnerBody, eyes: runnerEye, size: 32, expr: pct === 100 ? "wink" : "normal" })}
           </div>
         </div>` : ""}
+        <div class="mt-3 flex justify-between mono text-[10px] tabular-nums ${tickCol}">
+          <span>00</span><span>25</span><span>50</span><span>75</span><span>100</span>
+        </div>
       </div>
     </div>`;
   } else if (id === "modal") {
-    meta = { num: "27", group: "COMIC KIT", title: "DexModal", desc: "Dialog solid tanpa bar header palsu — maskot ngintip langsung di tepi lembar cetak krem dengan tombol tegas." };
-    controls = `<div class="flex gap-1.5">
-      <button id="md-toggle" class="ctrl-btn ${st.modalOpen ? "on" : ""}">${st.modalOpen ? "Tutup Dialog" : "Buka Dialog"}</button>
-    </div>`;
+    meta = { num: "27", group: "COMIC KIT", title: "DexModal", desc: "Dialog 3-beat choreography dengan registration crop marks +, maskot yang mengintip & mengikuti kursor (wink saat hover Gabung, melirik saat hover Nanti)." };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="md-toggle" class="ctrl-btn tactile ${st.modalOpen ? "on" : ""}">${st.modalOpen ? "Tutup Dialog" : "Buka Dialog"}</button><span class="mono text-[10px] text-dim hidden sm:inline">HOVER TOMBOL GABUNG / NANTI</span></div>`;
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB]";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
     const muted = isCardCream ? "text-[#0A0A0D]/60" : "text-white/60";
-    stageHtml = `<div class="relative h-[340px] ${getStageClass()} flex flex-col items-center justify-center p-6 overflow-hidden">
-      <div class="text-center">
-        <button id="md-open" class="px-6 py-3 bg-[#FF3B3B] text-[#F6F2EB] text-[13px] font-bold cursor-pointer hover:opacity-90 transition-opacity">
-          Buka dialog
-        </button>
-      </div>
-      ${st.modalOpen ? `<div id="md-backdrop" class="absolute inset-0 bg-black/70 flex items-center justify-center p-5 z-20">
-        <div class="relative w-full max-w-[390px] pt-8 anim-pop">
-          <div class="absolute left-7 top-0 h-10 overflow-hidden flex items-end pointer-events-none">
-            <div class="-mb-3">${mascotSVG({ body: isCardCream?"#FF3B3B":"#F6F2EB", eyes:"#0A0A0D", size:48, tilt:6, eyeClass:"anim-blink" })}</div>
+    stageHtml = `<div class="relative h-[360px] ${getStageClass()} flex flex-col items-center justify-center p-6 overflow-hidden">
+      <button id="md-open" class="px-6 py-3 bg-[#FF3B3B] text-[#F4F0E8] text-[13px] font-bold cursor-pointer tactile hover:opacity-90">
+        Buka dialog
+      </button>
+      ${st.modalOpen ? `<div id="md-backdrop" class="absolute inset-0 bg-black/70 flex items-center justify-center p-5 z-20" style="animation:d-slide-up 0.2s ease both">
+        <div id="md-card" class="relative w-full max-w-[400px] pt-9 anim-modal-in">
+          <div class="absolute left-7 top-0 h-14 overflow-hidden flex items-end pointer-events-none">
+            <div id="md-mascot" class="-mb-2.5" style="transition:transform 0.26s var(--ease-pop)">
+              ${mascotSVG({ body: isCardCream?"#FF3B3B":"#F4F0E8", eyes:"#0A0A0D", size:52, tilt:6, eyeClass:"anim-blink" })}
+            </div>
           </div>
-          <div class="${surf} p-7 relative">
-            <button data-md-close aria-label="Tutup dialog" class="absolute top-5 right-5 w-7 h-7 flex items-center justify-center text-xl leading-none cursor-pointer ${muted} hover:text-[#FF3B3B]">×</button>
-            <h3 class="text-[24px] font-black tracking-[-0.03em] leading-[1.12] pr-6">Gabung Discord DexKomik</h3>
-            <p class="mt-3 text-[13px] leading-relaxed ${muted}">Notif rilis chapter baru, request komik, dan obrolan bareng pembaca lain.</p>
-            <div class="mt-6 flex items-center gap-3">
-              <button data-md-close class="flex-1 py-2.5 px-5 bg-[#FF3B3B] text-[#F6F2EB] text-[13px] font-bold cursor-pointer hover:bg-[#0A0A0D] transition-colors">Gabung</button>
-              <button data-md-close class="py-2.5 px-4 text-[13px] font-semibold cursor-pointer underline underline-offset-4 ${muted} hover:text-[#FF3B3B]">Nanti</button>
+          <div class="${plateCls} p-7 relative">
+            <span class="absolute -top-2 -left-2 mono text-[11px] opacity-30 pointer-events-none">+</span>
+            <span class="absolute -bottom-2 -right-2 mono text-[11px] opacity-30 pointer-events-none">+</span>
+            <button data-md-close aria-label="Tutup dialog" class="absolute top-5 right-5 w-7 h-7 flex items-center justify-center text-lg leading-none cursor-pointer tactile ${muted} hover:text-[#FF3B3B]">×</button>
+            <h3 class="text-[24px] font-black tracking-[-0.03em] leading-[1.12] pr-6 anim-slide-up" style="animation-delay:0.06s">Gabung Discord DexKomik</h3>
+            <p class="mt-3 text-[13px] leading-relaxed anim-slide-up ${muted}" style="animation-delay:0.12s">Notif rilis chapter baru, request komik, dan obrolan bareng pembaca lain.</p>
+            <div class="mt-6 flex items-center gap-3 anim-slide-up" style="animation-delay:0.18s">
+              <button data-md-close id="md-yes" class="flex-1 py-2.5 px-5 bg-[#FF3B3B] text-[#F4F0E8] text-[13px] font-bold cursor-pointer tactile hover:bg-[#0A0A0D]">Gabung</button>
+              <button data-md-close id="md-no" class="py-2.5 px-4 text-[13px] font-semibold cursor-pointer underline underline-offset-4 tactile ${muted} hover:text-[#FF3B3B]">Nanti</button>
             </div>
           </div>
         </div>
       </div>` : ""}
     </div>`;
   } else if (id === "rank") {
-    meta = { num: "28", group: "COMIC KIT", title: "DexRankList", desc: "Chart Swiss Terpopuler 01–05 dengan kontras cetak krem↔hitam saat dipilih, tanpa kotak wireframe." };
+    meta = { num: "28", group: "COMIC KIT", title: "DexRankList", desc: "Indeks komik split-panel dengan gliding highlight cursor yang meluncur halus + live poster cover & sparkline SVG yang tergambar saat hover!" };
     const items = [
-      { title: "Wind Breaker", meta: "Manga · Ch. 240", trend: "up" },
-      { title: "KAMUDO", meta: "Manga · Ch. 5.1", trend: "up" },
-      { title: "Blue Lock", meta: "Manga · Ch. 372", trend: "same" },
-      { title: "Hitoribocchi no Isekai", meta: "Manga · Ch. 343", trend: "up" },
-      { title: "Kanojo Okarishimasu", meta: "Manga · Ch. 453", trend: "same" },
+      { title: "Wind Breaker", code: "WIND", meta: "Manga · Ch. 240", trend: "up", bg: "#FFD63B", path: "M 0 38 L 28 32 L 56 35 L 84 22 L 112 18 L 140 8 L 168 4", pct: "+24%" },
+      { title: "KAMUDO", code: "KMDO", meta: "Manga · Ch. 5.1", trend: "up", bg: "#FF3B3B", path: "M 0 42 L 28 36 L 56 28 L 84 26 L 112 14 L 140 12 L 168 6", pct: "+41%" },
+      { title: "Blue Lock", code: "LOCK", meta: "Manga · Ch. 372", trend: "same", bg: "#F4F0E8", path: "M 0 22 L 28 18 L 56 24 L 84 20 L 112 18 L 140 22 L 168 18", pct: "+3%" },
+      { title: "Hitoribocchi no Isekai", code: "ISEK", meta: "Manga · Ch. 343", trend: "up", bg: "#B8B2AA", path: "M 0 36 L 28 34 L 56 30 L 84 24 L 112 20 L 140 16 L 168 10", pct: "+12%" },
+      { title: "Kanojo Okarishimasu", code: "KANO", meta: "Manga · Ch. 453", trend: "same", bg: "#E8DED0", path: "M 0 28 L 28 24 L 56 26 L 84 22 L 112 26 L 140 24 L 168 20", pct: "+1%" },
     ];
+    const activeIdx = Math.max(0, items.findIndex(x => x.title === st.rankPicked));
+    const active = items[activeIdx];
     const isCardCream = stageBg !== "cream";
-    const surf = isCardCream ? "bg-[#F6F2EB] text-[#0A0A0D] border-[#0A0A0D]" : "bg-[#0A0A0D] text-[#F6F2EB] border-[#FF3B3B]";
-    const rowRule = isCardCream ? "border-[#0A0A0D]/15" : "border-white/15";
+    const plateCls = isCardCream ? "paper-grain" : "carbon-plate";
     const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
-    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">DIPILIH: <span class="text-[#FF3B3B] font-black">${st.rankPicked.toUpperCase()}</span></span><span class="mono text-[10px] text-dim">KLIK BARIS</span></div>`;
-    stageHtml = `<div class="min-h-[420px] ${getStageClass()} flex items-center justify-center p-6 sm:p-8">
-      <div class="w-full max-w-[400px] border-t-[3px] ${surf}">
-        <div class="px-6 pt-5 pb-4 flex items-baseline justify-between">
-          <h3 class="text-[26px] font-black tracking-[-0.04em] leading-none">Terpopuler</h3>
-          <span class="text-xs font-semibold tabular-nums ${muted}">Top ${items.length}</span>
+    const glBg = isCardCream ? "#0A0A0D" : "#F4F0E8";
+    const glFg = isCardCream ? "#F4F0E8" : "#0A0A0D";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">AKTIF: <span id="rk-picked-lbl" class="text-[#FF3B3B] font-black">${active.title.toUpperCase()}</span></span><span class="mono text-[10px] text-dim">HOVER / KLIK BARIS</span></div>`;
+    stageHtml = `<div class="min-h-[430px] ${getStageClass()} flex items-center justify-center p-5 sm:p-8">
+      <div class="w-full max-w-[660px] grid grid-cols-1 sm:grid-cols-[1.35fr_1fr] overflow-hidden ${plateCls}" style="border-top:3px solid ${isCardCream?"#0A0A0D":"#FF3B3B"}">
+        <!-- Left: Gliding index -->
+        <div class="p-5 sm:p-6">
+          <div class="flex items-baseline justify-between mb-4">
+            <h3 class="text-[24px] font-black tracking-[-0.04em] leading-none">Terpopuler</h3>
+            <span class="mono text-[10px] font-bold ${muted}">TOP 05</span>
+          </div>
+          <div id="rk-list" class="relative">
+            <div id="rk-cursor" class="absolute inset-x-0 left-0 h-[58px] pointer-events-none" style="background:${glBg};transform:translateY(${activeIdx*58}px);transition:transform 0.34s var(--ease-spring)"></div>
+            ${items.map((item, idx) => {
+              const isSel = idx === activeIdx;
+              return `<button data-rank-idx="${idx}" data-rank="${item.title}" class="rk-row relative z-10 w-full h-[58px] px-3.5 flex items-center gap-3.5 text-left cursor-pointer transition-colors duration-200" style="color:${isSel?glFg:"inherit"}">
+                <span class="rk-num text-xl font-black tracking-[-0.04em] tabular-nums w-7 shrink-0" style="color:${isSel?"#FFD63B":idx===0?"#FF3B3B":""};opacity:${isSel||idx===0?1:0.35}">0${idx + 1}</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[13.5px] font-extrabold tracking-[-0.02em] truncate">${item.title}</div>
+                  <div class="text-[11px] tabular-nums opacity-55">${item.meta}</div>
+                </div>
+                <span class="rk-tr text-xs font-black shrink-0" style="color:${item.trend==="up"?(isSel?"#FFD63B":"#FF3B3B"):""};opacity:${item.trend==="up"?1:0.3}">${item.trend === "up" ? "↑" : "—"}</span>
+              </button>`;
+            }).join("")}
+          </div>
         </div>
-        <div class="border-t ${rowRule}">
-          ${items.map((item, idx) => {
-            const isFirst = idx === 0;
-            const isSel = st.rankPicked === item.title;
-            const rowCls = isSel
-              ? (isCardCream ? "bg-[#0A0A0D] text-[#F6F2EB]" : "bg-[#F6F2EB] text-[#0A0A0D]")
-              : (isCardCream ? "hover:bg-[#0A0A0D]/5" : "hover:bg-white/5");
-            return `<button data-rank="${item.title}" class="w-full px-6 py-3.5 flex items-center gap-4 text-left border-b ${rowRule} cursor-pointer transition-colors ${rowCls}">
-              <span class="text-2xl font-black tracking-[-0.04em] tabular-nums w-8 shrink-0 ${isSel ? "text-[#FFD63B]" : isFirst ? "text-[#FF3B3B]" : muted}">0${idx + 1}</span>
-              <div class="flex-1 min-w-0">
-                <div class="text-[14px] font-extrabold tracking-[-0.02em] truncate">${item.title}</div>
-                <div class="text-[11px] tabular-nums mt-0.5 ${isSel ? "opacity-60" : muted}">${item.meta}</div>
-              </div>
-              <span class="text-sm font-black shrink-0 ${item.trend === "up" ? (isSel ? "text-[#FFD63B]" : "text-[#FF3B3B]") : "opacity-25"}">${item.trend === "up" ? "↑" : "—"}</span>
-            </button>`;
-          }).join("")}
+        <!-- Right: Live Poster + Animated Sparkline -->
+        <div id="rk-preview" class="hidden sm:flex flex-col justify-between p-6 text-[#0A0A0D] relative overflow-hidden transition-colors duration-300" style="background:${active.bg}">
+          <div class="absolute inset-0 halftone-dark opacity-60 pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-between mono text-[10px] font-bold">
+            <span id="rk-pv-rank">NO. 0${activeIdx + 1}</span>
+            <span id="rk-pv-pct" class="px-1.5 py-0.5 bg-[#0A0A0D] text-[#F4F0E8]">${active.pct}</span>
+          </div>
+          <div class="relative z-10 my-auto py-4">
+            <div class="overflow-hidden">
+              <div id="rk-pv-code" class="text-[62px] font-black tracking-[-0.07em] leading-[0.82] anim-roll-up">${active.code}</div>
+            </div>
+            <div id="rk-pv-title" class="mt-2 text-xs font-bold opacity-75 truncate">${active.title}</div>
+          </div>
+          <div class="relative z-10">
+            <svg viewBox="0 0 168 46" class="w-full h-11 overflow-visible">
+              <path id="rk-pv-line" d="${active.path}" fill="none" stroke="#0A0A0D" stroke-width="2.5" stroke-linecap="square" class="anim-draw"/>
+            </svg>
+            <div class="mt-1 mono text-[9px] font-bold uppercase tracking-[0.14em] opacity-55">Tren pembaca 7 hari</div>
+          </div>
         </div>
       </div>
     </div>`;
@@ -2086,10 +2284,29 @@ function wireEvents() {
     renderAll();
   });
 
-  // DexSkeletonCard toggle
+  // DexSkeletonCard — toggle + 3D perspective tilt & subtle paper sheen
   document.getElementById("skel-toggle")?.addEventListener("click", () => {
     st.skelLoading = !st.skelLoading;
     renderAll();
+  });
+  c.querySelectorAll("[data-tilt]").forEach(card => {
+    const sheen = card.querySelector("[data-sheen]");
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (0.5 - py) * 14;
+      const ry = (px - 0.5) * 14;
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      if (sheen) {
+        sheen.style.opacity = "1";
+        sheen.style.background = `radial-gradient(circle at ${px*100}% ${py*100}%, rgba(255,255,255,0.22), transparent 58%)`;
+      }
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0)";
+      if (sheen) sheen.style.opacity = "0";
+    });
   });
 
   // DexReactionBar
@@ -2099,13 +2316,37 @@ function wireEvents() {
     renderAll();
   }));
 
-  // DexRating
+  // DexRating — magnetic Gaussian wave lift on cursor move
+  const rtRow = document.getElementById("rt-row");
+  if (rtRow) {
+    const btns = Array.from(rtRow.querySelectorAll(".rt-item"));
+    rtRow.addEventListener("pointermove", (e) => {
+      btns.forEach(b => {
+        const r = b.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const dist = Math.abs(e.clientX - cx);
+        const wave = Math.max(0, 1 - dist / 120);
+        const lift = -4 - wave * 11;
+        const sc = 0.96 + wave * 0.22;
+        const tilt = ((e.clientX - cx) / 140) * 6;
+        b.style.transform = `translateY(${lift.toFixed(1)}px) scale(${sc.toFixed(2)}) rotate(${tilt.toFixed(1)}deg)`;
+        b.style.opacity = String(Math.max(Number(b.dataset.rt) <= st.rating ? 1 : 0.25, 0.35 + wave * 0.65));
+      });
+    });
+    rtRow.addEventListener("pointerleave", () => {
+      btns.forEach(b => {
+        const lit = Number(b.dataset.rt) <= st.rating;
+        b.style.transform = lit ? "translateY(-4px) scale(1.06)" : "scale(0.92)";
+        b.style.opacity = lit ? "1" : "0.22";
+      });
+    });
+  }
   c.querySelectorAll("[data-rt]").forEach(btn => btn.addEventListener("click", () => {
     st.rating = Number(btn.dataset.rt);
     renderAll();
   }));
 
-  // DexNotificationBell
+  // DexNotificationBell — toggle, mark all, dismiss individual
   document.getElementById("bell-toggle")?.addEventListener("click", () => {
     st.bellOpen = !st.bellOpen;
     renderAll();
@@ -2117,8 +2358,32 @@ function wireEvents() {
       : st.notifs.map((x, i) => ({ ...x, unread: i < 2 }));
     renderAll();
   });
+  c.querySelectorAll("[data-notif-read]").forEach(btn => btn.addEventListener("click", () => {
+    const nid = btn.dataset.notifRead;
+    st.notifs = st.notifs.map(x => x.id === nid ? { ...x, unread: false } : x);
+    renderAll();
+  }));
 
-  // DexCookieBanner
+  // DexCookieBanner — reactive mascot on hover Izinkan vs Tolak
+  const ckMascot = document.getElementById("ck-mascot");
+  if (ckMascot) {
+    const isCardCream = stageBg !== "cream";
+    const mBody = isCardCream ? "#FF3B3B" : "#F4F0E8";
+    document.getElementById("ck-btn-yes")?.addEventListener("mouseenter", () => {
+      ckMascot.style.transform = "translateY(-4px) scale(1.04) rotate(-3deg)";
+      ckMascot.innerHTML = mascotSVG({ body: mBody, eyes: "#0A0A0D", size: 52, tilt: 4, expr: "wink" });
+    });
+    document.getElementById("ck-btn-no")?.addEventListener("mouseenter", () => {
+      ckMascot.style.transform = "translateY(10px) scale(0.95) rotate(6deg)";
+      ckMascot.innerHTML = mascotSVG({ body: "#B8B2AA", eyes: "#0A0A0D", size: 52, tilt: 8, expr: "sleepy" });
+    });
+    [document.getElementById("ck-btn-yes"), document.getElementById("ck-btn-no")].forEach(el => {
+      el?.addEventListener("mouseleave", () => {
+        ckMascot.style.transform = "translateY(0) scale(1) rotate(0deg)";
+        ckMascot.innerHTML = mascotSVG({ body: mBody, eyes: "#0A0A0D", size: 52, tilt: 6, eyeClass: "anim-blink" });
+      });
+    });
+  }
   c.querySelectorAll("[data-ck]").forEach(btn => btn.addEventListener("click", () => {
     st.cookieChoice = btn.dataset.ck;
     renderAll();
@@ -2128,13 +2393,55 @@ function wireEvents() {
     renderAll();
   });
 
-  // DexMaintenance
+  // DexMaintenance — live cursor eye-tracking across full-bleed poster
   c.querySelectorAll("[data-mt]").forEach(btn => btn.addEventListener("click", () => {
     st.maintState = btn.dataset.mt;
     renderAll();
   }));
+  const mtPoster = document.getElementById("mt-poster");
+  const mtWrap = document.getElementById("mt-mascot-wrap");
+  if (mtPoster && mtWrap) {
+    const bgMap = { "500": "#FF3B3B", maintenance: "#FFD63B", offline: "#F4F0E8" };
+    const exprMap = { "500": "confused", maintenance: "sleepy", offline: "upsideDown" };
+    mtPoster.addEventListener("pointermove", (e) => {
+      const r = mtWrap.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const max = 8;
+      const len = Math.hypot(dx, dy) || 1;
+      const ox = (dx / Math.max(len, 120)) * max;
+      const oy = (dy / Math.max(len, 120)) * max;
+      mtWrap.innerHTML = mascotSVG({
+        body: "#0A0A0D",
+        eyes: bgMap[st.maintState],
+        size: 138,
+        expr: exprMap[st.maintState],
+        eyeOffset: { x: ox, y: st.maintState === "offline" ? -oy : oy },
+        earClass: "anim-ear",
+      });
+    });
+  }
 
-  // DexPollCard
+  // DexPollCard — spring bar fill + smooth count-up pct digits
+  if (st.pollVoted) {
+    requestAnimationFrame(() => {
+      c.querySelectorAll(".poll-bar").forEach(bar => {
+        bar.style.width = bar.dataset.w + "%";
+      });
+    });
+    c.querySelectorAll(".poll-pct").forEach(el => {
+      const target = Number(el.dataset.pctTarget) || 0;
+      const start = performance.now();
+      const dur = 480;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(eased * target) + "%";
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
   c.querySelectorAll("[data-poll]").forEach(btn => btn.addEventListener("click", () => {
     const pid = btn.dataset.poll;
     if (st.pollVoted === pid) return;
@@ -2163,41 +2470,77 @@ function wireEvents() {
   document.getElementById("cm-like")?.addEventListener("click", () => { st.commentLiked = !st.commentLiked; renderAll(); });
   document.getElementById("cm-reset")?.addEventListener("click", () => { st.commentRevealed = false; st.commentLiked = false; renderAll(); });
 
-  // DexProgressBar
+  // DexProgressBar — velocity-aware leaning mascot runner
   c.querySelectorAll("[data-pv]").forEach(btn => btn.addEventListener("click", () => {
     st.progVariant = btn.dataset.pv;
     renderAll();
   }));
+  let lastProgVal = st.progValue;
+  let leanTimer = null;
   document.getElementById("prog-slider")?.addEventListener("input", (e) => {
     const val = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+    const delta = val - lastProgVal;
+    lastProgVal = val;
     st.progValue = val;
     const ctrlVal = document.getElementById("prog-ctrl-val");
     const pctEl = document.getElementById("prog-pct");
     if (ctrlVal) ctrlVal.textContent = val + "%";
-    if (pctEl) pctEl.textContent = val + "%";
+    if (pctEl) {
+      pctEl.textContent = val + "%";
+      pctEl.style.color = val === 100 ? "#FFD63B" : "#FF3B3B";
+    }
     const fill = document.getElementById("prog-fill");
-    if (fill) fill.style.width = val + "%";
+    if (fill) {
+      fill.style.width = val + "%";
+      fill.style.background = val === 100 ? "#FFD63B" : "#FF3B3B";
+    }
     const runner = document.getElementById("prog-runner");
     if (runner) {
+      const lean = Math.max(-18, Math.min(18, delta * 3.2));
       runner.style.left = Math.max(5, Math.min(95, val)) + "%";
+      runner.style.transform = `translateX(-50%) rotate(${lean}deg) ${val===100?"scale(1.14)":"scale(1)"}`;
       const isCream = stageBg === "cream";
-      const body = val === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F6F2EB");
-      const eyes = val === 100 ? "#0A0A0D" : (isCream ? "#F6F2EB" : "#0A0A0D");
-      runner.innerHTML = mascotSVG({ body, eyes, size: 28, expr: val === 100 ? "wink" : "normal" });
+      const body = val === 100 ? "#FFD63B" : (isCream ? "#0A0A0D" : "#F4F0E8");
+      const eyes = val === 100 ? "#0A0A0D" : (isCream ? "#F4F0E8" : "#0A0A0D");
+      runner.innerHTML = mascotSVG({ body, eyes, size: 32, expr: val === 100 ? "wink" : "normal" });
+      clearTimeout(leanTimer);
+      leanTimer = setTimeout(() => {
+        runner.style.transform = `translateX(-50%) rotate(0deg) ${val===100?"scale(1.08)":"scale(1)"}`;
+      }, 170);
     }
     const segs = document.getElementById("prog-segs");
     if (segs) {
-      const trackBg = stageBg === "cream" ? "rgba(10,10,13,0.14)" : "rgba(246,242,235,0.14)";
+      const trackBg = stageBg === "cream" ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.12)";
       Array.from(segs.children).forEach((el, i) => {
         const lit = val >= (i + 1) * 10;
         el.style.background = lit ? (val === 100 ? "#FFD63B" : "#FF3B3B") : trackBg;
+        el.style.transform = lit ? "scaleY(1)" : "scaleY(0.75)";
       });
     }
   });
 
-  // DexModal
+  // DexModal — reactive peeking mascot
   document.getElementById("md-open")?.addEventListener("click", () => { st.modalOpen = true; renderAll(); });
   document.getElementById("md-toggle")?.addEventListener("click", () => { st.modalOpen = !st.modalOpen; renderAll(); });
+  const mdMascot = document.getElementById("md-mascot");
+  if (mdMascot) {
+    const isCardCream = stageBg !== "cream";
+    const mBody = isCardCream ? "#FF3B3B" : "#F4F0E8";
+    document.getElementById("md-yes")?.addEventListener("mouseenter", () => {
+      mdMascot.style.transform = "translateY(-4px) scale(1.04)";
+      mdMascot.innerHTML = mascotSVG({ body: mBody, eyes: "#0A0A0D", size: 52, tilt: 4, expr: "wink" });
+    });
+    document.getElementById("md-no")?.addEventListener("mouseenter", () => {
+      mdMascot.style.transform = "translateY(4px)";
+      mdMascot.innerHTML = mascotSVG({ body: mBody, eyes: "#0A0A0D", size: 52, tilt: 10, eyeOffset: { x: -5, y: 1 } });
+    });
+    [document.getElementById("md-yes"), document.getElementById("md-no")].forEach(el => {
+      el?.addEventListener("mouseleave", () => {
+        mdMascot.style.transform = "translateY(0)";
+        mdMascot.innerHTML = mascotSVG({ body: mBody, eyes: "#0A0A0D", size: 52, tilt: 6, eyeClass: "anim-blink" });
+      });
+    });
+  }
   c.querySelectorAll("[data-md-close]").forEach(btn => btn.addEventListener("click", () => {
     st.modalOpen = false;
     renderAll();
@@ -2206,11 +2549,69 @@ function wireEvents() {
     if (e.target.id === "md-backdrop") { st.modalOpen = false; renderAll(); }
   });
 
-  // DexRankList
-  c.querySelectorAll("[data-rank]").forEach(btn => btn.addEventListener("click", () => {
-    st.rankPicked = btn.dataset.rank;
-    renderAll();
-  }));
+  // DexRankList — smooth gliding cursor + live poster cover & SVG sparkline redraw
+  const rkItems = [
+    { title: "Wind Breaker", code: "WIND", bg: "#FFD63B", trend: "up", path: "M 0 38 L 28 32 L 56 35 L 84 22 L 112 18 L 140 8 L 168 4", pct: "+24%" },
+    { title: "KAMUDO", code: "KMDO", bg: "#FF3B3B", trend: "up", path: "M 0 42 L 28 36 L 56 28 L 84 26 L 112 14 L 140 12 L 168 6", pct: "+41%" },
+    { title: "Blue Lock", code: "LOCK", bg: "#F4F0E8", trend: "same", path: "M 0 22 L 28 18 L 56 24 L 84 20 L 112 18 L 140 22 L 168 18", pct: "+3%" },
+    { title: "Hitoribocchi no Isekai", code: "ISEK", bg: "#B8B2AA", trend: "up", path: "M 0 36 L 28 34 L 56 30 L 84 24 L 112 20 L 140 16 L 168 10", pct: "+12%" },
+    { title: "Kanojo Okarishimasu", code: "KANO", bg: "#E8DED0", trend: "same", path: "M 0 28 L 28 24 L 56 26 L 84 22 L 112 26 L 140 24 L 168 20", pct: "+1%" },
+  ];
+  const rkCursor = document.getElementById("rk-cursor");
+  if (rkCursor) {
+    const isCardCream = stageBg !== "cream";
+    const glFg = isCardCream ? "#F4F0E8" : "#0A0A0D";
+    const rows = Array.from(c.querySelectorAll(".rk-row"));
+    const activateRank = (idx) => {
+      const it = rkItems[idx];
+      if (!it) return;
+      st.rankPicked = it.title;
+      rkCursor.style.transform = `translateY(${idx * 58}px)`;
+      rows.forEach((row, i) => {
+        const isSel = i === idx;
+        row.style.color = isSel ? glFg : "inherit";
+        const num = row.querySelector(".rk-num");
+        const tr = row.querySelector(".rk-tr");
+        if (num) {
+          num.style.color = isSel ? "#FFD63B" : (i === 0 ? "#FF3B3B" : "");
+          num.style.opacity = isSel || i === 0 ? "1" : "0.35";
+        }
+        if (tr) {
+          tr.style.color = rkItems[i].trend === "up" ? (isSel ? "#FFD63B" : "#FF3B3B") : "";
+          tr.style.opacity = rkItems[i].trend === "up" ? "1" : "0.3";
+        }
+      });
+      const lbl = document.getElementById("rk-picked-lbl");
+      if (lbl) lbl.textContent = it.title.toUpperCase();
+      const pv = document.getElementById("rk-preview");
+      if (pv) pv.style.background = it.bg;
+      const pvRank = document.getElementById("rk-pv-rank");
+      if (pvRank) pvRank.textContent = "NO. 0" + (idx + 1);
+      const pvPct = document.getElementById("rk-pv-pct");
+      if (pvPct) pvPct.textContent = it.pct;
+      const pvTitle = document.getElementById("rk-pv-title");
+      if (pvTitle) pvTitle.textContent = it.title;
+      const pvCode = document.getElementById("rk-pv-code");
+      if (pvCode) {
+        pvCode.textContent = it.code;
+        pvCode.classList.remove("anim-roll-up");
+        void pvCode.offsetWidth;
+        pvCode.classList.add("anim-roll-up");
+      }
+      const pvLine = document.getElementById("rk-pv-line");
+      if (pvLine) {
+        pvLine.setAttribute("d", it.path);
+        pvLine.classList.remove("anim-draw");
+        void pvLine.offsetWidth;
+        pvLine.classList.add("anim-draw");
+      }
+    };
+    rows.forEach(row => {
+      const idx = Number(row.dataset.rankIdx);
+      row.addEventListener("mouseenter", () => activateRank(idx));
+      row.addEventListener("click", () => activateRank(idx));
+    });
+  }
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {
