@@ -4,9 +4,11 @@ import { useState } from "react";
 import { DexMascot } from "./DexMascot";
 import { DexAvatar } from "./DexExtras";
 
+export type DexCardTone = "cream" | "dark";
+
 /* =========================================================
-   1. DexPollCard — Neo-Swiss Community Poll
-   (Upgrades dexkomik.web.id's Polling Komunitas)
+   1. DexPollCard — Editorial Neo-Swiss Poll
+   No wireframe boxes, no mono kicker strip, no bar slicing text.
    ========================================================= */
 export interface DexPollOption {
   id: string;
@@ -23,11 +25,13 @@ const DEFAULT_POLL: DexPollOption[] = [
 export function DexPollCard({
   question = "Fitur DexKomik favoritmu minggu ini?",
   options = DEFAULT_POLL,
+  tone = "cream",
   onVote,
   className = "",
 }: {
   question?: string;
   options?: DexPollOption[];
+  tone?: DexCardTone;
   onVote?: (optionId: string) => void;
   className?: string;
 }) {
@@ -35,6 +39,13 @@ export function DexPollCard({
   const [votedId, setVotedId] = useState<string | null>(null);
 
   const total = items.reduce((acc, o) => acc + o.votes, 0) || 1;
+  const isCream = tone === "cream";
+  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
+  const rule = isCream ? "border-[#0A0A0D]/15" : "border-white/15";
+  const topRule = isCream ? "border-[#0A0A0D]" : "border-[#FF3B3B]";
+  const muted = isCream ? "text-[#0A0A0D]/55" : "text-white/55";
+  const barTrack = isCream ? "rgba(10,10,13,0.1)" : "rgba(246,242,235,0.12)";
+  const barOther = isCream ? "rgba(10,10,13,0.28)" : "rgba(246,242,235,0.3)";
 
   const castVote = (id: string) => {
     if (votedId === id) return;
@@ -50,60 +61,93 @@ export function DexPollCard({
   };
 
   return (
-    <div className={`w-full max-w-[420px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden ${className}`}>
-      <div className="px-5 py-3 border-b border-white/15 flex items-center justify-between font-mono text-[11px] font-bold tracking-[0.14em]">
-        <span className="text-[#FFD63B]">POLL · KOMUNITAS</span>
-        <span className="text-white/45 tabular-nums">{total} VOTE</span>
-      </div>
+    <div className={`w-full max-w-[420px] ${surface} border-t-[3px] ${topRule} p-6 sm:p-7 ${className}`}>
+      <h3 className="text-[22px] font-black tracking-[-0.03em] leading-[1.15]">
+        {question}
+      </h3>
 
-      <div className="p-5">
-        <h3 className="text-base font-black tracking-tight leading-snug">{question}</h3>
-        <div className="mt-4 space-y-2">
-          {items.map((o) => {
-            const pct = Math.round((o.votes / total) * 100);
-            const isPicked = votedId === o.id;
-            return (
-              <button
-                key={o.id}
-                onClick={() => castVote(o.id)}
-                className={`relative w-full text-left border overflow-hidden px-3.5 py-2.5 cursor-pointer transition-colors ${
-                  isPicked ? "border-[#FF3B3B]" : "border-white/15 hover:border-white/40"
-                }`}
-              >
-                {votedId && !isPicked && (
-                  <span
-                    className="absolute inset-y-0 left-0 transition-[width] duration-300 ease-out"
-                    style={{ width: `${pct}%`, background: "rgba(246,242,235,0.12)" }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center justify-between gap-3">
-                  <span className="text-xs font-bold text-white/90">{o.label}</span>
-                  {votedId && (
-                    <span className="font-mono text-xs font-black tabular-nums text-white/60">
-                      {pct}%
-                    </span>
+      <div className={`mt-6 border-b ${rule}`}>
+        {items.map((o) => {
+          const pct = Math.round((o.votes / total) * 100);
+          const isPicked = votedId === o.id;
+          return (
+            <button
+              key={o.id}
+              onClick={() => castVote(o.id)}
+              className={`w-full text-left border-t ${rule} py-3.5 cursor-pointer group transition-colors`}
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  {!votedId ? (
+                    <span
+                      className={`w-3.5 h-3.5 shrink-0 border-[1.5px] ${
+                        isCream ? "border-[#0A0A0D]/50" : "border-white/50"
+                      } group-hover:border-[#FF3B3B] group-hover:bg-[#FF3B3B] transition-colors`}
+                    />
+                  ) : (
+                    <span
+                      className="w-2.5 h-2.5 shrink-0 transition-colors"
+                      style={{
+                        background: isPicked
+                          ? "#FF3B3B"
+                          : isCream
+                            ? "rgba(10,10,13,0.18)"
+                            : "rgba(246,242,235,0.2)",
+                      }}
+                    />
                   )}
-                </span>
-                {isPicked && (
                   <span
-                    aria-hidden="true"
-                    className="absolute inset-0 z-20 px-3.5 py-2.5 flex items-center justify-between gap-3 bg-[#FF3B3B] text-[#0A0A0D] transition-[clip-path] duration-300 ease-out pointer-events-none"
-                    style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
+                    className={`text-[13px] leading-snug ${
+                      isPicked ? "font-black" : "font-semibold"
+                    }`}
                   >
-                    <span className="text-xs font-bold">{o.label}</span>
-                    <span className="font-mono text-xs font-black tabular-nums">{pct}%</span>
+                    {o.label}
+                  </span>
+                </div>
+                {votedId && (
+                  <span
+                    className={`text-[15px] font-black tabular-nums tracking-tight shrink-0 ${
+                      isPicked ? "text-[#FF3B3B]" : muted
+                    }`}
+                  >
+                    {pct}%
                   </span>
                 )}
-              </button>
-            );
-          })}
-        </div>
+              </div>
 
-        {votedId && (
-          <div className="mt-3.5 flex items-center gap-2 font-mono text-[11px] text-white/55">
-            <DexMascot bare colorway="crimson" expression="wink" size={20} />
-            <span>TERIMA KASIH SUDAH VOTE</span>
-          </div>
+              {votedId && (
+                <div
+                  className="mt-2.5 h-[6px] w-full overflow-hidden"
+                  style={{ background: barTrack }}
+                >
+                  <div
+                    className="h-full transition-[width] duration-300 ease-out"
+                    style={{
+                      width: `${pct}%`,
+                      background: isPicked ? "#FF3B3B" : barOther,
+                    }}
+                  />
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className={`mt-4 flex items-center justify-between text-xs ${muted}`}>
+        <span className="tabular-nums font-medium">{total} suara</span>
+        {votedId ? (
+          <button
+            onClick={() => {
+              setItems(options);
+              setVotedId(null);
+            }}
+            className="font-semibold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B]"
+          >
+            Reset
+          </button>
+        ) : (
+          <span>Pilih satu</span>
         )}
       </div>
     </div>
@@ -111,15 +155,17 @@ export function DexPollCard({
 }
 
 /* =========================================================
-   2. DexCommentBox — Reader Comment with Spoiler Toggle
+   2. DexCommentBox — Open Editorial Reader Comment
+   Redaction-tape spoiler curtain on solid cream/dark paper.
    ========================================================= */
 export function DexCommentBox({
   author = "dexpie",
   chapter = "Ch. 372",
-  time = "4m lalu",
+  time = "4m",
   text = "Plot twist di panel terakhir gila banget, nggak nyangka akhirnya dia balik!",
   spoiler = true,
   initialLikes = 14,
+  tone = "cream",
   className = "",
 }: {
   author?: string;
@@ -128,55 +174,65 @@ export function DexCommentBox({
   text?: string;
   spoiler?: boolean;
   initialLikes?: number;
+  tone?: DexCardTone;
   className?: string;
 }) {
   const [revealed, setRevealed] = useState(!spoiler);
   const [liked, setLiked] = useState(false);
 
+  const isCream = tone === "cream";
+  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
+  const topRule = isCream ? "border-[#0A0A0D]" : "border-white/25";
+  const muted = isCream ? "text-[#0A0A0D]/50" : "text-white/50";
+  const chip = isCream ? "bg-[#0A0A0D] text-[#F6F2EB]" : "bg-[#FFD63B] text-[#0A0A0D]";
+  const redact = isCream ? "bg-[#0A0A0D] text-[#F6F2EB]" : "bg-[#F6F2EB] text-[#0A0A0D]";
+
   return (
-    <div className={`w-full max-w-[440px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] p-4 ${className}`}>
-      <div className="flex items-start gap-3">
+    <div className={`w-full max-w-[440px] ${surface} border-t-[2px] ${topRule} p-5 sm:p-6 ${className}`}>
+      <div className="flex items-start gap-3.5">
         <DexAvatar mood={liked ? "wink" : "cool"} palette="crimson" size={40} status="online" />
         <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-baseline justify-between gap-3">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-xs font-black tracking-tight truncate">@{author}</span>
-              <span className="px-1.5 py-0.5 bg-[#FFD63B] text-[#0A0A0D] font-mono text-[10px] font-black shrink-0">
+              <span className="text-[14px] font-black tracking-[-0.02em] truncate">
+                @{author}
+              </span>
+              <span className={`px-1.5 py-0.5 text-[10px] font-bold tabular-nums shrink-0 ${chip}`}>
                 {chapter}
               </span>
             </div>
-            <span className="font-mono text-[10px] text-white/40 shrink-0">{time}</span>
+            <span className={`text-[11px] tabular-nums shrink-0 ${muted}`}>{time}</span>
           </div>
 
-          <div className="mt-2.5">
+          <div className="mt-3">
             {revealed ? (
-              <p className="text-xs text-white/85 leading-relaxed">{text}</p>
+              <p className="text-[13px] leading-relaxed font-medium">{text}</p>
             ) : (
               <button
                 onClick={() => setRevealed(true)}
-                className="w-full py-2.5 px-3.5 border border-white/20 bg-[#14141A] text-left flex items-center justify-between cursor-pointer hover:border-[#FF3B3B] transition-colors"
+                className={`w-full py-2.5 px-3.5 flex items-center justify-between text-xs font-bold cursor-pointer hover:bg-[#FF3B3B] hover:text-[#F6F2EB] transition-colors ${redact}`}
               >
-                <span className="font-mono text-[11px] font-black tracking-[0.12em] text-[#FF3B3B]">
-                  SPOILER — BUKA
-                </span>
-                <span className="font-mono text-[11px] text-white/50">→</span>
+                <span>Spoiler</span>
+                <span className="underline underline-offset-2 font-semibold">Tampilkan</span>
               </button>
             )}
           </div>
 
-          <div className="mt-3 flex items-center gap-4 font-mono text-[11px]">
+          <div className={`mt-3.5 flex items-center gap-5 text-xs ${muted}`}>
             <button
               onClick={() => setLiked((l) => !l)}
-              className={`font-bold cursor-pointer transition ${liked ? "text-[#FF3B3B]" : "text-white/50 hover:text-white"}`}
+              className={`font-bold tabular-nums cursor-pointer transition-colors ${
+                liked ? "text-[#FF3B3B]" : "hover:text-[#FF3B3B]"
+              }`}
             >
               {liked ? "♥" : "♡"} {initialLikes + (liked ? 1 : 0)}
             </button>
             {spoiler && revealed && (
               <button
                 onClick={() => setRevealed(false)}
-                className="text-white/40 hover:text-white cursor-pointer"
+                className="font-medium cursor-pointer underline underline-offset-4 hover:text-[#FF3B3B]"
               >
-                SEMBUNYIKAN
+                Sembunyikan
               </button>
             )}
           </div>
@@ -194,7 +250,7 @@ export type DexProgressVariant = "hairline" | "segments" | "runner";
 export function DexProgressBar({
   value = 64,
   variant = "runner",
-  label = "PROGRES BACA",
+  label = "Progres baca",
   className = "",
 }: {
   value?: number;
@@ -206,13 +262,13 @@ export function DexProgressBar({
 
   return (
     <div className={`w-full max-w-[420px] ${className}`}>
-      <div className="flex items-center justify-between font-mono text-[11px] font-bold tracking-[0.14em] mb-2">
-        <span className="opacity-60">{label}</span>
-        <span className="tabular-nums text-[#FF3B3B]">{pct}%</span>
+      <div className="flex items-baseline justify-between mb-2.5">
+        <span className="text-[13px] font-bold tracking-[-0.01em] opacity-70">{label}</span>
+        <span className="text-xl font-black tracking-tight tabular-nums text-[#FF3B3B]">{pct}%</span>
       </div>
 
       {variant === "hairline" && (
-        <div className="w-full h-1.5 bg-white/15 overflow-hidden">
+        <div className="w-full h-1.5 bg-current/15 overflow-hidden">
           <div className="h-full bg-[#FF3B3B] transition-[width] duration-150" style={{ width: `${pct}%` }} />
         </div>
       )}
@@ -225,7 +281,7 @@ export function DexProgressBar({
               <div
                 key={i}
                 className="transition-colors duration-150"
-                style={{ background: lit ? (pct === 100 ? "#FFD63B" : "#FF3B3B") : "rgba(246,242,235,0.14)" }}
+                style={{ background: lit ? (pct === 100 ? "#FFD63B" : "#FF3B3B") : "rgba(128,128,136,0.22)" }}
               />
             );
           })}
@@ -234,7 +290,7 @@ export function DexProgressBar({
 
       {variant === "runner" && (
         <div className="relative pt-8">
-          <div className="w-full h-2 bg-white/15 overflow-hidden">
+          <div className="w-full h-2 bg-current/15 overflow-hidden">
             <div className="h-full bg-[#FF3B3B] transition-[width] duration-150" style={{ width: `${pct}%` }} />
           </div>
           <div
@@ -255,14 +311,15 @@ export function DexProgressBar({
 }
 
 /* =========================================================
-   4. DexModal — Crisp Zero-Blur Neo-Swiss Dialog
+   4. DexModal — Bold Flat Swiss Dialog (No Chrome Bar Slop)
    ========================================================= */
 export function DexModal({
   open,
-  title = "Join Discord DexKomik",
-  description = "Dapatkan notif rilis chapter baru, request komik, dan ngobrol bareng pembaca lain.",
-  confirmLabel = "Join Sekarang →",
+  title = "Gabung Discord DexKomik",
+  description = "Notif rilis chapter baru, request komik, dan obrolan bareng pembaca lain.",
+  confirmLabel = "Gabung",
   cancelLabel = "Nanti",
+  tone = "cream",
   onConfirm,
   onClose,
 }: {
@@ -271,43 +328,53 @@ export function DexModal({
   description?: string;
   confirmLabel?: string;
   cancelLabel?: string;
+  tone?: DexCardTone;
   onConfirm?: () => void;
   onClose?: () => void;
 }) {
   if (!open) return null;
+  const isCream = tone === "cream";
+  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
+  const muted = isCream ? "text-[#0A0A0D]/65" : "text-white/65";
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black/75 flex items-center justify-center p-5">
-      <div className="relative w-full max-w-[380px] pt-8">
-        <div className="absolute left-6 top-0 h-10 overflow-hidden flex items-end pointer-events-none">
+    <div className="fixed inset-0 z-[9999] bg-black/70 flex items-center justify-center p-5">
+      <div className="relative w-full max-w-[390px] pt-8">
+        <div className="absolute left-7 top-0 h-10 overflow-hidden flex items-end pointer-events-none">
           <div className="-mb-3">
-            <DexMascot bare colorway="crimson" size={48} tilt={6} />
+            <DexMascot bare colorway={isCream ? "crimson" : "cream"} size={48} tilt={6} />
           </div>
         </div>
-        <div className="bg-[#0A0A0D] text-[#F6F2EB] border border-white/25 overflow-hidden">
-          <div className="flex items-center justify-between px-5 py-3 border-b border-white/15 font-mono text-[10px] font-bold tracking-[0.16em]">
-            <span className="text-[#FF3B3B]">DEXKOMIK · DIALOG</span>
-            <button onClick={onClose} className="text-white/50 hover:text-white cursor-pointer">
-              ESC
+
+        <div className={`${surface} p-7 relative`}>
+          <button
+            onClick={onClose}
+            aria-label="Tutup dialog"
+            className={`absolute top-5 right-5 w-7 h-7 flex items-center justify-center text-lg leading-none cursor-pointer ${muted} hover:text-[#FF3B3B]`}
+          >
+            ×
+          </button>
+
+          <h3 className="text-[24px] font-black tracking-[-0.03em] leading-[1.12] pr-6">
+            {title}
+          </h3>
+          <p className={`mt-3 text-[13px] leading-relaxed ${muted}`}>
+            {description}
+          </p>
+
+          <div className="mt-6 flex items-center gap-3">
+            <button
+              onClick={onConfirm}
+              className="flex-1 py-2.5 px-5 bg-[#FF3B3B] text-[#F6F2EB] text-[13px] font-bold cursor-pointer hover:bg-[#0A0A0D] transition-colors"
+            >
+              {confirmLabel}
             </button>
-          </div>
-          <div className="p-5">
-            <h3 className="text-xl font-black tracking-tight">{title}</h3>
-            <p className="mt-2 text-xs text-white/65 leading-relaxed">{description}</p>
-            <div className="mt-5 grid grid-cols-[1fr_1.6fr] gap-2">
-              <button
-                onClick={onClose}
-                className="py-2.5 border border-white/20 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer hover:border-white"
-              >
-                {cancelLabel}
-              </button>
-              <button
-                onClick={onConfirm}
-                className="py-2.5 bg-[#FF3B3B] text-[#0A0A0D] text-xs font-black uppercase tracking-[0.12em] cursor-pointer hover:opacity-90"
-              >
-                {confirmLabel}
-              </button>
-            </div>
+            <button
+              onClick={onClose}
+              className={`py-2.5 px-4 text-[13px] font-semibold cursor-pointer underline underline-offset-4 ${muted} hover:text-[#FF3B3B]`}
+            >
+              {cancelLabel}
+            </button>
           </div>
         </div>
       </div>
@@ -316,7 +383,7 @@ export function DexModal({
 }
 
 /* =========================================================
-   5. DexRankList — Swiss Leaderboard (Komik Terpopuler)
+   5. DexRankList — Swiss Editorial Chart (Komik Terpopuler)
    ========================================================= */
 export interface DexRankItem {
   title: string;
@@ -333,49 +400,84 @@ const DEFAULT_RANK: DexRankItem[] = [
 ];
 
 export function DexRankList({
-  heading = "KOMIK TERPOPULER",
+  heading = "Terpopuler",
   items = DEFAULT_RANK,
+  tone = "cream",
   onSelect,
   className = "",
 }: {
   heading?: string;
   items?: DexRankItem[];
+  tone?: DexCardTone;
   onSelect?: (item: DexRankItem, rank: number) => void;
   className?: string;
 }) {
+  const [selected, setSelected] = useState<string>(items[0]?.title ?? "");
+  const isCream = tone === "cream";
+  const surface = isCream ? "bg-[#F6F2EB] text-[#0A0A0D]" : "bg-[#111116] text-[#F6F2EB]";
+  const topRule = isCream ? "border-[#0A0A0D]" : "border-[#FF3B3B]";
+  const rowRule = isCream ? "border-[#0A0A0D]/15" : "border-white/15";
+  const muted = isCream ? "text-[#0A0A0D]/50" : "text-white/50";
+
   return (
-    <div className={`w-full max-w-[380px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden ${className}`}>
-      <div className="px-4 py-3 border-b border-white/15 flex items-center justify-between">
-        <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">
-          {heading}
-        </span>
-        <span className="font-mono text-[10px] text-white/40">TOP {items.length}</span>
+    <div className={`w-full max-w-[400px] ${surface} border-t-[3px] ${topRule} ${className}`}>
+      <div className="px-6 pt-5 pb-4 flex items-baseline justify-between">
+        <h3 className="text-[26px] font-black tracking-[-0.04em] leading-none">{heading}</h3>
+        <span className={`text-xs font-semibold tabular-nums ${muted}`}>Top {items.length}</span>
       </div>
-      <div className="divide-y divide-white/10">
+
+      <div className={`border-t ${rowRule}`}>
         {items.map((item, idx) => {
           const isFirst = idx === 0;
+          const isSel = selected === item.title;
           return (
             <button
               key={item.title}
-              onClick={() => onSelect?.(item, idx + 1)}
-              className="w-full px-4 py-3 flex items-center gap-4 text-left hover:bg-white/5 transition-all group cursor-pointer"
+              onClick={() => {
+                setSelected(item.title);
+                onSelect?.(item, idx + 1);
+              }}
+              className={`w-full px-6 py-3.5 flex items-center gap-4 text-left border-b ${rowRule} cursor-pointer transition-colors ${
+                isSel
+                  ? isCream
+                    ? "bg-[#0A0A0D] text-[#F6F2EB]"
+                    : "bg-[#F6F2EB] text-[#0A0A0D]"
+                  : isCream
+                    ? "hover:bg-[#0A0A0D]/5"
+                    : "hover:bg-white/5"
+              }`}
             >
               <span
-                className={[
-                  "font-mono text-2xl font-black tracking-tighter tabular-nums w-8 shrink-0",
-                  isFirst ? "text-[#FF3B3B]" : "text-white/35 group-hover:text-white",
-                ].join(" ")}
+                className={`text-2xl font-black tracking-[-0.04em] tabular-nums w-8 shrink-0 ${
+                  isSel
+                    ? "text-[#FFD63B]"
+                    : isFirst
+                      ? "text-[#FF3B3B]"
+                      : muted
+                }`}
               >
                 0{idx + 1}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-black tracking-tight truncate group-hover:translate-x-1 transition-transform">
+                <div className="text-[14px] font-extrabold tracking-[-0.02em] truncate">
                   {item.title}
                 </div>
-                <div className="font-mono text-[10px] text-white/45 mt-0.5">{item.meta}</div>
+                <div className={`text-[11px] tabular-nums mt-0.5 ${isSel ? "opacity-60" : muted}`}>
+                  {item.meta}
+                </div>
               </div>
-              <span className={`font-mono text-xs font-bold ${item.trend === "up" ? "text-[#FFD63B]" : "text-white/25"}`}>
-                {item.trend === "up" ? "▲" : "—"}
+              <span
+                className={`text-sm font-black shrink-0 ${
+                  item.trend === "up"
+                    ? isSel
+                      ? "text-[#FFD63B]"
+                      : "text-[#FF3B3B]"
+                    : isSel
+                      ? "opacity-35"
+                      : "opacity-25"
+                }`}
+              >
+                {item.trend === "up" ? "↑" : "—"}
               </span>
             </button>
           );

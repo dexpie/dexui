@@ -59,4 +59,5 @@ export type {
   DexPollOption,
   DexProgressVariant,
   DexRankItem,
+  DexCardTone,
 } from "./DexComicKit";

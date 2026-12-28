@@ -177,7 +177,7 @@ export function DexBadge({
 }
 
 /* =========================================================
-   3. DexSkeletonCard — Neo-Swiss Hard-Sweep Manga Skeleton
+   3. DexSkeletonCard — Borderless Swiss Manga Cover Card
    ========================================================= */
 export function DexSkeletonCard({
   loading = true,
@@ -193,7 +193,7 @@ export function DexSkeletonCard({
   className?: string;
 }) {
   return (
-    <div className={`w-[200px] border border-white/15 bg-[#0A0A0D] text-[#F6F2EB] overflow-hidden ${className}`}>
+    <div className={`w-[200px] ${className}`}>
       <style>{`
         @keyframes dx-sweep { from { transform: translateX(-120%); } to { transform: translateX(240%); } }
         .dx-sweep { animation: dx-sweep 1.35s cubic-bezier(.4,0,.2,1) infinite; }
@@ -202,36 +202,35 @@ export function DexSkeletonCard({
 
       {loading ? (
         <>
-          <div className="relative h-[146px] bg-[#16161C] overflow-hidden border-b border-white/10">
-            <div className="dx-sweep absolute inset-y-0 w-24 bg-[#FF3B3B]/15 -skew-x-12" />
-            <div className="absolute top-2.5 left-2.5 w-8 h-5 bg-white/10" />
+          <div className="relative h-[220px] bg-[#1D1D24] overflow-hidden">
+            <div className="dx-sweep absolute inset-y-0 w-24 bg-white/10 -skew-x-12" />
+            <div className="absolute top-3 left-3 w-8 h-5 bg-white/10" />
           </div>
-          <div className="p-3 space-y-2.5">
-            <div className="relative h-3.5 w-4/5 bg-white/15 overflow-hidden">
-              <div className="dx-sweep absolute inset-y-0 w-16 bg-white/20 -skew-x-12" />
+          <div className="pt-3 space-y-2">
+            <div className="relative h-4 w-4/5 bg-[#1D1D24] overflow-hidden">
+              <div className="dx-sweep absolute inset-y-0 w-16 bg-white/10 -skew-x-12" />
             </div>
-            <div className="flex justify-between">
-              <div className="h-3 w-14 bg-[#FF3B3B]/40" />
-              <div className="h-3 w-10 bg-white/10" />
-            </div>
+            <div className="h-3 w-1/3 bg-[#FF3B3B]/40" />
           </div>
         </>
       ) : (
         <>
-          <div className="relative h-[146px] bg-[#FF3B3B] border-b border-white/10 flex items-end p-3">
-            <span className="absolute top-2.5 left-2.5 px-1.5 py-0.5 bg-[#0A0A0D] text-[#F6F2EB] font-mono text-[10px] font-bold">
-              {origin}
-            </span>
-            <span className="text-3xl font-black tracking-tighter text-[#0A0A0D] leading-none">
+          <div className="relative h-[220px] bg-[#FF3B3B] flex flex-col justify-between p-4 overflow-hidden">
+            <div className="flex items-center justify-between">
+              <span className="px-1.5 py-0.5 bg-[#0A0A0D] text-[#F6F2EB] text-[10px] font-black">
+                {origin}
+              </span>
+              <span className="text-[10px] font-bold text-[#0A0A0D]/70 tabular-nums">
+                {chapter}
+              </span>
+            </div>
+            <span className="text-5xl font-black tracking-[-0.06em] text-[#0A0A0D] leading-[0.86]">
               LOCK
             </span>
           </div>
-          <div className="p-3">
-            <div className="text-sm font-black tracking-tight truncate">{title}</div>
-            <div className="mt-1.5 flex items-center justify-between font-mono text-[11px]">
-              <span className="text-[#FF3B3B] font-bold">{chapter}</span>
-              <span className="text-white/45">BARU</span>
-            </div>
+          <div className="pt-3 flex items-baseline justify-between gap-2">
+            <div className="text-[15px] font-black tracking-[-0.02em] truncate">{title}</div>
+            <span className="text-[11px] font-bold text-[#FF3B3B] shrink-0">Baru</span>
           </div>
         </>
       )}
