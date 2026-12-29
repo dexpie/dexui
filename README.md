@@ -1,10 +1,10 @@
-# DexUI v2.2
+# DexUI v2.4
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, & cute micro-interactions untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & non-slop auth forms untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
-- `index.html` — Aplikasi showcase & dokumentasi interaktif (**38 komponen** + tokens).
+- `index.html` — Aplikasi showcase & dokumentasi interaktif (**48 komponen** + tokens).
 - `vercel.json` — Konfigurasi statis agar Vercel menyajikan root `index.html`.
 - `src/components/` — Komponen React / Next.js + Tailwind tanpa dependency eksternal:
   - `DexMascot.tsx` — Maskot geometris miring (5 ekspresi, 4 colorway, cursor eye-tracking).
@@ -18,6 +18,8 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded s
   - `DexComicKit.tsx` — `DexPollCard` (perforated ballot + stamp), `DexCommentBox` (ink-wipe spoiler + burst ring), `DexProgressBar` (velocity runner), `DexModal` (choreographed dialog), `DexRankList` (gliding cursor + live poster sparkline).
   - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
   - `DexCute.tsx` — `DexThemeToggle`, `DexLikeOrb`, `DexSearchPill`, `DexVolumePill`, `DexScrollPet` (cute rounded micro-interactions).
+  - `DexReaderFlow.tsx` — `DexReadingPill`, `DexPageFlipper`, `DexGenrePills`, `DexTimerOrb`, `DexDownloadPill` (reader flow rounded UI).
+  - `DexAuth.tsx` — `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (reactive mascot auth & form kit).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
@@ -25,18 +27,18 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded s
 
 ```tsx
 import {
-  DexThemeToggle,
-  DexLikeOrb,
-  DexSearchPill,
-  DexVolumePill,
-  DexScrollPet,
+  DexLoginCard,
+  DexRegisterCard,
+  DexResetPassword,
+  DexOtpVerify,
+  DexNewPassword,
 } from "@/components/dexui";
 
-<DexThemeToggle dark={isDark} onChange={setIsDark} />
-<DexLikeOrb initialCount={128} />
-<DexSearchPill onSearch={(q) => console.log(q)} />
-<DexVolumePill label="Lo-Fi Baca" />
-<DexScrollPet progress={scrollPct} />
+<DexLoginCard tone="cream" onSubmit={(data) => console.log(data)} />
+<DexRegisterCard tone="cream" />
+<DexResetPassword tone="cream" />
+<DexOtpVerify tone="cream" onComplete={(code) => console.log(code)} />
+<DexNewPassword tone="cream" />
 ```
 
 ## Palet Token

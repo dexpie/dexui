@@ -81,3 +81,21 @@ export {
   DexVolumePill,
   DexScrollPet,
 } from "./DexCute";
+
+export {
+  DexReadingPill,
+  DexPageFlipper,
+  DexGenrePills,
+  DexTimerOrb,
+  DexDownloadPill,
+} from "./DexReaderFlow";
+export type { DexComicPage } from "./DexReaderFlow";
+
+export {
+  DexLoginCard,
+  DexRegisterCard,
+  DexResetPassword,
+  DexOtpVerify,
+  DexNewPassword,
+} from "./DexAuth";
+

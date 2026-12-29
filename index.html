@@ -320,13 +320,19 @@
   @keyframes d-twinkle { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(.45);opacity:.25} }
   @keyframes d-dot-burst { 0%{transform:translate(0,0) scale(1);opacity:1} 45%{opacity:1} 100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0} }
   @keyframes d-orb-pop { 0%{transform:scale(.84)} 45%{transform:scale(1.13)} 75%{transform:scale(.97)} 100%{transform:scale(1)} }
+  @keyframes d-bounce-down { 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(3px)} }
+  @keyframes d-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(7px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(3px)} }
+  @keyframes d-spin-fast { from{transform:rotate(0)} to{transform:rotate(360deg)} }
   .anim-eq { transform-origin:center; animation: d-eq 0.82s ease-in-out infinite; }
   .anim-twinkle { animation: d-twinkle 1.8s ease-in-out infinite; }
   .anim-dot-burst { animation: d-dot-burst 0.72s var(--ease-spring) forwards; }
   .anim-orb-pop { animation: d-orb-pop 0.42s var(--ease-pop); }
+  .anim-bounce-down { animation: d-bounce-down 0.95s ease-in-out infinite; }
+  .anim-shake { animation: d-shake 0.38s cubic-bezier(.36,.07,.19,.97); }
+  .anim-spin-fast { animation: d-spin-fast 0.75s linear infinite; }
 
   @media (prefers-reduced-motion: reduce) {
-    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop,.anim-bounce-down,.anim-shake,.anim-spin-fast {
       animation: none !important;
     }
   }
@@ -359,7 +365,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.2</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.4</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -388,7 +394,7 @@
 
 <script>
 /* =====================================================================
-   DEXUI COMPONENT CATALOG (38 live interactive Neo-Swiss components)
+   DEXUI COMPONENT CATALOG (48 live interactive Neo-Swiss components)
    ===================================================================== */
 const NAV_GROUPS = [
   { label: "OVERVIEW", items: [{ id: "overview", num: "00", title: "Introduction" }] },
@@ -450,8 +456,22 @@ const NAV_GROUPS = [
     { id: "volpill",     num: "37", title: "DexVolumePill" },
     { id: "scrollpet",   num: "38", title: "DexScrollPet" },
   ]},
+  { label: "READER FLOW", items: [
+    { id: "readingpill", num: "39", title: "DexReadingPill" },
+    { id: "pageflip",    num: "40", title: "DexPageFlipper" },
+    { id: "genrepills",  num: "41", title: "DexGenrePills" },
+    { id: "timerorb",    num: "42", title: "DexTimerOrb" },
+    { id: "dlpill",      num: "43", title: "DexDownloadPill" },
+  ]},
+  { label: "AUTH & FORMS", items: [
+    { id: "login",    num: "44", title: "DexLoginCard" },
+    { id: "register", num: "45", title: "DexRegisterCard" },
+    { id: "reset",    num: "46", title: "DexResetPassword" },
+    { id: "otp",      num: "47", title: "DexOtpVerify" },
+    { id: "newpwd",   num: "48", title: "DexNewPassword" },
+  ]},
   { label: "SYSTEM", items: [
-    { id: "tokens",  num: "39", title: "Tokens & Spec" },
+    { id: "tokens",  num: "49", title: "Tokens & Spec" },
   ]},
 ];
 
@@ -587,14 +607,51 @@ const st = {
   searchQuery: "",
   volOn: true,
   petPct: 48,
+  readingPillOpen: true,
+  readingAuto: false,
+  readingSaved: false,
+  flipIdxPage: 0,
+  flipToss: false,
+  genresSel: ["Action", "Sport"],
+  timerTotal: 300,
+  timerLeft: 300,
+  timerRun: false,
+  dlPhase: "idle", // idle | loading | done
+  dlPct: 0,
+  loginEmail: "",
+  loginPwd: "",
+  loginShow: false,
+  loginFocus: "none",
+  loginErr: "",
+  loginStatus: "idle", // idle | loading | done
+  loginShake: 0,
+  regAvatar: "crimson",
+  regUser: "",
+  regEmail: "",
+  regPwd: "",
+  regDone: false,
+  resetStep: "form", // form | sent
+  resetEmail: "",
+  resetCd: 0,
+  otpDigits: ["", "", "", "", "", ""],
+  otpStatus: "idle", // idle | error | ok
+  np1: "",
+  np2: "",
+  npDone: false,
 };
 
 let flipInterval = null;
 let flipIdx = 0;
 let splashTimers = [];
+let timerInterval = null;
+let dlInterval = null;
+let resetCdInterval = null;
 
 function clearTimers() {
   if (flipInterval) { clearInterval(flipInterval); flipInterval = null; }
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (dlInterval) { clearInterval(dlInterval); dlInterval = null; }
+  if (resetCdInterval) { clearInterval(resetCdInterval); resetCdInterval = null; }
   splashTimers.forEach(t => clearTimeout(t));
   splashTimers = [];
 }
@@ -1023,6 +1080,87 @@ const CODE_SNIPPETS = {
 <DexScrollPet progress={scrollPct} />`,
     html: `<!-- Companion orb melayang: sleepy → normal → hype → wink kuning di 100% -->`
   },
+  readingpill: {
+    tsx: `import { DexReadingPill } from "@/components/dexui";
+
+<DexReadingPill
+  title="Blue Lock"
+  chapter="Ch. 372"
+  progress={64}
+/>`,
+    html: `<!-- Kapsul baca ala Dynamic Island yang melebar jadi kontrol chapter -->`
+  },
+  pageflip: {
+    tsx: `import { DexPageFlipper } from "@/components/dexui";
+
+<DexPageFlipper />`,
+    html: `<!-- Tumpukan kartu halaman komik rounded yang terlempar halus saat tap -->`
+  },
+  genrepills: {
+    tsx: `import { DexGenrePills } from "@/components/dexui";
+
+<DexGenrePills onChange={(list) => console.log(list)} />`,
+    html: `<!-- Kumpulan pill genre multi-select membal tanpa bingkai kotak -->`
+  },
+  timerorb: {
+    tsx: `import { DexTimerOrb } from "@/components/dexui";
+
+<DexTimerOrb initialMinutes={5} />`,
+    html: `<!-- Timer baca / break berbentuk lingkaran dengan ring SVG & maskot mood -->`
+  },
+  dlpill: {
+    tsx: `import { DexDownloadPill } from "@/components/dexui";
+
+<DexDownloadPill label="Unduh Ch. 372" />`,
+    html: `<!-- Kapsul download offline 3-state morph: idle → progress → tersimpan -->`
+  },
+  login: {
+    tsx: `import { DexLoginCard } from "@/components/dexui";
+
+<DexLoginCard
+  tone="cream"
+  onSubmit={(data) => console.log(data)}
+  onForgot={() => router.push("/reset")}
+  onRegister={() => router.push("/register")}
+/>`,
+    html: `<!-- Sheet login rounded dengan maskot reaktif: lirik email, merem saat ketik password, wink saat lihat -->`
+  },
+  register: {
+    tsx: `import { DexRegisterCard } from "@/components/dexui";
+
+<DexRegisterCard
+  tone="cream"
+  onSubmit={(data) => console.log(data)}
+/>`,
+    html: `<!-- Form registrasi dengan pemilih warna maskot avatar & meter kekuatan password 4-segmen -->`
+  },
+  reset: {
+    tsx: `import { DexResetPassword } from "@/components/dexui";
+
+<DexResetPassword
+  tone="cream"
+  onSend={(email) => console.log("send to", email)}
+/>`,
+    html: `<!-- Alur reset password 2-langkah: form → konfirmasi cek inbox + hitung mundur 60 detik -->`
+  },
+  otp: {
+    tsx: `import { DexOtpVerify } from "@/components/dexui";
+
+<DexOtpVerify
+  tone="cream"
+  onComplete={(code) => console.log("OTP:", code)}
+/>`,
+    html: `<!-- Input OTP 6 slot rounded: auto-advance, paste, backspace, shake saat 000000, wink saat valid -->`
+  },
+  newpwd: {
+    tsx: `import { DexNewPassword } from "@/components/dexui";
+
+<DexNewPassword
+  tone="cream"
+  onSubmit={(password) => console.log("updated")}
+/>`,
+    html: `<!-- Form password baru dengan checklist pill live (8+ karakter, Ada angka, Cocok) -->`
+  },
 };
 
 function renderSidebar() {
@@ -1120,6 +1258,16 @@ function renderOverview() {
     { id: "searchpill",  num: "36", name: "DexSearchPill", desc: "Kapsul pencarian yang melebar halus dari tombol bulat." },
     { id: "volpill",     num: "37", name: "DexVolumePill", desc: "Kapsul audio baca dengan 5 bar equalizer menari." },
     { id: "scrollpet",   num: "38", name: "DexScrollPet", desc: "Companion orb lucu yang berubah ekspresi sesuai progres baca." },
+    { id: "readingpill", num: "39", name: "DexReadingPill", desc: "Kapsul baca ala Dynamic Island yang melebar jadi kontrol chapter." },
+    { id: "pageflip",    num: "40", name: "DexPageFlipper", desc: "Tumpukan kartu halaman komik rounded yang terlempar halus saat tap." },
+    { id: "genrepills",  num: "41", name: "DexGenrePills", desc: "Kumpulan pill genre multi-select membal tanpa bingkai kotak." },
+    { id: "timerorb",    num: "42", name: "DexTimerOrb", desc: "Timer baca / break bulat dengan countdown ring SVG & maskot mood." },
+    { id: "dlpill",      num: "43", name: "DexDownloadPill", desc: "Kapsul unduh offline 3-state morph: idle → progress → tersimpan." },
+    { id: "login",       num: "44", name: "DexLoginCard", desc: "Form login dengan maskot reaktif (lirik email, merem saat password, wink)." },
+    { id: "register",    num: "45", name: "DexRegisterCard", desc: "Daftar akun dengan picker colorway avatar & meter kekuatan password." },
+    { id: "reset",       num: "46", name: "DexResetPassword", desc: "Reset password 2-step morphing dengan countdown kirim ulang 60d." },
+    { id: "otp",         num: "47", name: "DexOtpVerify", desc: "Verifikasi 6 digit OTP pill rounded dengan auto-advance & shake error." },
+    { id: "newpwd",      num: "48", name: "DexNewPassword", desc: "Password baru dengan checklist pill live & guard kecocokan." },
   ];
 
   return `
@@ -1141,7 +1289,7 @@ function renderOverview() {
             <span class="text-[#0A0A0D]/30">Tokens</span>
           </div>
           <span class="absolute top-4 left-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">NEO-SWISS KINETIC SYSTEM</span>
-          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">38 KOMPONEN</span>
+          <span class="absolute bottom-4 right-5 mono text-[11px] font-bold tracking-[0.16em] text-[#0A0A0D]/50">48 KOMPONEN</span>
         </div>
         <div class="grid grid-cols-4 h-2.5">
           <div class="bg-[#0A0A0D]"></div><div class="bg-[#FF3B3B]"></div><div class="bg-[#B8B2AA]"></div><div class="bg-[#FFD63B]"></div>
@@ -2390,6 +2538,353 @@ function renderComponent(id) {
         </div>
       </div>
     </div>`;
+  } else if (id === "readingpill") {
+    meta = { num: "39", group: "READER FLOW", title: "DexReadingPill", desc: "Kapsul baca ala Dynamic Island yang melebar halus menjadi kontrol auto-scroll, bookmark, dan navigasi chapter." };
+    controls = `<div class="flex items-center justify-between gap-2"><button id="rp-toggle-ctrl" class="ctrl-btn tactile">${st.readingPillOpen?"Kecilkan Kapsul":"Perluas Kapsul"}</button><span class="mono text-[10px] text-dim">KLIK HEADER KAPSUL</span></div>`;
+    const isCardCream = stageBg !== "cream";
+    const progress = 64, R = 11, C = 2 * Math.PI * R, offset = C * (1 - progress / 100);
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="relative overflow-hidden transition-all duration-300 ${isCardCream?"paper-grain":"carbon-plate"}" style="width:${st.readingPillOpen?336:244}px;border-radius:${st.readingPillOpen?30:999}px;transition-timing-function:var(--ease-spring)">
+        <button id="rp-head" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer" aria-expanded="${st.readingPillOpen}">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-full bg-[#FF3B3B] grid place-items-center shrink-0">
+              ${mascotSVG({ body:"#110909", eyes:"#F4F0E8", size:18, expr:st.readingSaved?"wink":"normal" })}
+            </span>
+            <span class="text-left min-w-0">
+              <span class="block text-[12.5px] font-black tracking-[-0.02em] truncate leading-tight">Blue Lock</span>
+              <span class="block mono text-[10px] font-bold opacity-50 leading-tight mt-0.5">Ch. 372 · ${st.readingAuto?"AUTO":`${progress}%`}</span>
+            </span>
+          </span>
+          <span class="relative w-7 h-7 shrink-0 grid place-items-center">
+            <svg viewBox="0 0 28 28" width="28" height="28">
+              <circle cx="14" cy="14" r="${R}" fill="none" stroke="${isCardCream?"rgba(10,10,13,0.12)":"rgba(244,240,232,0.14)"}" stroke-width="3"/>
+              <circle cx="14" cy="14" r="${R}" fill="none" stroke="#FF3B3B" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 14 14)"/>
+            </svg>
+          </span>
+        </button>
+        ${st.readingPillOpen ? `<div class="px-3.5 pb-3.5 pt-1 flex items-center justify-between gap-2 anim-slide-up">
+          <button class="w-10 h-10 rounded-full grid place-items-center text-sm font-black cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#0A0A0D] hover:text-[#F4F0E8]":"bg-white/10 hover:bg-[#F4F0E8] hover:text-[#0A0A0D]"}" aria-label="Chapter sebelumnya">←</button>
+          <button id="rp-auto" class="flex-1 h-10 rounded-full text-[12px] font-bold flex items-center justify-center gap-1.5 cursor-pointer tactile ${st.readingAuto?"bg-[#FF3B3B] text-[#F4F0E8]":"bg-[#0A0A0D] text-[#F4F0E8]"}">
+            <span class="${st.readingAuto?"anim-bounce-down inline-block":""}">↓</span>
+            <span>${st.readingAuto?"Berhenti":"Auto-scroll"}</span>
+          </button>
+          <button id="rp-save" aria-label="Simpan" class="w-10 h-10 rounded-full grid place-items-center text-sm font-black cursor-pointer tactile ${st.readingSaved?"bg-[#FFD63B] text-[#0A0A0D] anim-orb-pop":(isCardCream?"bg-black/5 hover:bg-[#FFD63B] hover:text-[#0A0A0D]":"bg-white/10 hover:bg-[#FFD63B] hover:text-[#0A0A0D]")}">${st.readingSaved?"★":"☆"}</button>
+          <button class="w-10 h-10 rounded-full grid place-items-center text-sm font-black cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#0A0A0D] hover:text-[#F4F0E8]":"bg-white/10 hover:bg-[#F4F0E8] hover:text-[#0A0A0D]"}" aria-label="Chapter berikutnya">→</button>
+        </div>` : ""}
+      </div>
+    </div>`;
+  } else if (id === "pageflip") {
+    meta = { num: "40", group: "READER FLOW", title: "DexPageFlipper", desc: "Tumpukan kartu halaman komik rounded dengan tekstur halftone — tap kartu paling atas untuk melempar ke halaman berikutnya." };
+    const pages = [
+      { num: "01", label: "Panel pembuka", bg: "#FF3B3B", code: "BOOM" },
+      { num: "02", label: "Aksi tengah",   bg: "#FFD63B", code: "DASH" },
+      { num: "03", label: "Plot twist",    bg: "#F4F0E8", code: "WAIT" },
+    ];
+    const idx = st.flipIdxPage % pages.length;
+    const order = [pages[(idx + 2) % pages.length], pages[(idx + 1) % pages.length], pages[idx]];
+    controls = `<div class="flex items-center justify-between gap-2"><button id="pf-next-ctrl" class="ctrl-btn tactile">Geser Halaman →</button><span class="mono text-[10px] text-dim">PG. ${pages[idx].num} / 03</span></div>`;
+    stageHtml = `<div class="min-h-[340px] ${getStageClass()} flex items-center justify-center p-10 overflow-hidden">
+      <div class="relative w-[224px] h-[256px]">
+        ${order.map((pg, pos) => {
+          const isTop = pos === 2;
+          const rot = pos === 0 ? -7 : pos === 1 ? 6 : 0;
+          const tx = pos === 0 ? -12 : pos === 1 ? 12 : 0;
+          const sc = pos === 0 ? 0.91 : pos === 1 ? 0.95 : 1;
+          const tf = isTop && st.flipToss ? "translateX(135px) rotate(18deg) scale(0.94)" : `translateX(${tx}px) rotate(${rot}deg) scale(${sc})`;
+          return `<button ${isTop?'id="pf-top"':""} class="absolute inset-0 rounded-[32px] p-5 flex flex-col justify-between text-left text-[#0A0A0D] overflow-hidden ${isTop?"cursor-pointer":"pointer-events-none"}" style="background:${pg.bg};transform:${tf};opacity:${isTop && st.flipToss?0:1};z-index:${pos+1};transition:transform 0.36s var(--ease-spring), opacity 0.28s ease">
+            <div class="absolute inset-0 halftone-dark opacity-50 pointer-events-none"></div>
+            <div class="relative z-10 flex items-center justify-between mono text-[10px] font-black">
+              <span class="px-2 py-0.5 rounded-full bg-[#0A0A0D] text-[#F4F0E8]">PG. ${pg.num}</span>
+              <span class="opacity-70">${pg.label}</span>
+            </div>
+            <div class="relative z-10">
+              <div class="text-[48px] font-black tracking-[-0.07em] leading-[0.84]">${pg.code}</div>
+              ${isTop ? `<div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold opacity-70"><span>Tap untuk geser</span><span>→</span></div>` : ""}
+            </div>
+          </button>`;
+        }).join("")}
+      </div>
+    </div>`;
+  } else if (id === "genrepills") {
+    meta = { num: "41", group: "READER FLOW", title: "DexGenrePills", desc: "Kumpulan pill genre multi-select membal tanpa bingkai kotak. Tanda + berputar jadi × saat aktif." };
+    const genres = ["Action", "Romance", "Fantasy", "Comedy", "Mystery", "Sport", "Sci-Fi", "Slice of Life"];
+    const isCardCream = stageBg !== "cream";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">TERPILIH: <span class="text-[#FF3B3B] font-black">${st.genresSel.length}</span></span><button id="gp-reset-ctrl" class="ctrl-btn tactile">Reset Pilihan</button></div>`;
+    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex flex-col items-center justify-center p-8 gap-5">
+      <div class="flex flex-wrap justify-center gap-2 max-w-[460px]">
+        ${genres.map((g, i) => {
+          const on = st.genresSel.includes(g);
+          const bg = i % 3 === 1 ? "#FFD63B" : "#FF3B3B";
+          const fg = i % 3 === 1 ? "#0A0A0D" : "#F4F0E8";
+          return `<button data-genre="${escapeHtml(g)}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[12.5px] font-bold cursor-pointer tactile ${on?"anim-orb-pop":(isCardCream?"paper-grain hover:bg-[#FFD63B]":"carbon-plate hover:bg-[#FF3B3B]")}" style="${on?`background:${bg};color:${fg}`:""}">
+            <span>${g}</span>
+            <span class="text-xs font-black inline-block transition-transform duration-200" style="transform:${on?"rotate(45deg)":"rotate(0deg)"}">+</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="inline-flex items-center gap-3 text-xs font-bold opacity-70">
+        <span class="tabular-nums anim-roll-up">${st.genresSel.length} genre dipilih</span>
+        ${st.genresSel.length > 0 ? `<button id="gp-reset-inline" class="underline underline-offset-4 hover:text-[#FF3B3B] cursor-pointer">Reset</button>` : ""}
+      </div>
+    </div>`;
+  } else if (id === "timerorb") {
+    meta = { num: "42", group: "READER FLOW", title: "DexTimerOrb", desc: "Timer sesi baca & istirahat berbentuk orb dengan SVG ring progres, preset 1m/5m/25m, dan maskot berubah mood." };
+    const isCardCream = stageBg !== "cream";
+    const mm = String(Math.floor(st.timerLeft / 60)).padStart(2, "0");
+    const ss = String(st.timerLeft % 60).padStart(2, "0");
+    const R = 74, C = 2 * Math.PI * R;
+    const pct = st.timerTotal > 0 ? st.timerLeft / st.timerTotal : 0;
+    const offset = C * (1 - pct);
+    const isBreak = st.timerLeft === 0;
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[10px] text-dim">MODE: ${isBreak?"BREAK":(st.timerRun?"RUNNING":"READY")}</span><button id="tm-finish-demo" class="ctrl-btn tactile">Simulasikan 00:00</button></div>`;
+    stageHtml = `<div class="min-h-[330px] ${getStageClass()} flex flex-col items-center justify-center p-8 gap-5">
+      <div id="tm-orb" class="relative w-[196px] h-[196px] rounded-full grid place-items-center transition-colors duration-300 ${isBreak?"bg-[#FFD63B] text-[#0A0A0D]":(isCardCream?"paper-grain":"carbon-plate")}">
+        <svg viewBox="0 0 196 196" width="196" height="196" class="absolute inset-0">
+          <circle cx="98" cy="98" r="${R}" fill="none" stroke="${isCardCream?"rgba(10,10,13,0.1)":"rgba(244,240,232,0.12)"}" stroke-width="9"/>
+          <circle id="tm-arc" cx="98" cy="98" r="${R}" fill="none" stroke="${isBreak?"#0A0A0D":(st.timerRun?"#FF3B3B":"#FFD63B")}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 98 98)" style="transition:stroke-dashoffset 0.5s linear, stroke 0.25s"/>
+        </svg>
+        <div class="relative z-10 flex flex-col items-center gap-1">
+          <div id="tm-face" class="${isBreak?"anim-rock":""}">
+            ${mascotSVG({ body:isBreak?"#0A0A0D":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:isBreak?"#FFD63B":(isCardCream?"#F4F0E8":"#111116"), size:30, expr:isBreak?"sleepy":(st.timerRun?"wink":"normal") })}
+          </div>
+          <div id="tm-clock" class="text-[32px] font-black tracking-[-0.05em] tabular-nums leading-none mt-1">${mm}:${ss}</div>
+          <div id="tm-lbl" class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-50">${isBreak?"Istirahat!":(st.timerRun?"Fokus baca":"Siap")}</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        ${[1, 5, 25].map(m => `<button data-tm-set="${m}" class="px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer tactile ${st.timerTotal===m*60?"bg-[#FFD63B] text-[#0A0A0D]":(isCardCream?"paper-grain":"carbon-plate")}">${m}m</button>`).join("")}
+        <button id="tm-run" class="px-5 py-1.5 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[12px] font-bold cursor-pointer tactile hover:opacity-90">${isBreak?"Ulang":(st.timerRun?"Jeda":"Mulai")}</button>
+      </div>
+    </div>`;
+  } else if (id === "dlpill") {
+    meta = { num: "43", group: "READER FLOW", title: "DexDownloadPill", desc: "Kapsul unduh chapter offline 3-state morph: idle → progress fill halus → kuning wink Tersimpan." };
+    const ph = st.dlPhase;
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">STATE: <span class="text-[#FF3B3B] font-black uppercase">${ph}</span></span><div class="flex gap-1.5">${["idle","loading","done"].map(s => `<button data-dl-set="${s}" class="ctrl-btn tactile ${ph===s?"on":""}">${s}</button>`).join("")}</div></div>`;
+    const w = ph === "loading" ? 236 : ph === "done" ? 224 : 188;
+    stageHtml = `<div class="min-h-[250px] ${getStageClass()} flex items-center justify-center p-8">
+      <button id="dl-btn" class="relative h-[52px] rounded-full overflow-hidden flex items-center justify-center gap-2.5 cursor-pointer tactile ${ph==="done"?"bg-[#FFD63B] text-[#0A0A0D] anim-orb-pop":"bg-[#FF3B3B] text-[#F4F0E8]"}" style="width:${w}px;transition:width 0.36s var(--ease-spring), background-color 0.28s">
+        ${ph === "loading" ? `<span id="dl-bar" class="absolute inset-y-0 left-0 bg-[#0A0A0D]/30 pointer-events-none" style="width:${st.dlPct}%;transition:width 0.1s linear"></span>` : ""}
+        <span id="dl-content" class="relative z-10 flex items-center gap-2.5 text-[13.5px] font-black tracking-[-0.01em] whitespace-nowrap">
+          ${ph === "idle" ? `<span>↓</span><span>Unduh Ch. 372</span>` : ph === "loading" ? `<span class="anim-bounce-down inline-block">↓</span><span id="dl-pct-txt" class="mono tabular-nums">${st.dlPct}%</span>` : `${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:22, expr:"wink" })}<span>Tersimpan ✓</span>`}
+        </span>
+      </button>
+    </div>`;
+  } else if (id === "login") {
+    meta = { num: "44", group: "AUTH & FORMS", title: "DexLoginCard", desc: "Sheet login rounded tanpa slop SaaS. Maskot ngintip di tepi atas melirik kursor email, memejamkan mata saat password diketik, dan wink saat tombol Lihat ditekan." };
+    const isCardCream = stageBg !== "cream";
+    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
+    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : st.loginFocus === "password" && !st.loginShow ? "sleepy" : st.loginFocus === "password" && st.loginShow ? "wink" : "normal";
+    const mcBg = st.loginStatus === "done" ? "#0A0A0D" : (isCardCream ? "#110909" : "#0A0A0D");
+    const mcEye = st.loginStatus === "done" ? "#FFD63B" : "#F4F0E8";
+    const boxTf = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : st.loginFocus === "password" && !st.loginShow ? "translateY(4px) rotate(4deg)" : `translateX(${(eyeX * 0.6).toFixed(1)}px)`;
+    const fieldBase = isCardCream
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
+      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    const fieldErr = isCardCream
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-[#0A0A0D]/40"
+      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-white/30";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">COBA: KETIK EMAIL → KLIK PASSWORD → TOGGLE LIHAT → SUBMIT</span><button id="lg-reset-demo" class="ctrl-btn tactile">Reset Demo</button></div>`;
+    stageHtml = `<div class="min-h-[470px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div id="lg-wrap" class="relative w-full max-w-[390px] pt-12 ${st.loginErr ? "anim-shake" : ""}">
+        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none">
+          <div id="lg-mascot" class="-mb-3" style="transform:${boxTf};transition:transform 0.28s var(--ease-pop)">
+            ${mascotSVG({ body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"), eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"), size:64, expr, tilt:st.loginFocus==="password" && !st.loginShow ? 10 : 6, eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?2:0 } })}
+          </div>
+        </div>
+        <form id="lg-form" class="relative rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.loginStatus==="done"?"Berhasil masuk":"Masuk"}</h2>
+            ${st.loginStatus!=="done" ? `<button type="button" id="lg-go-reg" class="text-[12px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Daftar</button>` : ""}
+          </div>
+          <p class="mt-1.5 text-[12.5px] font-medium ${muted}">${st.loginStatus==="done"?"Sesi aktif — lanjut baca chapter terakhir.":"Lanjutkan bookmark & riwayat baca DexKomik."}</p>
+          ${st.loginStatus === "done" ? `<div class="mt-6 flex flex-col items-center gap-4 py-3 anim-orb-pop">
+            <div class="relative w-14 h-14 rounded-full bg-[#FFD63B] text-[#0A0A0D] grid place-items-center text-2xl font-black">
+              <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] anim-pulse-ring"></span>✓
+            </div>
+            <button type="button" id="lg-again" class="px-5 py-2 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Ulang demo</button>
+          </div>` : `<div class="mt-5 space-y-3.5">
+            <div>
+              <label class="block text-[11px] font-bold mb-1.5 ${muted}">Email atau username</label>
+              <input id="lg-email" type="text" value="${escapeHtml(st.loginEmail)}" placeholder="kamu@dexkomik.web.id" class="${st.loginErr && !st.loginEmail.trim() ? fieldErr : fieldBase}" />
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-[11px] font-bold ${muted}">Password</label>
+                <button type="button" id="lg-go-reset" class="text-[11px] font-semibold cursor-pointer hover:text-[#FF3B3B] ${muted}">Lupa?</button>
+              </div>
+              <div class="relative">
+                <input id="lg-pwd" type="${st.loginShow?"text":"password"}" value="${escapeHtml(st.loginPwd)}" placeholder="••••••••" class="${st.loginErr && !st.loginPwd.trim() ? fieldErr : fieldBase} pr-16" />
+                <button type="button" id="lg-show-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isCardCream?"hover:bg-black/10 text-[#0A0A0D]/70":"hover:bg-white/10 text-white/70"}">${st.loginShow?"Tutup":"Lihat"}</button>
+              </div>
+            </div>
+            <div id="lg-err" class="text-[11.5px] font-bold text-[#FF3B3B] ${st.loginErr?"anim-slide-up":"hidden"}">${escapeHtml(st.loginErr)}</div>
+            <button type="submit" id="lg-submit" ${st.loginStatus==="loading"?"disabled":""} class="mt-1 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-70">
+              ${st.loginStatus==="loading" ? `<span class="w-4 h-4 rounded-full border-2 border-[#F4F0E8]/40 border-t-[#F4F0E8] anim-spin-fast"></span><span>Memeriksa...</span>` : `<span>Masuk</span>`}
+            </button>
+            <div class="pt-2 flex items-center gap-2">
+              <button type="button" class="flex-1 py-2.5 rounded-full text-[12px] font-bold cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#0A0A0D] hover:text-[#F4F0E8]":"bg-white/10 hover:bg-[#F4F0E8] hover:text-[#0A0A0D]"}">Google</button>
+              <button type="button" class="flex-1 py-2.5 rounded-full text-[12px] font-bold cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#5865F2] hover:text-white":"bg-white/10 hover:bg-[#5865F2] hover:text-white"}">Discord</button>
+            </div>
+          </div>`}
+        </form>
+      </div>
+    </div>`;
+  } else if (id === "register") {
+    meta = { num: "45", group: "AUTH & FORMS", title: "DexRegisterCard", desc: "Form pendaftaran dengan pemilih warna maskot avatar starter & meter kekuatan password 4-segmen live." };
+    const isCardCream = stageBg !== "cream";
+    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const choices = [
+      { key: "crimson", hex: "#FF3B3B", eye: "#110909" },
+      { key: "yellow",  hex: "#FFD63B", eye: "#0A0A0D" },
+      { key: "cream",   hex: "#F4F0E8", eye: "#0A0A0D" },
+      { key: "dark",    hex: "#1E1E26", eye: "#F4F0E8" },
+    ];
+    const cur = choices.find(c => c.key === st.regAvatar) || choices[0];
+    const getScore = (p) => { let sc=0; if(p.length>=6) sc++; if(p.length>=8) sc++; if(/\d/.test(p)) sc++; if(/[A-Z]/.test(p)||/[^A-Za-z0-9]/.test(p)) sc++; return sc; };
+    const score = getScore(st.regPwd);
+    const labels = ["", "Lemah", "Lumayan", "Kuat", "Mantap!"];
+    const colors = ["", "#FF3B3B", "#FF7A3B", isCardCream?"#0A0A0D":"#F4F0E8", "#FFD63B"];
+    const fieldCls = isCardCream
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
+      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[10px] text-dim">PILIH WARNA AVATAR &amp; TES STRENGTH METER</span><button id="rg-reset-demo" class="ctrl-btn tactile">Reset Demo</button></div>`;
+    stageHtml = `<div class="min-h-[430px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="relative w-full max-w-[400px] pt-12">
+        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none">
+          <div id="rg-mascot" class="-mb-3 transition-transform duration-300" style="transform:${st.regDone?"translateY(-4px) scale(1.06)":"none"}">
+            ${mascotSVG({ body:cur.hex, eyes:cur.eye, size:64, expr:st.regDone?"wink":"normal" })}
+          </div>
+        </div>
+        <form id="rg-form" class="rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.regDone?"Akun siap!":"Buat akun"}</h2>
+            ${!st.regDone ? `<button type="button" id="rg-go-login" class="text-[12px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Masuk</button>` : ""}
+          </div>
+          ${st.regDone ? `<div class="mt-5 flex flex-col items-center text-center gap-3 py-3 anim-orb-pop">
+            <div class="px-3.5 py-1.5 rounded-full bg-[#0A0A0D] text-[#FFD63B] mono text-xs font-black">@${escapeHtml(st.regUser || "reader")}</div>
+            <p class="text-[13px] font-medium ${muted}">Selamat datang di DexKomik.</p>
+            <button type="button" id="rg-again" class="mt-1 px-5 py-2 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Ulang demo</button>
+          </div>` : `<div class="mt-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[11px] font-bold ${muted}">Warna avatar</span>
+              <div class="flex items-center gap-2">
+                ${choices.map(c => `<button type="button" data-rg-av="${c.key}" aria-label="${c.key}" class="w-6 h-6 rounded-full cursor-pointer transition-transform tactile" style="background:${c.hex};border:${st.regAvatar===c.key?"2.5px solid #FF3B3B":"1px solid rgba(128,128,136,0.4)"};transform:${st.regAvatar===c.key?"scale(1.2)":"scale(1)"}"></button>`).join("")}
+              </div>
+            </div>
+            <div class="space-y-3">
+              <input id="rg-user" type="text" value="${escapeHtml(st.regUser)}" placeholder="@username" class="${fieldCls}" />
+              <input id="rg-email" type="email" value="${escapeHtml(st.regEmail)}" placeholder="email@kamu.id" class="${fieldCls}" />
+            </div>
+            <div>
+              <input id="rg-pwd" type="password" value="${escapeHtml(st.regPwd)}" placeholder="Buat password (min. 6 karakter)" class="${fieldCls}" />
+              <div class="mt-2.5 flex items-center gap-2">
+                <div id="rg-bars" class="flex-1 grid grid-cols-4 gap-1.5 h-1.5">
+                  ${[1,2,3,4].map(n => `<span class="rounded-full transition-colors duration-200" style="background:${score>=n?colors[score]:(isCardCream?"rgba(10,10,13,0.12)":"rgba(244,240,232,0.14)")}"></span>`).join("")}
+                </div>
+                <span id="rg-score-lbl" class="mono text-[10px] font-bold w-16 text-right ${muted}">${labels[score] || "—"}</span>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-full text-[13.5px] font-black cursor-pointer tactile ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">Buat akun</button>
+          </div>`}
+        </form>
+      </div>
+    </div>`;
+  } else if (id === "reset") {
+    meta = { num: "46", group: "AUTH & FORMS", title: "DexResetPassword", desc: "Alur pemulihan password 2-langkah yang bertransformasi mulus dari form email ke kartu konfirmasi + countdown 60 detik." };
+    const isCardCream = stageBg !== "cream";
+    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const fieldCls = isCardCream
+      ? "mt-5 w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
+      : "mt-5 w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">STEP: <span class="text-[#FF3B3B] font-black uppercase">${st.resetStep}</span></span><div class="flex gap-1.5"><button data-rs-step="form" class="ctrl-btn tactile ${st.resetStep==="form"?"on":""}">Form</button><button data-rs-step="sent" class="ctrl-btn tactile ${st.resetStep==="sent"?"on":""}">Sent</button></div></div>`;
+    stageHtml = `<div class="min-h-[360px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-[390px] rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
+        ${st.resetStep === "form" ? `<form id="rs-form" class="anim-slide-up">
+          <div class="w-12 h-12 rounded-full bg-[#FFD63B] grid place-items-center mb-4">
+            ${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:26 })}
+          </div>
+          <h2 class="text-[22px] font-black tracking-[-0.03em] leading-tight">Reset password</h2>
+          <p class="mt-1.5 text-[12.5px] leading-relaxed ${muted}">Masukkan email akunmu, kami kirim tautan pemulihan dalam beberapa detik.</p>
+          <input id="rs-email" type="email" value="${escapeHtml(st.resetEmail)}" placeholder="kamu@dexkomik.web.id" class="${fieldCls}" />
+          <button type="submit" class="mt-3.5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile hover:opacity-90">Kirim tautan</button>
+        </form>` : `<div class="text-center py-2 anim-orb-pop">
+          <div class="relative mx-auto w-14 h-14 rounded-full bg-[#0A0A0D] text-[#FFD63B] grid place-items-center text-xl font-black mb-4">
+            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] anim-pulse-ring"></span>✓
+          </div>
+          <h2 class="text-[22px] font-black tracking-[-0.03em]">Cek inbox kamu</h2>
+          <div class="mt-2 inline-block px-3 py-1 rounded-full mono text-[11px] font-bold ${isCardCream?"bg-black/10":"bg-white/10"}">${escapeHtml(st.resetEmail || "kamu@dexkomik.web.id")}</div>
+          <div class="mt-5 flex items-center justify-center gap-4 text-xs font-bold">
+            <button id="rs-resend" ${st.resetCd>0?"disabled":""} class="underline underline-offset-4 cursor-pointer disabled:opacity-40 hover:text-[#FF3B3B]">${st.resetCd>0?`Kirim ulang (${st.resetCd}d)`:"Kirim ulang"}</button>
+            <button id="rs-back" class="cursor-pointer hover:text-[#FF3B3B] ${muted}">Ubah email</button>
+          </div>
+        </div>`}
+      </div>
+    </div>`;
+  } else if (id === "otp") {
+    meta = { num: "47", group: "AUTH & FORMS", title: "DexOtpVerify", desc: "6 slot kode verifikasi pill rounded dengan auto-advance, backspace, dukungan paste, error shake (000000), & verifikasi wink kuning." };
+    const isCardCream = stageBg !== "cream";
+    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const os = st.otpStatus;
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">COBA: 000000 (ERROR) ATAU ANGKA LAIN</span><div class="flex gap-1.5"><button id="otp-fill-ok" class="ctrl-btn tactile">Demo Valid</button><button id="otp-fill-err" class="ctrl-btn tactile">Demo Error</button><button id="otp-clear-ctrl" class="ctrl-btn tactile">Kosongkan</button></div></div>`;
+    stageHtml = `<div class="min-h-[360px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div id="otp-card" class="w-full max-w-[390px] rounded-[32px] p-7 text-center ${isCardCream?"paper-grain":"carbon-plate"} ${os==="error"?"anim-shake":""}">
+        <div id="otp-mascot" class="mx-auto mb-3 inline-flex">
+          ${mascotSVG({ body:os==="ok"?"#FFD63B":os==="error"?"#FF3B3B":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:os==="ok"?"#0A0A0D":os==="error"?"#F4F0E8":(isCardCream?"#F4F0E8":"#0A0A0D"), size:44, expr:os==="ok"?"wink":os==="error"?"confused":"normal" })}
+        </div>
+        <h2 id="otp-title" class="text-[22px] font-black tracking-[-0.03em]">${os==="ok"?"Terverifikasi":"Kode verifikasi"}</h2>
+        <p id="otp-desc" class="mt-1 text-[12.5px] ${muted}">${os==="ok"?"Email kamu sudah aman.":os==="error"?"Kode salah — coba angka lain.":"Masukkan 6 digit dari email."}</p>
+        <div class="mt-5 grid grid-cols-6 gap-2">
+          ${st.otpDigits.map((d, i) => {
+            const cls = os === "ok"
+              ? "bg-[#FFD63B] text-[#0A0A0D] anim-orb-pop"
+              : os === "error"
+                ? "border-2 border-[#FF3B3B] bg-white/80 text-[#FF3B3B]"
+                : d
+                  ? (isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8]" : "bg-[#FF3B3B] text-[#F4F0E8]")
+                  : (isCardCream ? "bg-white/80 border border-black/15 focus:border-[#0A0A0D]" : "bg-[#191922] border border-white/15 focus:border-[#FF3B3B]");
+            return `<input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(d)}" class="h-12 rounded-[16px] text-center text-lg font-black tabular-nums focus:outline-none transition-all ${cls}" />`;
+          }).join("")}
+        </div>
+        <button type="button" id="otp-reset" class="mt-5 text-[11.5px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Reset kode</button>
+      </div>
+    </div>`;
+  } else if (id === "newpwd") {
+    meta = { num: "48", group: "AUTH & FORMS", title: "DexNewPassword", desc: "Form set password baru dengan checklist pill interaktif yang menyala live saat syarat terpenuhi." };
+    const isCardCream = stageBg !== "cream";
+    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const okLen = st.np1.length >= 8, okNum = /\d/.test(st.np1), okMatch = st.np1.length > 0 && st.np1 === st.np2;
+    const ready = okLen && okNum && okMatch;
+    const rules = [
+      { id: "len", label: "8+ karakter", ok: okLen },
+      { id: "num", label: "Ada angka", ok: okNum },
+      { id: "match", label: "Cocok", ok: okMatch },
+    ];
+    const fieldCls = isCardCream
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
+      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KETIK MIN. 8 KARAKTER + ANGKA LALU ULANGI</span><button id="np-fill-demo" class="ctrl-btn tactile">Isi Demo Valid</button></div>`;
+    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-[390px] rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
+        ${st.npDone ? `<div class="text-center py-3 anim-orb-pop">
+          <div class="mx-auto w-14 h-14 rounded-full bg-[#FFD63B] text-[#0A0A0D] grid place-items-center text-2xl font-black mb-3">✓</div>
+          <h2 class="text-[22px] font-black tracking-[-0.03em]">Password baru aktif</h2>
+          <p class="mt-1 text-[12.5px] ${muted}">Sekarang kamu bisa masuk dengan password baru.</p>
+          <button type="button" id="np-again" class="mt-5 px-6 py-2.5 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Selesai</button>
+        </div>` : `<form id="np-form">
+          <h2 class="text-[22px] font-black tracking-[-0.03em]">Password baru</h2>
+          <p class="mt-1 text-[12.5px] ${muted}">Pilih kombinasi yang mudah kamu ingat.</p>
+          <div class="mt-4 space-y-3">
+            <input id="np-1" type="password" value="${escapeHtml(st.np1)}" placeholder="Password baru" class="${fieldCls}" />
+            <input id="np-2" type="password" value="${escapeHtml(st.np2)}" placeholder="Ulangi password" class="${fieldCls}" />
+          </div>
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            ${rules.map(r => `<span id="np-rule-${r.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200" style="background:${r.ok?"#0A0A0D":(isCardCream?"rgba(10,10,13,0.08)":"rgba(244,240,232,0.1)")};color:${r.ok?"#FFD63B":""};opacity:${r.ok?"1":"0.55"}"><span>${r.ok?"✓":"·"}</span><span>${r.label}</span></span>`).join("")}
+          </div>
+          <button type="submit" id="np-submit" ${!ready?"disabled":""} class="mt-5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile hover:opacity-90 disabled:opacity-40">Simpan password</button>
+        </form>`}
+      </div>
+    </div>`;
   }
 
   return `
@@ -2419,7 +2914,7 @@ function renderTokens() {
   return `
     <div class="space-y-10">
       <div>
-        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">39 / SYSTEM</div>
+        <div class="mono text-[11px] font-bold tracking-[0.16em] text-[#FF3B3B]">49 / SYSTEM</div>
         <h1 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tokens &amp; Aturan Desain</h1>
         <p class="mt-2 text-sm text-muted max-w-[600px]">Klik warna mana saja untuk copy HEX langsung.</p>
       </div>
@@ -3164,6 +3659,301 @@ function wireEvents() {
     st.petPct = Number(btn.dataset.petSet);
     renderAll();
   }));
+
+  // 39: DexReadingPill
+  document.getElementById("rp-head")?.addEventListener("click", () => { st.readingPillOpen = !st.readingPillOpen; renderAll(); });
+  document.getElementById("rp-toggle-ctrl")?.addEventListener("click", () => { st.readingPillOpen = !st.readingPillOpen; renderAll(); });
+  document.getElementById("rp-auto")?.addEventListener("click", () => { st.readingAuto = !st.readingAuto; renderAll(); });
+  document.getElementById("rp-save")?.addEventListener("click", () => { st.readingSaved = !st.readingSaved; renderAll(); });
+
+  // 40: DexPageFlipper
+  const doPageFlip = () => {
+    if (st.flipToss) return;
+    st.flipToss = true;
+    renderAll();
+    splashTimers.push(setTimeout(() => {
+      st.flipIdxPage = (st.flipIdxPage + 1) % 3;
+      st.flipToss = false;
+      renderAll();
+    }, 300));
+  };
+  document.getElementById("pf-top")?.addEventListener("click", doPageFlip);
+  document.getElementById("pf-next-ctrl")?.addEventListener("click", doPageFlip);
+
+  // 41: DexGenrePills
+  c.querySelectorAll("[data-genre]").forEach(btn => btn.addEventListener("click", () => {
+    const g = btn.dataset.genre;
+    st.genresSel = st.genresSel.includes(g) ? st.genresSel.filter(x => x !== g) : [...st.genresSel, g];
+    renderAll();
+  }));
+  const resetGenres = () => { st.genresSel = []; renderAll(); };
+  document.getElementById("gp-reset-ctrl")?.addEventListener("click", resetGenres);
+  document.getElementById("gp-reset-inline")?.addEventListener("click", resetGenres);
+
+  // 42: DexTimerOrb
+  const syncTimerDom = () => {
+    const mm = String(Math.floor(st.timerLeft / 60)).padStart(2, "0");
+    const ss = String(st.timerLeft % 60).padStart(2, "0");
+    const clock = document.getElementById("tm-clock");
+    const arc = document.getElementById("tm-arc");
+    const R = 74, C = 2 * Math.PI * R;
+    const pct = st.timerTotal > 0 ? st.timerLeft / st.timerTotal : 0;
+    if (clock) clock.textContent = `${mm}:${ss}`;
+    if (arc) arc.setAttribute("stroke-dashoffset", (C * (1 - pct)).toFixed(1));
+  };
+  if (currentId === "timerorb" && st.timerRun && st.timerLeft > 0) {
+    timerInterval = setInterval(() => {
+      if (st.timerLeft <= 1) {
+        st.timerLeft = 0;
+        st.timerRun = false;
+        clearInterval(timerInterval); timerInterval = null;
+        renderAll();
+      } else {
+        st.timerLeft--;
+        syncTimerDom();
+      }
+    }, 1000);
+  }
+  c.querySelectorAll("[data-tm-set]").forEach(btn => btn.addEventListener("click", () => {
+    const m = Number(btn.dataset.tmSet);
+    st.timerRun = false; st.timerTotal = m * 60; st.timerLeft = m * 60;
+    renderAll();
+  }));
+  document.getElementById("tm-run")?.addEventListener("click", () => {
+    if (st.timerLeft === 0) { st.timerLeft = st.timerTotal; st.timerRun = true; }
+    else { st.timerRun = !st.timerRun; }
+    renderAll();
+  });
+  document.getElementById("tm-finish-demo")?.addEventListener("click", () => {
+    st.timerRun = false; st.timerLeft = 0; renderAll();
+  });
+
+  // 43: DexDownloadPill
+  if (currentId === "dlpill" && st.dlPhase === "loading") {
+    dlInterval = setInterval(() => {
+      if (st.dlPct >= 100) {
+        st.dlPhase = "done";
+        st.dlPct = 100;
+        clearInterval(dlInterval); dlInterval = null;
+        renderAll();
+      } else {
+        st.dlPct = Math.min(100, st.dlPct + 8);
+        const bar = document.getElementById("dl-bar");
+        const txt = document.getElementById("dl-pct-txt");
+        if (bar) bar.style.width = `${st.dlPct}%`;
+        if (txt) txt.textContent = `${st.dlPct}%`;
+      }
+    }, 90);
+  }
+  document.getElementById("dl-btn")?.addEventListener("click", () => {
+    if (st.dlPhase === "idle") { st.dlPct = 0; st.dlPhase = "loading"; renderAll(); }
+    else if (st.dlPhase === "done") { st.dlPct = 0; st.dlPhase = "idle"; renderAll(); }
+  });
+  c.querySelectorAll("[data-dl-set]").forEach(btn => btn.addEventListener("click", () => {
+    const s = btn.dataset.dlSet;
+    st.dlPhase = s;
+    st.dlPct = s === "done" ? 100 : s === "loading" ? 24 : 0;
+    renderAll();
+  }));
+
+  // 44: DexLoginCard (live DOM mascot tracking without re-rendering inputs)
+  const updateLoginMascot = () => {
+    const wrap = document.getElementById("lg-mascot");
+    if (!wrap) return;
+    const isCardCream = stageBg !== "cream";
+    const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
+    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : st.loginFocus === "password" && !st.loginShow ? "sleepy" : st.loginFocus === "password" && st.loginShow ? "wink" : "normal";
+    wrap.style.transform = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : st.loginFocus === "password" && !st.loginShow ? "translateY(4px) rotate(4deg)" : `translateX(${(eyeX * 0.6).toFixed(1)}px)`;
+    wrap.innerHTML = mascotSVG({
+      body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"),
+      eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"),
+      size: 64,
+      expr,
+      tilt: st.loginFocus === "password" && !st.loginShow ? 10 : 6,
+      eyeOffset: { x: eyeX, y: st.loginFocus === "email" ? 2 : 0 },
+    });
+  };
+  const lgEmail = document.getElementById("lg-email");
+  const lgPwd = document.getElementById("lg-pwd");
+  lgEmail?.addEventListener("focus", () => { st.loginFocus = "email"; updateLoginMascot(); });
+  lgEmail?.addEventListener("blur", () => { st.loginFocus = "none"; updateLoginMascot(); });
+  lgEmail?.addEventListener("input", (e) => {
+    st.loginEmail = e.target.value;
+    if (st.loginErr) { st.loginErr = ""; document.getElementById("lg-err")?.classList.add("hidden"); }
+    updateLoginMascot();
+  });
+  lgPwd?.addEventListener("focus", () => { st.loginFocus = "password"; updateLoginMascot(); });
+  lgPwd?.addEventListener("blur", () => { st.loginFocus = "none"; updateLoginMascot(); });
+  lgPwd?.addEventListener("input", (e) => {
+    st.loginPwd = e.target.value;
+    if (st.loginErr) { st.loginErr = ""; document.getElementById("lg-err")?.classList.add("hidden"); }
+    updateLoginMascot();
+  });
+  document.getElementById("lg-show-btn")?.addEventListener("click", () => {
+    st.loginShow = !st.loginShow;
+    st.loginFocus = "password";
+    if (lgPwd) lgPwd.type = st.loginShow ? "text" : "password";
+    const btn = document.getElementById("lg-show-btn");
+    if (btn) btn.textContent = st.loginShow ? "Tutup" : "Lihat";
+    updateLoginMascot();
+  });
+  document.getElementById("lg-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!st.loginEmail.trim() || !st.loginPwd.trim()) {
+      st.loginErr = "Isi email & password dulu ya.";
+      st.loginShake++;
+      renderAll();
+      return;
+    }
+    st.loginErr = "";
+    st.loginStatus = "loading";
+    renderAll();
+    splashTimers.push(setTimeout(() => { st.loginStatus = "done"; renderAll(); }, 650));
+  });
+  document.getElementById("lg-again")?.addEventListener("click", () => { st.loginStatus = "idle"; st.loginPwd = ""; renderAll(); });
+  document.getElementById("lg-reset-demo")?.addEventListener("click", () => { st.loginEmail = ""; st.loginPwd = ""; st.loginShow = false; st.loginErr = ""; st.loginStatus = "idle"; st.loginFocus = "none"; renderAll(); });
+  document.getElementById("lg-go-reg")?.addEventListener("click", () => { currentId = "register"; renderAll(); });
+  document.getElementById("lg-go-reset")?.addEventListener("click", () => { currentId = "reset"; renderAll(); });
+
+  // 45: DexRegisterCard (live strength bar without losing input focus)
+  const syncRegStrength = () => {
+    const p = st.regPwd;
+    let sc = 0;
+    if (p.length >= 6) sc++;
+    if (p.length >= 8) sc++;
+    if (/\d/.test(p)) sc++;
+    if (/[A-Z]/.test(p) || /[^A-Za-z0-9]/.test(p)) sc++;
+    const isCardCream = stageBg !== "cream";
+    const labels = ["", "Lemah", "Lumayan", "Kuat", "Mantap!"];
+    const colors = ["", "#FF3B3B", "#FF7A3B", isCardCream ? "#0A0A0D" : "#F4F0E8", "#FFD63B"];
+    const bars = document.getElementById("rg-bars");
+    if (bars) {
+      Array.from(bars.children).forEach((el, idx) => {
+        el.style.background = sc >= idx + 1 ? colors[sc] : (isCardCream ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.14)");
+      });
+    }
+    const lbl = document.getElementById("rg-score-lbl");
+    if (lbl) lbl.textContent = labels[sc] || "—";
+  };
+  c.querySelectorAll("[data-rg-av]").forEach(btn => btn.addEventListener("click", () => { st.regAvatar = btn.dataset.rgAv; renderAll(); }));
+  document.getElementById("rg-user")?.addEventListener("input", (e) => { st.regUser = e.target.value; });
+  document.getElementById("rg-email")?.addEventListener("input", (e) => { st.regEmail = e.target.value; });
+  document.getElementById("rg-pwd")?.addEventListener("input", (e) => { st.regPwd = e.target.value; syncRegStrength(); });
+  document.getElementById("rg-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let sc = 0;
+    if (st.regPwd.length >= 6) sc++;
+    if (st.regPwd.length >= 8) sc++;
+    if (/\d/.test(st.regPwd)) sc++;
+    if (/[A-Z]/.test(st.regPwd) || /[^A-Za-z0-9]/.test(st.regPwd)) sc++;
+    if (!st.regUser.trim() || !st.regEmail.trim() || sc < 2) return;
+    st.regDone = true;
+    renderAll();
+  });
+  document.getElementById("rg-again")?.addEventListener("click", () => { st.regDone = false; st.regPwd = ""; renderAll(); });
+  document.getElementById("rg-reset-demo")?.addEventListener("click", () => { st.regDone = false; st.regUser = ""; st.regEmail = ""; st.regPwd = ""; st.regAvatar = "crimson"; renderAll(); });
+  document.getElementById("rg-go-login")?.addEventListener("click", () => { currentId = "login"; renderAll(); });
+
+  // 46: DexResetPassword
+  if (currentId === "reset" && st.resetStep === "sent" && st.resetCd > 0) {
+    resetCdInterval = setInterval(() => {
+      st.resetCd = Math.max(0, st.resetCd - 1);
+      const rb = document.getElementById("rs-resend");
+      if (rb) {
+        rb.textContent = st.resetCd > 0 ? `Kirim ulang (${st.resetCd}d)` : "Kirim ulang";
+        rb.disabled = st.resetCd > 0;
+      }
+      if (st.resetCd <= 0) { clearInterval(resetCdInterval); resetCdInterval = null; }
+    }, 1000);
+  }
+  document.getElementById("rs-email")?.addEventListener("input", (e) => { st.resetEmail = e.target.value; });
+  document.getElementById("rs-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!st.resetEmail.trim()) return;
+    st.resetStep = "sent"; st.resetCd = 60; renderAll();
+  });
+  document.getElementById("rs-resend")?.addEventListener("click", () => { st.resetCd = 60; renderAll(); });
+  document.getElementById("rs-back")?.addEventListener("click", () => { st.resetStep = "form"; st.resetCd = 0; renderAll(); });
+  c.querySelectorAll("[data-rs-step]").forEach(btn => btn.addEventListener("click", () => {
+    st.resetStep = btn.dataset.rsStep;
+    st.resetCd = st.resetStep === "sent" ? 60 : 0;
+    renderAll();
+  }));
+
+  // 47: DexOtpVerify
+  const evaluateOtp = () => {
+    if (st.otpDigits.every(d => d !== "")) {
+      st.otpStatus = st.otpDigits.join("") === "000000" ? "error" : "ok";
+    } else {
+      st.otpStatus = "idle";
+    }
+  };
+  c.querySelectorAll("[data-otp-idx]").forEach(inp => {
+    const idx = Number(inp.dataset.otpIdx);
+    inp.addEventListener("input", (e) => {
+      const clean = e.target.value.replace(/\D/g, "");
+      if (!clean) {
+        st.otpDigits[idx] = "";
+        st.otpStatus = "idle";
+        renderAll();
+        return;
+      }
+      const chars = clean.slice(0, 6 - idx).split("");
+      chars.forEach((ch, off) => { st.otpDigits[idx + off] = ch; });
+      const nextFocus = Math.min(5, idx + chars.length);
+      evaluateOtp();
+      renderAll();
+      document.querySelector(`[data-otp-idx="${nextFocus}"]`)?.focus();
+    });
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !st.otpDigits[idx] && idx > 0) {
+        document.querySelector(`[data-otp-idx="${idx - 1}"]`)?.focus();
+      }
+    });
+  });
+  document.getElementById("otp-reset")?.addEventListener("click", () => {
+    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; renderAll();
+    document.querySelector('[data-otp-idx="0"]')?.focus();
+  });
+  document.getElementById("otp-clear-ctrl")?.addEventListener("click", () => {
+    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; renderAll();
+  });
+  document.getElementById("otp-fill-ok")?.addEventListener("click", () => {
+    st.otpDigits = ["4","8","2","9","1","6"]; st.otpStatus = "ok"; renderAll();
+  });
+  document.getElementById("otp-fill-err")?.addEventListener("click", () => {
+    st.otpDigits = ["0","0","0","0","0","0"]; st.otpStatus = "error"; renderAll();
+  });
+
+  // 48: DexNewPassword (live checklist pills without re-render)
+  const syncNewPwd = () => {
+    const okLen = st.np1.length >= 8;
+    const okNum = /\d/.test(st.np1);
+    const okMatch = st.np1.length > 0 && st.np1 === st.np2;
+    const isCardCream = stageBg !== "cream";
+    const updateRule = (id, label, ok) => {
+      const el = document.getElementById(`np-rule-${id}`);
+      if (!el) return;
+      el.style.background = ok ? "#0A0A0D" : (isCardCream ? "rgba(10,10,13,0.08)" : "rgba(244,240,232,0.1)");
+      el.style.color = ok ? "#FFD63B" : "";
+      el.style.opacity = ok ? "1" : "0.55";
+      el.innerHTML = `<span>${ok ? "✓" : "·"}</span><span>${label}</span>`;
+    };
+    updateRule("len", "8+ karakter", okLen);
+    updateRule("num", "Ada angka", okNum);
+    updateRule("match", "Cocok", okMatch);
+    const sub = document.getElementById("np-submit");
+    if (sub) sub.disabled = !(okLen && okNum && okMatch);
+  };
+  document.getElementById("np-1")?.addEventListener("input", (e) => { st.np1 = e.target.value; syncNewPwd(); });
+  document.getElementById("np-2")?.addEventListener("input", (e) => { st.np2 = e.target.value; syncNewPwd(); });
+  document.getElementById("np-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!(st.np1.length >= 8 && /\d/.test(st.np1) && st.np1 === st.np2)) return;
+    st.npDone = true; renderAll();
+  });
+  document.getElementById("np-again")?.addEventListener("click", () => { st.npDone = false; st.np1 = ""; st.np2 = ""; renderAll(); });
+  document.getElementById("np-fill-demo")?.addEventListener("click", () => { st.npDone = false; st.np1 = "DexKomik2026"; st.np2 = "DexKomik2026"; renderAll(); });
 
   // Token copy
   c.querySelectorAll("[data-hex]").forEach(btn => btn.addEventListener("click", async () => {
