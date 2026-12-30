@@ -368,6 +368,18 @@
   .auth-field-wrap:focus-within { transform:translateY(-1.5px); }
   .auth-beam { position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:999px; transform:scaleX(0); transform-origin:center; transition:transform .28s var(--ease-spring); pointer-events:none; }
   .auth-field-wrap:focus-within .auth-beam { transform:scaleX(1); }
+  .ht-light { background-image:radial-gradient(rgba(244,240,232,.14) 1.15px,transparent 0); background-size:6px 6px; }
+  .da-line-wrap { position:relative; }
+  .da-line-bar { position:absolute; left:0; right:0; bottom:0; height:2px; transform:scaleX(0); transform-origin:left center; transition:transform .26s var(--ease-spring); pointer-events:none; }
+  .da-line-wrap:focus-within .da-line-bar { transform:scaleX(1); }
+  .da-press { transition:transform .14s var(--ease-spring), background-color .2s, color .2s, opacity .2s; }
+  .da-press:active { transform:translateY(2px) scale(.985); }
+  @keyframes da-race { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes da-key-pop { 0%{transform:translateY(-4px) scale(.94)} 55%{transform:translateY(2px) scale(1.03)} 100%{transform:translateY(0) scale(1)} }
+  @keyframes da-wipe { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
+  .da-race { transform-origin:left center; animation:da-race .85s var(--ease-spring) forwards; }
+  .da-key-pop { animation:da-key-pop .24s var(--ease-pop) both; }
+  .da-wipe { animation:da-wipe .42s var(--ease-spring) both; }
 
   @media (prefers-reduced-motion: reduce) {
     .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop,.anim-bounce-down,.anim-shake,.anim-spin-fast,.auth-card-in,.auth-enter,.auth-hop,.auth-check-draw,.auth-slot-flip,.auth-wave-gold,.auth-domino-shake,.auth-plane-fly,.auth-confetti,.auth-seg-pop,.auth-caret,.auth-ring,.auth-scan,.auth-radar,.auth-spin-slow,.auth-btn-sweep::after {
@@ -403,7 +415,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.6</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v3.0</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -664,7 +676,7 @@ const st = {
   loginErr: "",
   loginStatus: "idle", // idle | loading | done
   loginShake: 0,
-  regAvatar: "crimson",
+  regAvatar: "yellow",
   regUser: "",
   regEmail: "",
   regPwd: "",
@@ -698,39 +710,30 @@ function discordSvg(sz = 18) {
   return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>`;
 }
 function turnstileHtml(btnId, state, isCardCream, warn = false) {
-  const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
-  const boxCls = (warn || state === "error")
-    ? (isCardCream ? "bg-white/90 border-2 border-[#FF3B3B] anim-shake" : "bg-[#191922] border-2 border-[#FF3B3B] anim-shake")
+  const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
+  const cls = (warn || state === "error")
+    ? "border-[#FF3B3B] text-[#FF3B3B] anim-shake"
     : state === "verified"
-      ? (isCardCream ? "bg-[#FFD63B]/25 border border-[#0A0A0D]/20" : "bg-[#FFD63B]/15 border border-[#FFD63B]/40")
-      : (isCardCream ? "bg-white/75 border border-black/15 hover:border-[#0A0A0D]/50" : "bg-[#191922] border border-white/15 hover:border-white/30");
-  const orb = state === "idle"
-    ? `<span class="absolute inset-0 rounded-full border border-[#FF3B3B]/40 auth-radar"></span><span class="w-6 h-6 rounded-[9px] border-2 ${warn?"border-[#FF3B3B] bg-[#FF3B3B]/10":(isCardCream?"border-[#0A0A0D]/40 bg-white":"border-white/40 bg-[#111116]")}"></span>`
+      ? (isCardCream ? "border-[#0A0A0D] bg-[#FFD63B] px-3 text-[#0A0A0D]" : "border-[#FFD63B] bg-[#FFD63B] px-3 text-[#0A0A0D]")
+      : (isCardCream ? "border-black/15 hover:border-[#0A0A0D]" : "border-white/15 hover:border-white/50");
+  const box = state === "idle"
+    ? `<span class="w-5 h-5 shrink-0 rounded-[5px] border-2 ${warn?"border-[#FF3B3B]":(isCardCream?"border-[#0A0A0D]":"border-[#F4F0E8]")}"></span>`
     : state === "verifying"
-      ? `<span class="w-6 h-6 rounded-full border-2 border-[#FF3B3B]/25 border-t-[#FF3B3B] anim-spin-fast"></span>`
+      ? `<span class="w-5 h-5 shrink-0 rounded-full border-2 border-[#FF3B3B]/30 border-t-[#FF3B3B] anim-spin-fast"></span>`
       : state === "verified"
-        ? `<span class="relative w-7 h-7 rounded-full bg-[#0A0A0D] grid place-items-center anim-orb-pop"><span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>${authCheckSvg("#FFD63B", 16)}</span>`
-        : `<span class="w-6 h-6 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-xs font-black grid place-items-center anim-orb-pop">×</span>`;
-  const title = state === "verified" ? "Terverifikasi" : state === "verifying" ? "Memeriksa..." : state === "error" ? "Gagal — coba lagi" : "Saya manusia";
-  const sub = state === "verified" ? "Aman, lanjutkan masuk." : state === "verifying" ? "Validasi token keamanan" : "Perlindungan Cloudflare";
-  return `<button type="button" id="${btnId}" class="relative w-full min-h-[60px] rounded-[20px] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left overflow-hidden cursor-pointer tactile ${boxCls}">
-    ${state === "verifying" ? `<span class="pointer-events-none absolute inset-y-0 left-0 w-24 opacity-25 auth-scan" style="background:linear-gradient(90deg,transparent,#FF3B3B,transparent)"></span>` : ""}
-    <span class="relative z-10 flex items-center gap-3 min-w-0">
-      <span class="relative w-7 h-7 shrink-0 grid place-items-center">${orb}</span>
-      <span class="min-w-0">
-        <span class="block text-[12.5px] font-black tracking-[-0.01em] leading-tight">${title}</span>
-        <span class="block text-[10px] font-medium leading-tight mt-0.5 ${muted}">${sub}</span>
-      </span>
-    </span>
-    <span class="relative z-10 flex flex-col items-end shrink-0 ${muted}">
-      <span class="flex items-center gap-1">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M6.5 18h11a3.5 3.5 0 0 0 .5-6.96A5.5 5.5 0 0 0 7.3 9.5a4 4 0 0 0-.8 8.5Z" stroke="${state==="verified"&&isCardCream?"#0A0A0D":"currentColor"}" stroke-width="2" stroke-linejoin="round"/></svg>
-        <span class="mono text-[9.5px] font-black tracking-[0.04em]">TURNSTILE</span>
-      </span>
-      <span class="text-[8.5px] opacity-70 mt-0.5">Privasi · Syarat</span>
+        ? `<span class="w-5 h-5 shrink-0 rounded-[5px] bg-[#0A0A0D] grid place-items-center anim-orb-pop">${authCheckSvg("#FFD63B", 13)}</span>`
+        : `<span class="w-5 h-5 shrink-0 rounded-[5px] bg-[#FF3B3B] text-[#F4F0E8] text-xs font-black grid place-items-center anim-orb-pop">×</span>`;
+  const title = state === "verified" ? "Terverifikasi" : state === "verifying" ? "Memeriksa token..." : state === "error" ? "Gagal — ulangi" : "Verifikasi manusia";
+  return `<button type="button" id="${btnId}" class="relative w-full py-3 flex items-center justify-between gap-3 text-left overflow-hidden cursor-pointer da-press border-y transition-colors ${cls}">
+    ${state === "verifying" ? `<span class="pointer-events-none absolute left-0 right-0 bottom-0 h-[2px] bg-[#FF3B3B] da-race"></span>` : ""}
+    <span class="flex items-center gap-3 min-w-0">${box}<span class="text-[12.5px] font-black tracking-[-0.01em] truncate">${title}</span></span>
+    <span class="shrink-0 flex items-center gap-1.5 mono text-[9.5px] font-black tracking-[0.08em] ${state==="verified"?"text-[#0A0A0D]/70":muted}">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" aria-hidden="true"><path d="M6.5 18h11a3.5 3.5 0 0 0 .5-6.96A5.5 5.5 0 0 0 7.3 9.5a4 4 0 0 0-.8 8.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg>
+      <span>TURNSTILE</span>
     </span>
   </button>`;
 }
+
 
 function authCheckSvg(color = "#0A0A0D", size = 26) {
   return `<svg viewBox="0 0 28 28" width="${size}" height="${size}" fill="none"><path d="M6 14.5 L11.5 20 L22 8.5" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="auth-check-draw"/></svg>`;
@@ -2798,81 +2801,77 @@ function renderComponent(id) {
     </div>`;
   } else if (id === "login") {
     const playIn = authPlayEnter; authPlayEnter = false;
-    meta = { num: "44", group: "AUTH & FORMS", title: "DexLoginCard", desc: "Redesign social-first: tombol Lanjutkan dengan Google di posisi hero (+ Discord icon pill), divider minimalis, email/password dengan maskot bertangan penutup mata, & slot Cloudflare Turnstile!" };
+    meta = { num: "44", group: "AUTH & FORMS", title: "DexLoginCard", desc: "Editorial Split Poster (bukan card modal SaaS generik): blok warna halftone & tipografi raksasa LOG/IN di kiri + maskot arsitektural bertangan penutup mata, form underline terbuka di kanan + strip Turnstile flush & Google OAuth." };
     const isCardCream = stageBg !== "cream";
-    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
-    const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
+    const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
     const covering = st.loginFocus === "password" && !st.loginShow;
     const peeking = st.loginFocus === "password" && st.loginShow;
+    const eyeX = st.loginFocus === "email" ? Math.min(7, 2 + st.loginEmail.length * 0.3) : (st.loginFocus === "password" ? 5 : 0);
     const expr = st.loginStatus === "done" ? "wink" : (st.loginErr || st.lgTsWarn) ? "confused" : covering ? "sleepy" : peeking ? "wink" : "normal";
-    const pawBg = st.loginStatus === "done" ? "#0A0A0D" : (isCardCream ? "#110909" : "#0A0A0D");
-    const pawBd = st.loginStatus === "done" ? "#FFD63B" : (isCardCream ? "#FF3B3B" : "#F4F0E8");
-    const boxTf = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : covering ? "translateY(7px) rotate(4deg)" : peeking ? "translateY(-2px) rotate(-3deg)" : `translateX(${(eyeX * 0.65).toFixed(1)}px)`;
-    const fieldBase = isCardCream
-      ? "w-full px-4 py-2.5 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
-      : "w-full px-4 py-2.5 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    const fieldErr = isCardCream
-      ? "w-full px-4 py-2.5 rounded-[16px] bg-white/85 text-[#0A0A0D] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-[#0A0A0D]/40"
-      : "w-full px-4 py-2.5 rounded-[16px] bg-[#191922] text-[#F4F0E8] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-white/30";
-    const tsReady = st.lgTs === "verified";
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">COBA: GOOGLE OAUTH • PASSWORD (TANGAN) • TURNSTILE</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="lg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
-    stageHtml = `<div class="min-h-[560px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div id="lg-wrap" data-auth-tilt="1" class="relative w-full max-w-[400px] pt-12 ${st.loginErr && !st.lgTsWarn ? "anim-shake" : (playIn ? "auth-card-in" : "")}">
-        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none z-10">
-          <div id="lg-mascot-shell" class="relative -mb-3 ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"&&!st.loginErr?"anim-breath":"")}" style="transform:${boxTf};transition:transform 0.3s var(--ease-pop)">
-            <div id="lg-mascot">${mascotSVG({ body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"), eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"), size:64, expr, tilt:covering?10:(peeking?-4:6), eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?2:0 } })}</div>
-            <span id="lg-paw-l" class="absolute left-[13px] w-[14px] h-[16px] rounded-full border-2" style="background:${pawBg};border-color:${pawBd};bottom:${covering?31:-18}px;transform:${covering?"rotate(-16deg)":"rotate(0deg)"};transition:bottom 0.28s var(--ease-pop), transform 0.28s var(--ease-pop)"></span>
-            <span id="lg-paw-r" class="absolute right-[13px] w-[14px] h-[16px] rounded-full border-2" style="background:${pawBg};border-color:${pawBd};bottom:${covering?31:(peeking?16:-18)}px;transform:${covering?"rotate(16deg)":(peeking?"rotate(22deg)":"rotate(0deg)")};transition:bottom 0.28s var(--ease-pop) 0.04s, transform 0.28s var(--ease-pop)"></span>
+    const posterBg = st.loginStatus === "done" ? "#FFD63B" : (isCardCream ? "#FF3B3B" : "#FFD63B");
+    const lineCls = isCardCream
+      ? "w-full py-2.5 bg-transparent text-[#0A0A0D] border-b border-black/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-[#0A0A0D]/30"
+      : "w-full py-2.5 bg-transparent text-[#F4F0E8] border-b border-white/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-white/30";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">SPLIT POSTER • UNDERLINE LEDGER • FLUSH TURNSTILE</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="lg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
+    stageHtml = `<div class="min-h-[500px] ${getStageClass()} flex items-center justify-center p-5 sm:p-10">
+      <div id="lg-wrap" class="w-full max-w-[700px] rounded-[24px] overflow-hidden grid grid-cols-1 md:grid-cols-12 ${isCardCream?"paper-grain":"carbon-plate"} ${st.loginErr && !st.lgTsWarn ? "anim-shake" : (playIn ? "auth-card-in" : "")}">
+        <div class="relative md:col-span-5 min-h-[200px] md:min-h-[420px] p-6 flex flex-col justify-between overflow-hidden transition-colors duration-300" style="background:${posterBg};color:#0A0A0D">
+          <div class="absolute inset-0 halftone-dark opacity-45 pointer-events-none"></div>
+          <div class="relative z-10 flex items-center justify-between mono text-[10px] font-black tracking-[0.14em]"><span>DEXKOMIK</span><span>2026</span></div>
+          <div class="relative z-10 my-4 md:my-auto select-none pointer-events-none">
+            <div class="text-[54px] md:text-[64px] font-black tracking-[-0.07em] leading-[0.82]">
+              ${st.loginStatus==="done" ? `<span class="block da-wipe">YO!</span><span class="block opacity-35">IN.</span>` : `<span class="block">LOG</span><span class="block text-[#F4F0E8]">IN.</span>`}
+            </div>
+          </div>
+          <div class="relative z-10 h-[76px] flex items-end -mb-6 overflow-hidden">
+            <div id="lg-mascot-shell" class="relative ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"?"anim-breath":"")}" style="transform:${covering?"translateY(14px) rotate(5deg)":(peeking?"translateY(-2px) rotate(-3deg)":"none")};transition:transform 0.3s var(--ease-pop)">
+              <div id="lg-mascot">${mascotSVG({ body:"#0A0A0D", eyes:posterBg, size:84, expr, tilt:covering?8:(peeking?-4:6), eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?1:0 } })}</div>
+              <span id="lg-paw-l" class="absolute left-[16px] w-[18px] h-[20px] rounded-full bg-[#0A0A0D]" style="border:2.5px solid ${posterBg};bottom:${covering?36:-22}px;transform:${covering?"rotate(-16deg)":"rotate(0deg)"};transition:bottom 0.28s var(--ease-pop), transform 0.28s var(--ease-pop)"></span>
+              <span id="lg-paw-r" class="absolute right-[16px] w-[18px] h-[20px] rounded-full bg-[#0A0A0D]" style="border:2.5px solid ${posterBg};bottom:${covering?36:(peeking?18:-22)}px;transform:${covering?"rotate(16deg)":(peeking?"rotate(22deg)":"rotate(0deg)")};transition:bottom 0.28s var(--ease-pop) 0.04s, transform 0.28s var(--ease-pop)"></span>
+            </div>
           </div>
         </div>
-        <form id="lg-form" class="relative rounded-[32px] p-7 overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}">
-          <div class="flex items-center justify-between gap-2 ${playIn?"auth-enter":""}" style="--d:40ms">
-            <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.loginStatus==="done"?"Berhasil masuk":"Masuk"}</h2>
-            ${st.loginStatus!=="done" ? `<button type="button" id="lg-go-reg" class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#0A0A0D] hover:text-[#F4F0E8]":"bg-white/10 hover:bg-[#F4F0E8] hover:text-[#0A0A0D]"}">Daftar</button>` : ""}
+        <form id="lg-form" class="md:col-span-7 p-7 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="text-[26px] font-black tracking-[-0.04em] leading-none">${st.loginStatus==="done"?"Berhasil":"Masuk"}</h2>
+            ${st.loginStatus!=="done" ? `<button type="button" id="lg-go-reg" class="text-[12px] font-bold hover:text-[#FF3B3B] cursor-pointer ${muted}">Daftar →</button>` : ""}
           </div>
-          <p class="mt-1.5 text-[12.5px] font-medium ${playIn?"auth-enter":""} ${muted}" style="--d:80ms">${st.loginStatus==="done"?(st.lgDoneVia==="google"?"Terhubung via Google — lanjut baca chapter terakhir.":"Sesi aktif — lanjut baca chapter terakhir."):"Lanjutkan bookmark & riwayat baca DexKomik."}</p>
-          ${st.loginStatus === "done" ? `<div class="relative mt-6 flex flex-col items-center gap-4 py-3 anim-orb-pop">
-            ${authConfettiHtml()}
-            <div class="relative w-16 h-16 rounded-full bg-[#FFD63B] grid place-items-center">
-              <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
-              <span class="absolute inset-0 rounded-full border-2 border-[#FF3B3B] auth-ring" style="animation-delay:120ms"></span>
-              ${authCheckSvg("#0A0A0D", 28)}
-            </div>
-            <button type="button" id="lg-again" class="px-5 py-2 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Ulang demo</button>
-          </div>` : `<div class="mt-5 space-y-3.5">
-            <div class="flex items-center gap-2 ${playIn?"auth-enter":""}" style="--d:110ms">
-              <button type="button" id="lg-google-btn" ${st.loginStatus==="google"||st.loginStatus==="loading"?"disabled":""} class="group flex-1 h-[46px] rounded-full px-4 flex items-center justify-center gap-2.5 text-[13px] font-black cursor-pointer tactile auth-btn-sweep ${isCardCream?"bg-white text-[#0A0A0D] border border-black/15 hover:border-[#0A0A0D]":"bg-[#F4F0E8] text-[#0A0A0D] hover:bg-[#FFD63B]"}">
-                ${st.loginStatus==="google" ? `<span class="w-4 h-4 rounded-full border-2 border-[#0A0A0D]/25 border-t-[#0A0A0D] anim-spin-fast"></span><span>Menghubungkan...</span>` : `${googleSvg(18)}<span>Lanjutkan dengan Google</span><span class="inline-block text-xs opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-100">→</span>`}
-              </button>
-              <button type="button" aria-label="Masuk dengan Discord" class="w-[46px] h-[46px] shrink-0 rounded-full grid place-items-center cursor-pointer tactile ${isCardCream?"bg-black/5 text-[#0A0A0D] hover:bg-[#5865F2] hover:text-white":"bg-white/10 text-[#F4F0E8] hover:bg-[#5865F2] hover:text-white"}">${discordSvg(18)}</button>
-            </div>
-            <div class="flex items-center gap-3 py-0.5 ${playIn?"auth-enter":""}" style="--d:140ms">
-              <span class="h-px flex-1 ${isCardCream?"bg-black/10":"bg-white/10"}"></span>
-              <span class="text-[10.5px] font-bold tracking-[0.04em] ${muted}">atau dengan email</span>
-              <span class="h-px flex-1 ${isCardCream?"bg-black/10":"bg-white/10"}"></span>
-            </div>
-            <div class="space-y-2.5 ${playIn?"auth-enter":""}" style="--d:170ms">
-              <div class="auth-field-wrap">
-                <input id="lg-email" type="text" value="${escapeHtml(st.loginEmail)}" placeholder="Email atau username" class="${st.loginErr && !st.loginEmail.trim() ? fieldErr : fieldBase}" />
-                <span class="auth-beam bg-[#FF3B3B]"></span>
+          ${st.loginStatus === "done" ? `<div class="my-auto py-6 flex flex-col items-start gap-4 anim-orb-pop">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0A0A0D] text-[#FFD63B] mono text-[10px] font-black tracking-[0.1em]">${authCheckSvg("#FFD63B",14)}<span>${st.lgDoneVia==="google"?"GOOGLE OAUTH":"SESSION ACTIVE"}</span></div>
+            <p class="text-[14px] font-medium leading-relaxed ${muted}">Sesi reader kamu aktif. Bookmark &amp; riwayat chapter siap dilanjutkan.</p>
+            <button type="button" id="lg-again" class="mt-2 text-xs font-black underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B]">Ulang demo</button>
+          </div>` : `<div class="space-y-5">
+            <div class="space-y-4">
+              <div class="da-line-wrap">
+                <label class="block text-[10.5px] font-bold uppercase tracking-[0.08em] ${muted}">Email</label>
+                <input id="lg-email" type="text" value="${escapeHtml(st.loginEmail)}" placeholder="kamu@dexkomik.web.id" class="${lineCls}" />
+                <span class="da-line-bar bg-[#FF3B3B]"></span>
               </div>
-              <div>
-                <div class="auth-field-wrap">
-                  <input id="lg-pwd" type="${st.loginShow?"text":"password"}" value="${escapeHtml(st.loginPwd)}" placeholder="Password" class="${st.loginErr && !st.loginPwd.trim() ? fieldErr : fieldBase} pr-16" />
-                  <span class="auth-beam bg-[#FF3B3B]"></span>
-                  <button type="button" id="lg-show-btn" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer tactile ${isCardCream?"hover:bg-black/10 text-[#0A0A0D]/70":"hover:bg-white/10 text-white/70"}">${st.loginShow?"Tutup":"Lihat"}</button>
+              <div class="da-line-wrap">
+                <div class="flex items-center justify-between">
+                  <label class="text-[10.5px] font-bold uppercase tracking-[0.08em] ${muted}">Password</label>
+                  <button type="button" id="lg-go-reset" class="text-[11px] font-bold hover:text-[#FF3B3B] cursor-pointer ${muted}">Lupa?</button>
                 </div>
-                <div class="mt-1.5 flex justify-end">
-                  <button type="button" id="lg-go-reset" class="text-[11px] font-semibold cursor-pointer hover:text-[#FF3B3B] ${muted}">Lupa password?</button>
+                <div class="relative">
+                  <input id="lg-pwd" type="${st.loginShow?"text":"password"}" value="${escapeHtml(st.loginPwd)}" placeholder="••••••••" class="${lineCls} pr-14" />
+                  <button type="button" id="lg-show-btn" class="absolute right-0 bottom-2.5 text-[11px] font-black cursor-pointer hover:text-[#FF3B3B] ${muted}">${st.loginShow?"TUTUP":"LIHAT"}</button>
                 </div>
+                <span class="da-line-bar bg-[#FF3B3B]"></span>
               </div>
             </div>
-            <div class="${playIn?"auth-enter":""}" style="--d:210ms">${turnstileHtml("lg-ts-btn", st.lgTs, isCardCream, st.lgTsWarn)}</div>
-            <div id="lg-err" class="text-[11.5px] font-bold text-[#FF3B3B] ${st.loginErr?"anim-slide-up":"hidden"}">${escapeHtml(st.loginErr)}</div>
-            <div class="flex justify-center pt-0.5 ${playIn?"auth-enter":""}" style="--d:250ms">
-              <button type="submit" id="lg-submit" ${st.loginStatus==="loading"||st.loginStatus==="google"?"disabled":""} class="group h-[46px] rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep flex items-center justify-center gap-2 hover:opacity-95 ${tsReady?"auth-auto-sheen":"opacity-80"}" style="width:${st.loginStatus==="loading"?"48px":"100%"};transition:width 0.34s var(--ease-spring), transform 0.14s var(--ease-spring)">
-                ${st.loginStatus==="loading" ? `<span class="w-5 h-5 rounded-full border-2 border-[#F4F0E8]/40 border-t-[#F4F0E8] anim-spin-fast"></span>` : `<span>Masuk</span><span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>`}
+            ${turnstileHtml("lg-ts-btn", st.lgTs, isCardCream, st.lgTsWarn)}
+            <div id="lg-err" class="text-[11.5px] font-black text-[#FF3B3B] ${st.loginErr?"auth-enter":"hidden"}">${escapeHtml(st.loginErr)}</div>
+            <div class="space-y-3 pt-1">
+              <button type="submit" id="lg-submit" ${st.loginStatus==="loading"||st.loginStatus==="google"?"disabled":""} class="w-full h-[46px] rounded-full text-[13.5px] font-black cursor-pointer da-press flex items-center justify-center gap-2 ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">
+                ${st.loginStatus==="loading" ? `<span class="w-4 h-4 rounded-full border-2 border-white/30 border-t-white anim-spin-fast"></span>` : `<span>Masuk</span><span>→</span>`}
               </button>
+              <div class="flex items-center gap-2">
+                <button type="button" id="lg-google-btn" ${st.loginStatus==="google"||st.loginStatus==="loading"?"disabled":""} class="flex-1 h-[40px] rounded-full px-4 flex items-center justify-center gap-2 text-[12px] font-black cursor-pointer da-press ${isCardCream?"bg-black/5 hover:bg-black/10 text-[#0A0A0D]":"bg-white/10 hover:bg-white/20 text-[#F4F0E8]"}">
+                  ${st.loginStatus==="google" ? `<span class="w-3.5 h-3.5 rounded-full border-2 border-current/30 border-t-current anim-spin-fast"></span>` : googleSvg(15)}
+                  <span>Google</span>
+                </button>
+                <button type="button" aria-label="Discord" class="w-[40px] h-[40px] shrink-0 rounded-full grid place-items-center cursor-pointer da-press ${isCardCream?"bg-black/5 hover:bg-[#5865F2] hover:text-white text-[#0A0A0D]":"bg-white/10 hover:bg-[#5865F2] hover:text-white text-[#F4F0E8]"}">${discordSvg(16)}</button>
+              </div>
             </div>
           </div>`}
         </form>
@@ -2880,210 +2879,193 @@ function renderComponent(id) {
     </div>`;
   } else if (id === "register") {
     const playIn = authPlayEnter; authPlayEnter = false;
-    meta = { num: "45", group: "AUTH & FORMS", title: "DexRegisterCard", desc: "Daftar dengan Google hero, picker warna avatar ringkas sejajar judul, meter password bouncing, & verifikasi Cloudflare Turnstile." };
+    meta = { num: "45", group: "AUTH & FORMS", title: "DexRegisterCard", desc: "Live Reader Pass Builder: ketik @username, email, dan pilih warna — kartu member DexKomik di sebelah kiri langsung ikut berubah real-time + stempel ACTIVE saat daftar!" };
     const isCardCream = stageBg !== "cream";
-    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
     const choices = [
-      { key: "crimson", hex: "#FF3B3B", eye: "#110909" },
-      { key: "yellow",  hex: "#FFD63B", eye: "#0A0A0D" },
-      { key: "cream",   hex: "#F4F0E8", eye: "#0A0A0D" },
-      { key: "dark",    hex: "#1E1E26", eye: "#F4F0E8" },
+      { key: "crimson", bg: "#FF3B3B", fg: "#0A0A0D", eye: "#FF3B3B", body: "#0A0A0D" },
+      { key: "yellow",  bg: "#FFD63B", fg: "#0A0A0D", eye: "#FFD63B", body: "#0A0A0D" },
+      { key: "cream",   bg: "#E8E2D5", fg: "#0A0A0D", eye: "#E8E2D5", body: "#0A0A0D" },
+      { key: "dark",    bg: "#16161D", fg: "#F4F0E8", eye: "#16161D", body: "#F4F0E8" },
     ];
-    const cur = choices.find(c => c.key === st.regAvatar) || choices[0];
-    const beamColor = cur.hex === "#F4F0E8" ? "#0A0A0D" : cur.hex;
+    const cur = choices.find(c => c.key === st.regAvatar) || choices[1];
     const getScore = (p) => { let sc=0; if(p.length>=6) sc++; if(p.length>=8) sc++; if(/\d/.test(p)) sc++; if(/[A-Z]/.test(p)||/[^A-Za-z0-9]/.test(p)) sc++; return sc; };
     const score = getScore(st.regPwd);
-    const labels = ["", "Lemah", "Lumayan", "Kuat", "Mantap!"];
-    const colors = ["", "#FF3B3B", "#FF7A3B", isCardCream?"#0A0A0D":"#F4F0E8", "#FFD63B"];
-    const fieldCls = isCardCream
-      ? "w-full px-4 py-2.5 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
-      : "w-full px-4 py-2.5 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">AVATAR INLINE • GOOGLE OAUTH • TURNSTILE</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="rg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
-    stageHtml = `<div class="min-h-[590px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div data-auth-tilt="1" class="relative w-full max-w-[400px] pt-12 ${playIn?"auth-card-in":""}">
-        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none z-10">
-          ${st.regHop > 0 ? `<span class="absolute bottom-1 left-1 w-14 h-14 rounded-full border-2 auth-ring" style="border-color:${cur.hex}"></span>` : ""}
-          <div id="rg-mascot" class="-mb-3 ${st.regHop>0?"auth-hop":"anim-breath"}" style="transform:${st.regDone?"translateY(-4px) scale(1.06)":"none"}">
-            ${mascotSVG({ body:cur.hex, eyes:cur.eye, size:64, expr:(st.regDone||score===4)?"wink":"normal" })}
+    const labels = ["—", "Lemah", "Lumayan", "Kuat", "Aman"];
+    const lineCls = isCardCream
+      ? "w-full py-2.5 bg-transparent text-[#0A0A0D] border-b border-black/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-[#0A0A0D]/30"
+      : "w-full py-2.5 bg-transparent text-[#F4F0E8] border-b border-white/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-white/30";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KETIK @USERNAME → LIHAT PASS BERUBAH LIVE!</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="rg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
+    stageHtml = `<div class="min-h-[500px] ${getStageClass()} flex items-center justify-center p-5 sm:p-10">
+      <div class="w-full max-w-[720px] rounded-[24px] overflow-hidden grid grid-cols-1 md:grid-cols-12 ${isCardCream?"paper-grain":"carbon-plate"} ${playIn?"auth-card-in":""}">
+        <div class="relative md:col-span-5 p-6 flex flex-col justify-between overflow-hidden transition-colors duration-300 min-h-[220px]" style="background:${cur.bg};color:${cur.fg}">
+          <div class="absolute inset-0 pointer-events-none opacity-45 ${cur.key==="dark"?"ht-light":"halftone-dark"}"></div>
+          <div class="relative z-10 flex items-center justify-between mono text-[10px] font-black tracking-[0.14em]"><span>MEMBER PASS</span><span>#2026</span></div>
+          <div class="relative z-10 my-5 flex flex-col items-start gap-3">
+            <div class="${st.regHop>0?"auth-hop":"anim-breath"}">${mascotSVG({ body:cur.body, eyes:cur.eye, size:68, expr:(st.regDone||score===4)?"wink":"normal" })}</div>
+            <div>
+              <div id="rg-pass-user" class="text-[22px] font-black tracking-[-0.04em] leading-none truncate max-w-[210px]">@${escapeHtml(st.regUser.trim() || "reader")}</div>
+              <div id="rg-pass-email" class="text-[11px] font-bold opacity-60 mt-1 truncate max-w-[210px]">${escapeHtml(st.regEmail.trim() || "kamu@dexkomik.web.id")}</div>
+            </div>
           </div>
+          <div class="relative z-10 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">${choices.map(c => `<button type="button" data-rg-av="${c.key}" aria-label="${c.key}" class="w-4 h-4 rounded-full cursor-pointer da-press" style="background:${c.bg};border:${st.regAvatar===c.key?`2px solid ${cur.fg}`:"1px solid rgba(128,128,128,0.45)"};transform:${st.regAvatar===c.key?"scale(1.22)":"scale(1)"}"></button>`).join("")}</div>
+              <span id="rg-score-lbl" class="mono text-[9.5px] font-black tracking-[0.08em] opacity-70">${labels[score]}</span>
+            </div>
+            <div id="rg-bars" class="grid grid-cols-4 gap-1 h-1.5">${[1,2,3,4].map(n => `<span class="rounded-full transition-colors duration-200" style="background:${score>=n?cur.fg:(cur.key==="dark"?"rgba(244,240,232,0.18)":"rgba(10,10,13,0.16)")}"></span>`).join("")}</div>
+          </div>
+          ${st.regDone ? `<div class="absolute right-4 top-12 px-3 py-1 border-2 border-current mono text-[10px] font-black tracking-[0.14em] anim-stamp">ACTIVE</div>` : ""}
         </div>
-        <form id="rg-form" class="relative rounded-[32px] p-7 overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}">
-          <div class="flex items-center justify-between gap-2 ${playIn?"auth-enter":""}" style="--d:40ms">
-            <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.regDone?"Akun siap!":"Buat akun"}</h2>
-            ${!st.regDone ? `<div class="flex items-center gap-1.5">${choices.map(c => `<button type="button" data-rg-av="${c.key}" aria-label="${c.key}" class="w-5 h-5 rounded-full cursor-pointer tactile" style="background:${c.hex};border:${st.regAvatar===c.key?"2px solid #FF3B3B":"1px solid rgba(128,128,136,0.4)"};transform:${st.regAvatar===c.key?"scale(1.22)":"scale(1)"}"></button>`).join("")}</div>` : ""}
+        <form id="rg-form" class="md:col-span-7 p-7 sm:p-8 flex flex-col justify-between gap-4">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="text-[26px] font-black tracking-[-0.04em] leading-none">${st.regDone?"Siap baca":"Daftar"}</h2>
+            ${!st.regDone ? `<button type="button" id="rg-go-login" class="text-[12px] font-bold hover:text-[#FF3B3B] cursor-pointer ${muted}">Masuk →</button>` : ""}
           </div>
-          ${st.regDone ? `<div class="relative mt-5 flex flex-col items-center text-center gap-3 py-3 anim-orb-pop">
-            ${authConfettiHtml()}
-            <div class="px-4 py-1.5 rounded-full bg-[#0A0A0D] text-[#FFD63B] mono text-xs font-black anim-stamp">@${escapeHtml(st.regUser || "reader")}</div>
-            <p class="text-[13px] font-medium ${muted}">Selamat datang di DexKomik.</p>
-            <button type="button" id="rg-again" class="mt-1 px-5 py-2 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Ulang demo</button>
-          </div>` : `<div class="mt-4 space-y-3">
-            <button type="button" id="rg-google-btn" class="group w-full h-[44px] rounded-full px-4 flex items-center justify-center gap-2.5 text-[13px] font-black cursor-pointer tactile auth-btn-sweep ${playIn?"auth-enter":""} ${isCardCream?"bg-white text-[#0A0A0D] border border-black/15 hover:border-[#0A0A0D]":"bg-[#F4F0E8] text-[#0A0A0D] hover:bg-[#FFD63B]"}" style="--d:90ms">
-              ${googleSvg(17)}<span>Daftar dengan Google</span>
-            </button>
-            <div class="flex items-center gap-3 py-0.5 ${playIn?"auth-enter":""}" style="--d:120ms">
-              <span class="h-px flex-1 ${isCardCream?"bg-black/10":"bg-white/10"}"></span>
-              <span class="text-[10.5px] font-bold tracking-[0.04em] ${muted}">atau isi data</span>
-              <span class="h-px flex-1 ${isCardCream?"bg-black/10":"bg-white/10"}"></span>
+          ${st.regDone ? `<div class="my-auto py-6 space-y-4 anim-orb-pop">
+            <p class="text-[14px] font-medium leading-relaxed ${muted}">Member pass <strong>@${escapeHtml(st.regUser || "reader")}</strong> aktif. Mulai simpan bookmark sekarang.</p>
+            <button type="button" id="rg-again" class="text-xs font-black underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B]">Ulang demo</button>
+          </div>` : `<div class="space-y-4">
+            <div class="space-y-3">
+              <div class="da-line-wrap"><input id="rg-user" type="text" value="${escapeHtml(st.regUser)}" placeholder="@username" class="${lineCls}" /><span class="da-line-bar bg-[#FF3B3B]"></span></div>
+              <div class="da-line-wrap"><input id="rg-email" type="email" value="${escapeHtml(st.regEmail)}" placeholder="email@kamu.id" class="${lineCls}" /><span class="da-line-bar bg-[#FF3B3B]"></span></div>
+              <div class="da-line-wrap"><input id="rg-pwd" type="password" value="${escapeHtml(st.regPwd)}" placeholder="Password (min. 6 karakter)" class="${lineCls}" /><span class="da-line-bar bg-[#FF3B3B]"></span></div>
             </div>
-            <div class="space-y-2.5 ${playIn?"auth-enter":""}" style="--d:150ms">
-              <div class="auth-field-wrap"><input id="rg-user" type="text" value="${escapeHtml(st.regUser)}" placeholder="@username" class="${fieldCls}" /><span class="auth-beam" style="background:${beamColor}"></span></div>
-              <div class="auth-field-wrap"><input id="rg-email" type="email" value="${escapeHtml(st.regEmail)}" placeholder="email@kamu.id" class="${fieldCls}" /><span class="auth-beam" style="background:${beamColor}"></span></div>
-              <div class="auth-field-wrap"><input id="rg-pwd" type="password" value="${escapeHtml(st.regPwd)}" placeholder="Buat password (min. 6 karakter)" class="${fieldCls}" /><span class="auth-beam" style="background:${score===4?"#FFD63B":"#FF3B3B"}"></span></div>
-              <div class="pt-0.5 flex items-center gap-2">
-                <div id="rg-bars" class="flex-1 grid grid-cols-4 gap-1.5 h-1.5">
-                  ${[1,2,3,4].map(n => `<span class="rounded-full transition-colors duration-200 ${score>=n?"auth-seg-pop":""}" style="background:${score>=n?colors[score]:(isCardCream?"rgba(10,10,13,0.12)":"rgba(244,240,232,0.14)")};animation-delay:${(n-1)*45}ms"></span>`).join("")}
-                </div>
-                <span class="relative h-4 w-16 overflow-hidden text-right"><span id="rg-score-lbl" class="block mono text-[10px] font-bold ${muted}">${labels[score] || "—"}</span></span>
-              </div>
+            ${turnstileHtml("rg-ts-btn", st.rgTs, isCardCream, st.rgTsWarn)}
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" class="flex-1 h-[44px] rounded-full text-[13px] font-black cursor-pointer da-press ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">Buat Akun →</button>
+              <button type="button" id="rg-google-btn" class="h-[44px] px-4 rounded-full flex items-center gap-2 text-[12px] font-black cursor-pointer da-press ${isCardCream?"bg-black/5 hover:bg-black/10 text-[#0A0A0D]":"bg-white/10 hover:bg-white/20 text-[#F4F0E8]"}">${googleSvg(15)}<span>Google</span></button>
             </div>
-            <div class="${playIn?"auth-enter":""}" style="--d:200ms">${turnstileHtml("rg-ts-btn", st.rgTs, isCardCream, st.rgTsWarn)}</div>
-            <button type="submit" class="group w-full h-[46px] rounded-full text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep flex items-center justify-center gap-2 ${playIn?"auth-enter":""} ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-95"}" style="--d:240ms">
-              <span>Buat akun</span><span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </button>
-            <div class="pt-0.5 text-center"><button type="button" id="rg-go-login" class="text-[11.5px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Sudah punya akun? Masuk</button></div>
           </div>`}
         </form>
       </div>
     </div>`;
   } else if (id === "reset") {
     const playIn = authPlayEnter; authPlayEnter = false;
-    meta = { num: "46", group: "AUTH & FORMS", title: "DexResetPassword", desc: "Alur reset password dilengkapi Turnstile anti-spam, badge maskot ring berputar, pesawat kertas meluncur saat submit, & countdown ring melingkar." };
+    meta = { num: "46", group: "AUTH & FORMS", title: "DexResetPassword", desc: "Postal Recovery Slip: header kuning halftone tegas dengan maskot ngintip + typography RESET., underline input terbuka, Turnstile strip, & konfirmasi countdown ring." };
     const isCardCream = stageBg !== "cream";
-    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
     const R = 8, C = 2 * Math.PI * R, cdOff = C * (1 - st.resetCd / 60);
-    const fieldCls = isCardCream
-      ? "w-full px-4 py-2.5 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
-      : "w-full px-4 py-2.5 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    const lineCls = isCardCream
+      ? "w-full py-2.5 bg-transparent text-[#0A0A0D] border-b border-black/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-[#0A0A0D]/30"
+      : "w-full py-2.5 bg-transparent text-[#F4F0E8] border-b border-white/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-white/30";
     controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[11px] text-dim">STEP: <span class="text-[#FF3B3B] font-black uppercase">${st.resetSending?"SENDING":st.resetStep}</span></span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button data-rs-step="form" class="ctrl-btn tactile ${st.resetStep==="form"?"on":""}">Form</button><button data-rs-step="sent" class="ctrl-btn tactile ${st.resetStep==="sent"?"on":""}">Sent</button></div></div>`;
-    stageHtml = `<div class="min-h-[450px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div data-auth-tilt="1" class="w-full max-w-[390px] rounded-[32px] p-7 ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
-        ${st.resetStep === "form" ? `<form id="rs-form" class="anim-slide-up space-y-3.5">
-          <div class="relative w-14 h-14 flex items-center justify-center">
-            <svg viewBox="0 0 56 56" width="56" height="56" class="absolute inset-0 auth-spin-slow">
-              <circle cx="28" cy="28" r="25" fill="none" stroke="#FF3B3B" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
-            </svg>
-            <div class="w-11 h-11 rounded-full bg-[#FFD63B] grid place-items-center anim-breath">
-              ${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:24, expr:st.resetSending?"wink":"normal" })}
+    stageHtml = `<div class="min-h-[420px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-[400px] rounded-[24px] overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
+        <div class="relative h-[86px] px-6 bg-[#FFD63B] text-[#0A0A0D] flex items-end justify-between overflow-hidden">
+          <div class="absolute inset-0 halftone-dark opacity-40 pointer-events-none"></div>
+          <div class="relative z-10 pb-3.5">
+            <div class="mono text-[9.5px] font-black tracking-[0.14em] opacity-65">RECOVERY SLIP</div>
+            <div class="text-[28px] font-black tracking-[-0.05em] leading-none">${st.resetStep==="sent"?"SENT.":"RESET."}</div>
+          </div>
+          <div class="relative z-10 -mb-2.5">${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:62, expr:st.resetStep==="sent"?"wink":(st.resetSending?"sleepy":"normal") })}</div>
+        </div>
+        <div class="p-6 sm:p-7">
+          ${st.resetStep === "form" ? `<form id="rs-form" class="space-y-5">
+            <div class="da-line-wrap">
+              <label class="block text-[10.5px] font-bold uppercase tracking-[0.08em] ${muted}">Email akun</label>
+              <input id="rs-email" type="email" value="${escapeHtml(st.resetEmail)}" placeholder="kamu@dexkomik.web.id" class="${lineCls}" />
+              <span class="da-line-bar bg-[#FF3B3B]"></span>
             </div>
-          </div>
-          <div>
-            <h2 class="text-[22px] font-black tracking-[-0.03em] leading-tight">Reset password</h2>
-            <p class="mt-1.5 text-[12.5px] leading-relaxed ${muted}">Masukkan email akunmu, kami kirim tautan pemulihan dalam beberapa detik.</p>
-          </div>
-          <div class="auth-field-wrap">
-            <input id="rs-email" type="email" value="${escapeHtml(st.resetEmail)}" placeholder="kamu@dexkomik.web.id" class="${fieldCls}" />
-            <span class="auth-beam bg-[#FF3B3B]"></span>
-          </div>
-          ${turnstileHtml("rs-ts-btn", st.rsTs, isCardCream, st.rsTsWarn)}
-          <button type="submit" class="w-full h-[46px] rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep hover:opacity-95 flex items-center justify-center gap-2">
-            <span>${st.resetSending?"Mengirim...":"Kirim tautan"}</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" class="${st.resetSending?"auth-plane-fly":""}"><path d="M21 3L3 10.5l7.5 3L13.5 21 21 3z" stroke="#F4F0E8" stroke-width="2.2" stroke-linejoin="round"/></svg>
-          </button>
-        </form>` : `<div class="text-center py-2 anim-orb-pop">
-          <div class="relative mx-auto w-16 h-16 rounded-full bg-[#0A0A0D] grid place-items-center mb-4">
-            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
-            <span class="absolute inset-0 rounded-full border-2 border-[#FF3B3B] auth-ring" style="animation-delay:140ms"></span>
-            ${authCheckSvg("#FFD63B", 28)}
-          </div>
-          <h2 class="text-[22px] font-black tracking-[-0.03em]">Cek inbox kamu</h2>
-          <div class="mt-2 inline-block px-3.5 py-1 rounded-full mono text-[11px] font-bold ${isCardCream?"bg-black/10":"bg-white/10"}">${escapeHtml(st.resetEmail || "kamu@dexkomik.web.id")}</div>
-          <div class="mt-5 flex items-center justify-center gap-4 text-xs font-bold">
-            <button id="rs-resend" ${st.resetCd>0?"disabled":""} class="inline-flex items-center gap-1.5 underline underline-offset-4 cursor-pointer disabled:opacity-65 hover:text-[#FF3B3B]">
-              ${st.resetCd>0 ? `<svg viewBox="0 0 20 20" width="18" height="18" class="-rotate-90"><circle cx="10" cy="10" r="${R}" fill="none" stroke="rgba(128,128,136,0.25)" stroke-width="2.5"/><circle id="rs-cd-arc" cx="10" cy="10" r="${R}" fill="none" stroke="#FF3B3B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${cdOff.toFixed(1)}" style="transition:stroke-dashoffset 0.9s linear"/></svg>` : ""}
-              <span id="rs-cd-txt" class="tabular-nums">${st.resetCd>0?`Kirim ulang (${st.resetCd}d)`:"Kirim ulang"}</span>
+            ${turnstileHtml("rs-ts-btn", st.rsTs, isCardCream, st.rsTsWarn)}
+            <button type="submit" class="w-full h-[46px] rounded-full text-[13.5px] font-black cursor-pointer da-press flex items-center justify-center gap-2 ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">
+              <span>${st.resetSending?"Mengirim...":"Kirim tautan"}</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" class="${st.resetSending?"auth-plane-fly":""}"><path d="M21 3L3 10.5l7.5 3L13.5 21 21 3z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
             </button>
-            <button id="rs-back" class="cursor-pointer hover:text-[#FF3B3B] ${muted}">Ubah email</button>
-          </div>
-        </div>`}
+          </form>` : `<div class="py-2 space-y-4 anim-orb-pop">
+            <p class="text-[13.5px] font-medium leading-relaxed ${muted}">Tautan pemulihan sudah dikirim ke <strong class="${isCardCream?"text-[#0A0A0D]":"text-[#F4F0E8]"}">${escapeHtml(st.resetEmail || "kamu@dexkomik.web.id")}</strong>.</p>
+            <div class="flex items-center justify-between pt-3 border-t ${isCardCream?"border-black/10":"border-white/10"} text-xs font-bold">
+              <button id="rs-resend" ${st.resetCd>0?"disabled":""} class="inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 hover:text-[#FF3B3B]">
+                ${st.resetCd>0 ? `<svg viewBox="0 0 20 20" width="16" height="16" class="-rotate-90"><circle cx="10" cy="10" r="${R}" fill="none" stroke="rgba(128,128,136,0.25)" stroke-width="2.5"/><circle id="rs-cd-arc" cx="10" cy="10" r="${R}" fill="none" stroke="#FF3B3B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${cdOff.toFixed(1)}" style="transition:stroke-dashoffset 0.9s linear"/></svg>` : ""}
+                <span id="rs-cd-txt" class="tabular-nums">${st.resetCd>0?`Ulang (${st.resetCd}d)`:"Kirim ulang"}</span>
+              </button>
+              <button id="rs-back" class="cursor-pointer hover:text-[#FF3B3B] ${muted}">Ganti email</button>
+            </div>
+          </div>`}
+        </div>
       </div>
     </div>`;
   } else if (id === "otp") {
     const playIn = authPlayEnter; authPlayEnter = false;
-    meta = { num: "47", group: "AUTH & FORMS", title: "DexOtpVerify", desc: "6 slot OTP dengan animasi 3D flip per digit, caret berkedip, domino shake error (000000), & gelombang flip emas + confetti burst saat terverifikasi!" };
+    meta = { num: "47", group: "AUTH & FORMS", title: "DexOtpVerify", desc: "Punch-Card Code Strip: header solid dengan tracker 6-titik, keycap slot tebal yang membal saat diisi, error merah & gelombang flip emas saat valid!" };
     const isCardCream = stageBg !== "cream";
-    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
     const os = st.otpStatus;
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KLIK DEMO VALID UNTUK LIHAT WAVE EMAS!</span><div class="flex gap-1.5"><button id="otp-fill-ok" class="ctrl-btn tactile">Demo Valid</button><button id="otp-fill-err" class="ctrl-btn tactile">Demo Error</button><button id="otp-clear-ctrl" class="ctrl-btn tactile">Kosongkan</button></div></div>`;
-    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div id="otp-card" data-auth-tilt="1" class="relative w-full max-w-[390px] rounded-[32px] p-7 text-center overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"} ${os==="error"?"anim-shake":""}">
-        ${os === "ok" ? authConfettiHtml() : ""}
-        <div id="otp-mascot" class="mx-auto mb-3 inline-flex ${os==="ok"?"auth-hop":"anim-breath"}">
-          ${mascotSVG({ body:os==="ok"?"#FFD63B":os==="error"?"#FF3B3B":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:os==="ok"?"#0A0A0D":os==="error"?"#F4F0E8":(isCardCream?"#F4F0E8":"#0A0A0D"), size:48, expr:os==="ok"?"wink":os==="error"?"confused":"normal" })}
+    const filled = st.otpDigits.filter(Boolean).length;
+    const bandBg = os === "ok" ? "#FFD63B" : os === "error" ? "#FF3B3B" : "#0A0A0D";
+    const bandFg = os === "ok" ? "#0A0A0D" : "#F4F0E8";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">000000 = ERROR • ANGKA LAIN = VALID</span><div class="flex gap-1.5"><button id="otp-fill-ok" class="ctrl-btn tactile">Demo Valid</button><button id="otp-fill-err" class="ctrl-btn tactile">Demo Error</button><button id="otp-clear-ctrl" class="ctrl-btn tactile">Kosongkan</button></div></div>`;
+    stageHtml = `<div class="min-h-[340px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-[420px] rounded-[24px] overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain ring-1 ring-white/15":"carbon-plate"} ${os==="error"?"anim-shake":""}">
+        <div class="px-6 py-4 flex items-center justify-between transition-colors duration-300" style="background:${bandBg};color:${bandFg}">
+          <div>
+            <div class="mono text-[9.5px] font-black tracking-[0.14em] opacity-65">${os==="ok"?"VERIFIED":os==="error"?"INVALID":`CODE ${filled}/6`}</div>
+            <div class="text-[20px] font-black tracking-[-0.04em] leading-tight">${os==="ok"?"Berhasil":os==="error"?"Coba lagi":"Kode 6 Digit"}</div>
+          </div>
+          <div class="flex items-center gap-1.5">${st.otpDigits.map(d => `<span class="w-2.5 h-2.5 rounded-full transition-all duration-200" style="background:${d?(os==="ok"?"#0A0A0D":"#FFD63B"):"rgba(255,255,255,0.22)"};transform:${d?"scale(1.18)":"scale(1)"}"></span>`).join("")}</div>
         </div>
-        <h2 id="otp-title" class="text-[22px] font-black tracking-[-0.03em]">${os==="ok"?"Terverifikasi":"Kode verifikasi"}</h2>
-        <p id="otp-desc" class="mt-1 text-[12.5px] ${muted}">${os==="ok"?"Email kamu sudah aman.":os==="error"?"Kode salah — coba angka lain.":"Masukkan 6 digit dari email."}</p>
-        <div class="mt-5 grid grid-cols-6 gap-2">
-          ${st.otpDigits.map((d, i) => {
-            const cls = os === "ok"
-              ? "bg-[#FFD63B] text-[#0A0A0D] auth-wave-gold"
-              : os === "error"
-                ? "border-2 border-[#FF3B3B] bg-white/85 text-[#FF3B3B] auth-domino-shake"
-                : d
-                  ? (isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8] auth-slot-flip" : "bg-[#FF3B3B] text-[#F4F0E8] auth-slot-flip")
-                  : (isCardCream ? "bg-white/80 border border-black/15 focus:border-[#FF3B3B]" : "bg-[#191922] border border-white/15 focus:border-[#FF3B3B]");
-            return `<div class="relative">
-              <input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(d)}" style="--d:${i*55}ms" class="w-full h-12 rounded-[16px] text-center text-lg font-black tabular-nums focus:outline-none transition-all ${cls}" />
-              ${os==="idle" && st.otpActive===i && !d ? `<span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-5 rounded-full bg-[#FF3B3B] auth-caret"></span>` : ""}
-            </div>`;
-          }).join("")}
+        <div class="p-6">
+          <div class="grid grid-cols-6 gap-2">
+            ${st.otpDigits.map((d, i) => {
+              const cls = os === "ok"
+                ? "bg-[#0A0A0D] text-[#FFD63B] auth-wave-gold"
+                : os === "error"
+                  ? "bg-[#FF3B3B]/15 text-[#FF3B3B] border-b-4 border-[#FF3B3B]"
+                  : d
+                    ? (isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8] da-key-pop" : "bg-[#FFD63B] text-[#0A0A0D] da-key-pop")
+                    : (isCardCream ? "bg-black/5 border-b-4 border-black/15 focus:border-[#FF3B3B]" : "bg-white/10 border-b-4 border-white/15 focus:border-[#FFD63B]");
+              return `<div class="relative">
+                <input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(d)}" style="--d:${i*55}ms" class="w-full h-14 rounded-[12px] text-center mono text-xl font-black tabular-nums focus:outline-none transition-all ${cls}" />
+                ${os==="idle" && st.otpActive===i && !d ? `<span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-5 bg-[#FF3B3B] auth-caret"></span>` : ""}
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="mt-5 flex items-center justify-between text-[11px] font-bold">
+            <span class="${muted}">Cek inbox email kamu</span>
+            <button type="button" id="otp-reset" class="underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B]">Reset</button>
+          </div>
         </div>
-        <button type="button" id="otp-reset" class="mt-5 text-[11.5px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Reset kode</button>
       </div>
     </div>`;
   } else if (id === "newpwd") {
     const playIn = authPlayEnter; authPlayEnter = false;
-    meta = { num: "48", group: "AUTH & FORMS", title: "DexNewPassword", desc: "Progress strip kinetik, checklist pill dengan SVG draw checkmark, plus sweep sheen otomatis pada tombol Simpan saat 3/3 syarat terpenuhi!" };
+    meta = { num: "48", group: "AUTH & FORMS", title: "DexNewPassword", desc: "Minimal 3-Block Security Sheet: bar status 8+ CHAR · NUMBER · MATCH di tepi atas yang otomatis berubah gelap/kuning emas + 2 underline input bersih." };
     const isCardCream = stageBg !== "cream";
-    const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const muted = isCardCream ? "text-[#0A0A0D]/50" : "text-white/50";
     const okLen = st.np1.length >= 8, okNum = /\d/.test(st.np1), okMatch = st.np1.length > 0 && st.np1 === st.np2;
-    const met = Number(okLen) + Number(okNum) + Number(okMatch);
-    const ready = met === 3;
-    const rules = [
-      { id: "len", label: "8+ karakter", ok: okLen },
-      { id: "num", label: "Ada angka", ok: okNum },
-      { id: "match", label: "Cocok", ok: okMatch },
-    ];
-    const fieldCls = isCardCream
-      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
-      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">SYARAT: <span class="text-[#FF3B3B] font-black">${met}/3</span></span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="np-fill-demo" class="ctrl-btn tactile">Isi Demo Valid</button></div></div>`;
-    stageHtml = `<div class="min-h-[395px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div data-auth-tilt="1" class="relative w-full max-w-[390px] rounded-[32px] p-7 overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
-        ${st.npDone ? `<div class="relative text-center py-3 anim-orb-pop">
-          ${authConfettiHtml()}
-          <div class="relative mx-auto w-16 h-16 rounded-full bg-[#FFD63B] grid place-items-center mb-3">
-            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
-            ${authCheckSvg("#0A0A0D", 28)}
-          </div>
-          <h2 class="text-[22px] font-black tracking-[-0.03em]">Password baru aktif</h2>
-          <p class="mt-1 text-[12.5px] ${muted}">Sekarang kamu bisa masuk dengan password baru.</p>
-          <button type="button" id="np-again" class="mt-5 px-6 py-2.5 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Selesai</button>
-        </div>` : `<form id="np-form">
-          <h2 class="text-[22px] font-black tracking-[-0.03em] ${playIn?"auth-enter":""}" style="--d:40ms">Password baru</h2>
-          <p class="mt-1 text-[12.5px] ${playIn?"auth-enter":""} ${muted}" style="--d:80ms">Pilih kombinasi yang mudah kamu ingat.</p>
-          <div class="mt-3.5 h-1.5 rounded-full overflow-hidden ${isCardCream?"bg-black/10":"bg-white/10"}">
-            <div id="np-strip" class="h-full rounded-full" style="width:${(met/3)*100}%;background:${ready?"#FFD63B":"#FF3B3B"};transition:width 0.34s var(--ease-pop), background-color 0.25s"></div>
-          </div>
-          <div class="mt-4 space-y-3 ${playIn?"auth-enter":""}" style="--d:130ms">
-            <div class="auth-field-wrap"><input id="np-1" type="password" value="${escapeHtml(st.np1)}" placeholder="Password baru" class="${fieldCls}" /><span class="auth-beam" style="background:${ready?"#FFD63B":"#FF3B3B"}"></span></div>
-            <div class="auth-field-wrap"><input id="np-2" type="password" value="${escapeHtml(st.np2)}" placeholder="Ulangi password" class="${fieldCls}" /><span class="auth-beam" style="background:${okMatch?"#FFD63B":"#FF3B3B"}"></span></div>
-          </div>
-          <div class="mt-3.5 flex flex-wrap gap-1.5">
-            ${rules.map(r => `<span id="np-rule-${r.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 ${r.ok?"anim-orb-pop":""}" style="background:${r.ok?"#0A0A0D":(isCardCream?"rgba(10,10,13,0.08)":"rgba(244,240,232,0.1)")};color:${r.ok?"#FFD63B":""};opacity:${r.ok?"1":"0.55"}">${r.ok?authCheckSvg("#FFD63B",12):"<span>·</span>"}<span>${r.label}</span></span>`).join("")}
-          </div>
-          <button type="submit" id="np-submit" ${!ready?"disabled":""} class="mt-5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep hover:opacity-95 disabled:opacity-40 flex items-center justify-center gap-2 ${ready?"auth-auto-sheen anim-orb-pop":""}">
-            <span>Simpan password</span>${ready?"<span>→</span>":""}
-          </button>
-        </form>`}
+    const ready = okLen && okNum && okMatch;
+    const blocks = [{ id:"len", code:"8+ CHAR", ok:okLen }, { id:"num", code:"NUMBER", ok:okNum }, { id:"match", code:"MATCH", ok:okMatch }];
+    const lineCls = isCardCream
+      ? "w-full py-2.5 bg-transparent text-[#0A0A0D] border-b border-black/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-[#0A0A0D]/30"
+      : "w-full py-2.5 bg-transparent text-[#F4F0E8] border-b border-white/20 text-[14.5px] font-bold tracking-[-0.01em] focus:outline-none placeholder:text-white/30";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">SYARAT: 3-BLOCK STATUS BAR</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="np-fill-demo" class="ctrl-btn tactile">Isi Demo Valid</button></div></div>`;
+    stageHtml = `<div class="min-h-[370px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-[400px] rounded-[24px] overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
+        <div class="grid grid-cols-3 h-9 mono text-[9.5px] font-black tracking-[0.12em]">
+          ${blocks.map((b, i) => `<div id="np-blk-${b.id}" class="flex items-center justify-center transition-colors duration-200 ${i<2?"border-r border-black/10":""}" style="background:${b.ok?(ready?"#FFD63B":"#0A0A0D"):(isCardCream?"rgba(10,10,13,0.06)":"rgba(255,255,255,0.06)")};color:${b.ok?(ready?"#0A0A0D":"#FFD63B"):(isCardCream?"rgba(10,10,13,0.4)":"rgba(255,255,255,0.35)")}">${b.ok?"✓ ":""}${b.code}</div>`).join("")}
+        </div>
+        <div class="p-6 sm:p-7">
+          ${st.npDone ? `<div class="py-4 space-y-4 anim-orb-pop">
+            <h2 class="text-[24px] font-black tracking-[-0.04em] leading-none">Diperbarui</h2>
+            <p class="text-[13.5px] font-medium ${muted}">Password baru aktif — silakan masuk kembali.</p>
+            <button type="button" id="np-again" class="text-xs font-black underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B]">Selesai</button>
+          </div>` : `<form id="np-form" class="space-y-5">
+            <h2 class="text-[24px] font-black tracking-[-0.04em] leading-none">Password baru</h2>
+            <div class="space-y-4">
+              <div class="da-line-wrap"><input id="np-1" type="password" value="${escapeHtml(st.np1)}" placeholder="Password baru" class="${lineCls}" /><span class="da-line-bar" style="background:${ready?"#FFD63B":"#FF3B3B"}"></span></div>
+              <div class="da-line-wrap"><input id="np-2" type="password" value="${escapeHtml(st.np2)}" placeholder="Ulangi password" class="${lineCls}" /><span class="da-line-bar" style="background:${okMatch?"#FFD63B":"#FF3B3B"}"></span></div>
+            </div>
+            <button type="submit" id="np-submit" ${!ready?"disabled":""} class="w-full h-[46px] rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer da-press disabled:opacity-40">Simpan →</button>
+          </form>`}
+        </div>
       </div>
     </div>`;
   } else if (id === "turnstile") {
-    meta = { num: "49", group: "AUTH & FORMS", title: "DexTurnstile", desc: "Wrapper & UI state shell bergaya Neo-Swiss untuk Cloudflare Turnstile. Pass widget asli lewat prop children, atau pakai state interaktifnya langsung (idle → verifying → verified / error)." };
+    meta = { num: "49", group: "AUTH & FORMS", title: "DexTurnstile", desc: "Strip keamanan hairline flush tanpa box-dalam-box. Tinggal drop widget asli Cloudflare Turnstile ke prop children, atau pakai state interaktifnya langsung." };
     const isCardCream = stageBg !== "cream";
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KLIK WIDGET ATAU PILIH STATE</span><div class="flex gap-1.5">${["idle","verifying","verified","error"].map(k => `<button data-ts-set="${k}" class="ctrl-btn tactile ${st.tsDemo===k?"on":""}">${k}</button>`).join("")}</div></div>`;
-    stageHtml = `<div class="min-h-[260px] ${getStageClass()} flex items-center justify-center p-8">
-      <div class="w-full max-w-[360px] rounded-[28px] p-5 ${isCardCream?"paper-grain":"carbon-plate"}">
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KLIK STRIP ATAU PILIH STATE</span><div class="flex gap-1.5">${["idle","verifying","verified","error"].map(k => `<button data-ts-set="${k}" class="ctrl-btn tactile ${st.tsDemo===k?"on":""}">${k}</button>`).join("")}</div></div>`;
+    stageHtml = `<div class="min-h-[240px] ${getStageClass()} flex items-center justify-center p-8">
+      <div class="w-full max-w-[380px] rounded-[20px] p-6 ${isCardCream?"paper-grain":"carbon-plate"}">
         ${turnstileHtml("ts-demo-btn", st.tsDemo, isCardCream, false)}
       </div>
     </div>`;
@@ -3984,26 +3966,14 @@ function wireEvents() {
     const isCardCream = stageBg !== "cream";
     const covering = st.loginFocus === "password" && !st.loginShow;
     const peeking = st.loginFocus === "password" && st.loginShow;
-    const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
-    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : covering ? "sleepy" : peeking ? "wink" : "normal";
-    shell.className = `relative -mb-3 ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"&&!st.loginErr?"anim-breath":"")}`;
-    shell.style.transform = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : covering ? "translateY(7px) rotate(4deg)" : peeking ? "translateY(-2px) rotate(-3deg)" : `translateX(${(eyeX * 0.65).toFixed(1)}px)`;
-    wrap.innerHTML = mascotSVG({
-      body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"),
-      eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"),
-      size: 64,
-      expr,
-      tilt: covering ? 10 : peeking ? -4 : 6,
-      eyeOffset: { x: eyeX, y: st.loginFocus === "email" ? 2 : 0 },
-    });
-    if (pawL) {
-      pawL.style.bottom = `${covering ? 31 : -18}px`;
-      pawL.style.transform = covering ? "rotate(-16deg)" : "rotate(0deg)";
-    }
-    if (pawR) {
-      pawR.style.bottom = `${covering ? 31 : (peeking ? 16 : -18)}px`;
-      pawR.style.transform = covering ? "rotate(16deg)" : (peeking ? "rotate(22deg)" : "rotate(0deg)");
-    }
+    const eyeX = st.loginFocus === "email" ? Math.min(7, 2 + st.loginEmail.length * 0.3) : (st.loginFocus === "password" ? 5 : 0);
+    const expr = st.loginStatus === "done" ? "wink" : (st.loginErr || st.lgTsWarn) ? "confused" : covering ? "sleepy" : peeking ? "wink" : "normal";
+    const posterBg = st.loginStatus === "done" ? "#FFD63B" : (isCardCream ? "#FF3B3B" : "#FFD63B");
+    shell.className = `relative ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"?"anim-breath":"")}`;
+    shell.style.transform = covering ? "translateY(14px) rotate(5deg)" : peeking ? "translateY(-2px) rotate(-3deg)" : "none";
+    wrap.innerHTML = mascotSVG({ body:"#0A0A0D", eyes:posterBg, size:84, expr, tilt:covering?8:(peeking?-4:6), eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?1:0 } });
+    if (pawL) { pawL.style.bottom = `${covering ? 36 : -22}px`; pawL.style.transform = covering ? "rotate(-16deg)" : "rotate(0deg)"; }
+    if (pawR) { pawR.style.bottom = `${covering ? 36 : (peeking ? 18 : -22)}px`; pawR.style.transform = covering ? "rotate(16deg)" : (peeking ? "rotate(22deg)" : "rotate(0deg)"); }
   };
   const lgEmail = document.getElementById("lg-email");
   const lgPwd = document.getElementById("lg-pwd");
@@ -4073,28 +4043,17 @@ function wireEvents() {
     if (p.length >= 8) sc++;
     if (/\d/.test(p)) sc++;
     if (/[A-Z]/.test(p) || /[^A-Za-z0-9]/.test(p)) sc++;
-    const isCardCream = stageBg !== "cream";
-    const labels = ["", "Lemah", "Lumayan", "Kuat", "Mantap!"];
-    const colors = ["", "#FF3B3B", "#FF7A3B", isCardCream ? "#0A0A0D" : "#F4F0E8", "#FFD63B"];
+    const labels = ["—", "Lemah", "Lumayan", "Kuat", "Aman"];
+    const isDarkPass = st.regAvatar === "dark";
+    const fg = isDarkPass ? "#F4F0E8" : "#0A0A0D";
     const bars = document.getElementById("rg-bars");
     if (bars) {
       Array.from(bars.children).forEach((el, idx) => {
-        const on = sc >= idx + 1;
-        el.style.background = on ? colors[sc] : (isCardCream ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.14)");
-        if (on && sc !== prevRegScore) {
-          el.classList.remove("auth-seg-pop");
-          void el.offsetWidth;
-          el.classList.add("auth-seg-pop");
-        }
+        el.style.background = sc >= idx + 1 ? fg : (isDarkPass ? "rgba(244,240,232,0.18)" : "rgba(10,10,13,0.16)");
       });
     }
     const lbl = document.getElementById("rg-score-lbl");
-    if (lbl && sc !== prevRegScore) {
-      lbl.textContent = labels[sc] || "—";
-      lbl.classList.remove("anim-roll-up");
-      void lbl.offsetWidth;
-      lbl.classList.add("anim-roll-up");
-    }
+    if (lbl) lbl.textContent = labels[sc];
     prevRegScore = sc;
   };
   c.querySelectorAll("[data-rg-av]").forEach(btn => btn.addEventListener("click", () => {
@@ -4102,8 +4061,8 @@ function wireEvents() {
     st.regHop++;
     renderAll();
   }));
-  document.getElementById("rg-user")?.addEventListener("input", (e) => { st.regUser = e.target.value; });
-  document.getElementById("rg-email")?.addEventListener("input", (e) => { st.regEmail = e.target.value; });
+  document.getElementById("rg-user")?.addEventListener("input", (e) => { st.regUser = e.target.value; const pu = document.getElementById("rg-pass-user"); if (pu) pu.textContent = `@${st.regUser.trim() || "reader"}`; });
+  document.getElementById("rg-email")?.addEventListener("input", (e) => { st.regEmail = e.target.value; const pe = document.getElementById("rg-pass-email"); if (pe) pe.textContent = st.regEmail.trim() || "kamu@dexkomik.web.id"; });
   document.getElementById("rg-pwd")?.addEventListener("input", (e) => { st.regPwd = e.target.value; syncRegStrength(); });
   document.getElementById("rg-google-btn")?.addEventListener("click", () => {
     st.regDone = true; renderAll();
@@ -4127,7 +4086,7 @@ function wireEvents() {
     renderAll();
   });
   document.getElementById("rg-again")?.addEventListener("click", () => { st.regDone = false; st.regPwd = ""; renderAll(); });
-  document.getElementById("rg-reset-demo")?.addEventListener("click", () => { st.regDone = false; st.regUser = ""; st.regEmail = ""; st.regPwd = ""; st.regAvatar = "crimson"; st.regHop = 0; st.rgTs = "idle"; st.rgTsWarn = false; renderAll(); });
+  document.getElementById("rg-reset-demo")?.addEventListener("click", () => { st.regDone = false; st.regUser = ""; st.regEmail = ""; st.regPwd = ""; st.regAvatar = "yellow"; st.regHop = 0; st.rgTs = "idle"; st.rgTsWarn = false; renderAll(); });
   document.getElementById("rg-go-login")?.addEventListener("click", () => { currentId = "login"; renderAll(); });
 
   // 46: DexResetPassword (paper-plane launch + live SVG countdown ring)
@@ -4222,48 +4181,22 @@ function wireEvents() {
     st.otpDigits = ["0","0","0","0","0","0"]; st.otpStatus = "error"; renderAll();
   });
 
-  // 48: DexNewPassword (live progress strip + SVG draw check pills + sheen CTA)
+  // 48: DexNewPassword (live 3-block status bar)
   const syncNewPwd = () => {
     const okLen = st.np1.length >= 8;
     const okNum = /\d/.test(st.np1);
     const okMatch = st.np1.length > 0 && st.np1 === st.np2;
-    const met = Number(okLen) + Number(okNum) + Number(okMatch);
-    const ready = met === 3;
+    const ready = okLen && okNum && okMatch;
     const isCardCream = stageBg !== "cream";
-    const strip = document.getElementById("np-strip");
-    if (strip) {
-      strip.style.width = `${(met / 3) * 100}%`;
-      strip.style.background = ready ? "#FFD63B" : "#FF3B3B";
-    }
-    const updateRule = (id, label, ok) => {
-      const el = document.getElementById(`np-rule-${id}`);
+    [["len","8+ CHAR",okLen],["num","NUMBER",okNum],["match","MATCH",okMatch]].forEach(([id, code, ok]) => {
+      const el = document.getElementById(`np-blk-${id}`);
       if (!el) return;
-      const wasOk = el.dataset.ok === "1";
-      el.dataset.ok = ok ? "1" : "0";
-      el.style.background = ok ? "#0A0A0D" : (isCardCream ? "rgba(10,10,13,0.08)" : "rgba(244,240,232,0.1)");
-      el.style.color = ok ? "#FFD63B" : "";
-      el.style.opacity = ok ? "1" : "0.55";
-      if (ok && !wasOk) {
-        el.innerHTML = `${authCheckSvg("#FFD63B", 12)}<span>${label}</span>`;
-        el.classList.remove("anim-orb-pop"); void el.offsetWidth; el.classList.add("anim-orb-pop");
-      } else if (!ok && wasOk) {
-        el.innerHTML = `<span>·</span><span>${label}</span>`;
-      }
-    };
-    updateRule("len", "8+ karakter", okLen);
-    updateRule("num", "Ada angka", okNum);
-    updateRule("match", "Cocok", okMatch);
+      el.style.background = ok ? (ready ? "#FFD63B" : "#0A0A0D") : (isCardCream ? "rgba(10,10,13,0.06)" : "rgba(255,255,255,0.06)");
+      el.style.color = ok ? (ready ? "#0A0A0D" : "#FFD63B") : (isCardCream ? "rgba(10,10,13,0.4)" : "rgba(255,255,255,0.35)");
+      el.textContent = `${ok ? "✓ " : ""}${code}`;
+    });
     const sub = document.getElementById("np-submit");
-    if (sub) {
-      const wasDisabled = sub.disabled;
-      sub.disabled = !ready;
-      sub.innerHTML = ready ? `<span>Simpan password</span><span>→</span>` : `<span>Simpan password</span>`;
-      if (ready && wasDisabled) {
-        sub.classList.add("auth-auto-sheen", "anim-orb-pop");
-      } else if (!ready) {
-        sub.classList.remove("auth-auto-sheen", "anim-orb-pop");
-      }
-    }
+    if (sub) sub.disabled = !ready;
   };
   document.getElementById("np-1")?.addEventListener("input", (e) => { st.np1 = e.target.value; syncNewPwd(); });
   document.getElementById("np-2")?.addEventListener("input", (e) => { st.np2 = e.target.value; syncNewPwd(); });

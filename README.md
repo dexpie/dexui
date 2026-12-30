@@ -1,6 +1,6 @@
-# DexUI v2.6
+# DexUI v3.0
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & redesigned auth forms dengan **Google OAuth + Cloudflare Turnstile** untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & editorial poster auth kit (**Google OAuth + Cloudflare Turnstile**) untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
@@ -19,7 +19,7 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded s
   - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
   - `DexCute.tsx` — `DexThemeToggle`, `DexLikeOrb`, `DexSearchPill`, `DexVolumePill`, `DexScrollPet` (cute rounded micro-interactions).
   - `DexReaderFlow.tsx` — `DexReadingPill`, `DexPageFlipper`, `DexGenrePills`, `DexTimerOrb`, `DexDownloadPill` (reader flow rounded UI).
-  - `DexAuth.tsx` — `DexTurnstile`, `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (Google OAuth hero, Turnstile slot shell, covering mascot paws, 3D tilt, morph CTA, paper-plane launch, domino OTP wave, confetti burst).
+  - `DexAuth.tsx` — `DexLoginCard` (split editorial poster `LOG/IN.`), `DexRegisterCard` (live Member Pass builder), `DexResetPassword` (postal recovery slip), `DexOtpVerify` (punch-card keycaps), `DexNewPassword` (3-block status bar), `DexTurnstile` (flush hairline security strip).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
