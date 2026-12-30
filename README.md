@@ -1,6 +1,6 @@
-# DexUI v2.4
+# DexUI v2.5
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & non-slop auth forms untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & choreographed kinetic auth forms untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
@@ -19,7 +19,7 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded s
   - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
   - `DexCute.tsx` — `DexThemeToggle`, `DexLikeOrb`, `DexSearchPill`, `DexVolumePill`, `DexScrollPet` (cute rounded micro-interactions).
   - `DexReaderFlow.tsx` — `DexReadingPill`, `DexPageFlipper`, `DexGenrePills`, `DexTimerOrb`, `DexDownloadPill` (reader flow rounded UI).
-  - `DexAuth.tsx` — `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (reactive mascot auth & form kit).
+  - `DexAuth.tsx` — `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (3D tilt, covering mascot paws, morphing CTA, paper-plane launch, domino OTP wave, confetti burst, & SVG draw checkmarks).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 

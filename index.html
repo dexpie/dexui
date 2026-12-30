@@ -331,8 +331,42 @@
   .anim-shake { animation: d-shake 0.38s cubic-bezier(.36,.07,.19,.97); }
   .anim-spin-fast { animation: d-spin-fast 0.75s linear infinite; }
 
+  @keyframes d-auth-card-in { from{opacity:0;transform:translateY(22px) scale(.95) rotate(-1deg)} to{opacity:1;transform:translateY(0) scale(1) rotate(0)} }
+  @keyframes d-auth-enter { from{opacity:0;transform:translateY(14px) scale(.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+  @keyframes d-auth-hop { 0%{transform:translateY(0) scale(1)} 35%{transform:translateY(-12px) scale(1.08) rotate(-5deg)} 68%{transform:translateY(2px) scale(.96) rotate(2deg)} 100%{transform:translateY(0) scale(1) rotate(0)} }
+  @keyframes d-auth-check-draw { from{stroke-dashoffset:34} to{stroke-dashoffset:0} }
+  @keyframes d-auth-slot-flip { 0%{transform:perspective(220px) rotateX(-68deg) scale(.82)} 60%{transform:perspective(220px) rotateX(10deg) scale(1.1)} 100%{transform:perspective(220px) rotateX(0) scale(1)} }
+  @keyframes d-auth-wave-gold { 0%{transform:translateY(0) scale(1)} 40%{transform:translateY(-9px) scale(1.14) rotate(-4deg)} 75%{transform:translateY(2px) scale(.98)} 100%{transform:translateY(0) scale(1) rotate(0)} }
+  @keyframes d-auth-domino-shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px) rotate(-4deg)} 50%{transform:translateX(6px) rotate(4deg)} 75%{transform:translateX(-3px)} }
+  @keyframes d-auth-plane-fly { 0%{transform:translate(0,0) scale(1) rotate(0);opacity:1} 30%{transform:translate(-6px,5px) scale(.95) rotate(-8deg);opacity:1} 100%{transform:translate(38px,-34px) scale(.45) rotate(12deg);opacity:0} }
+  @keyframes d-auth-confetti { 0%{transform:translate(0,0) scale(1) rotate(0);opacity:1} 55%{opacity:1} 100%{transform:translate(var(--cx),var(--cy)) scale(.35) rotate(var(--cr));opacity:0} }
+  @keyframes d-auth-sheen { 0%{transform:translateX(-140%) skewX(-22deg)} 100%{transform:translateX(260%) skewX(-22deg)} }
+  @keyframes d-auth-seg-pop { 0%{transform:scaleY(.35) scaleX(.7)} 60%{transform:scaleY(1.48) scaleX(1.04)} 100%{transform:scaleY(1) scaleX(1)} }
+  @keyframes d-auth-caret { 0%,45%{opacity:1} 55%,100%{opacity:0} }
+  @keyframes d-auth-ring { 0%{transform:scale(.82);opacity:.9} 100%{transform:scale(1.65);opacity:0} }
+  .auth-card-in { animation: d-auth-card-in .52s var(--ease-spring) both; }
+  .auth-enter { animation: d-auth-enter .46s var(--ease-spring) var(--d,0ms) both; }
+  .auth-hop { animation: d-auth-hop .52s var(--ease-pop); }
+  .auth-check-draw { stroke-dasharray:34; stroke-dashoffset:34; animation: d-auth-check-draw .44s var(--ease-spring) .08s forwards; }
+  .auth-slot-flip { animation: d-auth-slot-flip .34s var(--ease-pop) both; }
+  .auth-wave-gold { animation: d-auth-wave-gold .48s var(--ease-pop) var(--d,0ms) both; }
+  .auth-domino-shake { animation: d-auth-domino-shake .36s cubic-bezier(.36,.07,.19,.97) var(--d,0ms) both; }
+  .auth-plane-fly { animation: d-auth-plane-fly .56s var(--ease-spring) forwards; }
+  .auth-confetti { animation: d-auth-confetti .76s var(--ease-spring) forwards; }
+  .auth-seg-pop { animation: d-auth-seg-pop .32s var(--ease-pop) both; }
+  .auth-caret { animation: d-auth-caret .95s steps(1) infinite; }
+  .auth-ring { animation: d-auth-ring .68s var(--ease-spring) forwards; }
+  .auth-spin-slow { animation: d-spin-slow 11s linear infinite; }
+  .auth-btn-sweep { position:relative; overflow:hidden; }
+  .auth-btn-sweep::after { content:""; position:absolute; inset:0; width:42%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent); transform:translateX(-140%) skewX(-22deg); pointer-events:none; }
+  .auth-btn-sweep:hover::after, .auth-btn-sweep.auth-auto-sheen::after { animation: d-auth-sheen .78s var(--ease-spring); }
+  .auth-field-wrap { position:relative; transition:transform .22s var(--ease-spring); }
+  .auth-field-wrap:focus-within { transform:translateY(-1.5px); }
+  .auth-beam { position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:999px; transform:scaleX(0); transform-origin:center; transition:transform .28s var(--ease-spring); pointer-events:none; }
+  .auth-field-wrap:focus-within .auth-beam { transform:scaleX(1); }
+
   @media (prefers-reduced-motion: reduce) {
-    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop,.anim-bounce-down,.anim-shake,.anim-spin-fast {
+    .anim-hop,.anim-breath,.anim-blink,.anim-peek,.anim-ear,.anim-rock,.anim-lid,.anim-pop,.anim-look,.anim-peek-up,.anim-shadow,.anim-wheel,.anim-wave,.anim-mq-l,.anim-mq-r,.anim-stamp,.anim-wipe-in,.anim-roll-up,.anim-slide-up,.anim-modal-in,.anim-draw,.anim-ring-burst,.anim-poster-drift,.anim-dot-b,.anim-round-stamp,.anim-pulse-ring,.anim-eq,.anim-twinkle,.anim-dot-burst,.anim-orb-pop,.anim-bounce-down,.anim-shake,.anim-spin-fast,.auth-card-in,.auth-enter,.auth-hop,.auth-check-draw,.auth-slot-flip,.auth-wave-gold,.auth-domino-shake,.auth-plane-fly,.auth-confetti,.auth-seg-pop,.auth-caret,.auth-ring,.auth-spin-slow,.auth-btn-sweep::after {
       animation: none !important;
     }
   }
@@ -365,7 +399,7 @@
             </svg>
           </span>
           <span class="text-[17px] font-black tracking-tight">Dex<span class="text-[#FF3B3B]">UI</span></span>
-          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.4</span>
+          <span class="mono text-[10px] font-bold px-1.5 py-0.5 border hairline text-muted">v2.5</span>
         </button>
         <button id="theme-btn" class="ctrl-btn mono text-[11px]" title="Toggle Cream / Dark">CREAM</button>
       </div>
@@ -638,7 +672,28 @@ const st = {
   np1: "",
   np2: "",
   npDone: false,
+  resetSending: false,
+  regHop: 0,
+  authBurst: 0,
+  otpActive: -1,
 };
+
+function authCheckSvg(color = "#0A0A0D", size = 26) {
+  return `<svg viewBox="0 0 28 28" width="${size}" height="${size}" fill="none"><path d="M6 14.5 L11.5 20 L22 8.5" stroke="${color}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="auth-check-draw"/></svg>`;
+}
+function authConfettiHtml() {
+  const dots = [
+    ["-72px","-48px","-35deg","#FF3B3B",10,true],
+    ["74px","-44px","40deg","#FFD63B",9,false],
+    ["-52px","-76px","25deg","#FFD63B",8,false],
+    ["48px","-72px","-50deg","#0A0A0D",9,true],
+    ["-84px","-8px","60deg","#0A0A0D",8,false],
+    ["86px","-6px","-30deg","#FF3B3B",10,true],
+    ["-20px","-88px","15deg","#FF3B3B",8,false],
+    ["22px","-84px","-20deg","#FFD63B",9,true],
+  ];
+  return `<div class="pointer-events-none absolute inset-0 flex items-center justify-center z-20">${dots.map(([x,y,r,c,sz,rd], i) => `<span class="absolute auth-confetti" style="width:${sz}px;height:${sz}px;background:${c};border-radius:${rd?"9999px":"2px"};--cx:${x};--cy:${y};--cr:${r};animation-delay:${i*22}ms"></span>`).join("")}</div>`;
+}
 
 let flipInterval = null;
 let flipIdx = 0;
@@ -646,6 +701,7 @@ let splashTimers = [];
 let timerInterval = null;
 let dlInterval = null;
 let resetCdInterval = null;
+let authPlayEnter = true;
 
 function clearTimers() {
   if (flipInterval) { clearInterval(flipInterval); flipInterval = null; }
@@ -1184,6 +1240,7 @@ function renderSidebar() {
   nav.querySelectorAll("[data-nav]").forEach(btn => {
     btn.addEventListener("click", () => {
       currentId = btn.dataset.nav;
+      authPlayEnter = true;
       renderAll();
       window.scrollTo({ top: 0, behavior: "instant" });
     });
@@ -2670,59 +2727,73 @@ function renderComponent(id) {
       </button>
     </div>`;
   } else if (id === "login") {
-    meta = { num: "44", group: "AUTH & FORMS", title: "DexLoginCard", desc: "Sheet login rounded tanpa slop SaaS. Maskot ngintip di tepi atas melirik kursor email, memejamkan mata saat password diketik, dan wink saat tombol Lihat ditekan." };
+    const playIn = authPlayEnter; authPlayEnter = false;
+    meta = { num: "44", group: "AUTH & FORMS", title: "DexLoginCard", desc: "Maskot ngintip bernafas & melirik email, dua tangan mungil naik menutup mata saat password diketik, mengintip wink saat Lihat ditekan, CTA morph jadi spinner, plus 3D card tilt & confetti burst!" };
     const isCardCream = stageBg !== "cream";
     const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
     const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
-    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : st.loginFocus === "password" && !st.loginShow ? "sleepy" : st.loginFocus === "password" && st.loginShow ? "wink" : "normal";
-    const mcBg = st.loginStatus === "done" ? "#0A0A0D" : (isCardCream ? "#110909" : "#0A0A0D");
-    const mcEye = st.loginStatus === "done" ? "#FFD63B" : "#F4F0E8";
-    const boxTf = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : st.loginFocus === "password" && !st.loginShow ? "translateY(4px) rotate(4deg)" : `translateX(${(eyeX * 0.6).toFixed(1)}px)`;
+    const covering = st.loginFocus === "password" && !st.loginShow;
+    const peeking = st.loginFocus === "password" && st.loginShow;
+    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : covering ? "sleepy" : peeking ? "wink" : "normal";
+    const pawBg = st.loginStatus === "done" ? "#0A0A0D" : (isCardCream ? "#110909" : "#0A0A0D");
+    const pawBd = st.loginStatus === "done" ? "#FFD63B" : (isCardCream ? "#FF3B3B" : "#F4F0E8");
+    const boxTf = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : covering ? "translateY(7px) rotate(4deg)" : peeking ? "translateY(-2px) rotate(-3deg)" : `translateX(${(eyeX * 0.65).toFixed(1)}px)`;
     const fieldBase = isCardCream
       ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
       : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
     const fieldErr = isCardCream
-      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-[#0A0A0D]/40"
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/85 text-[#0A0A0D] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-[#0A0A0D]/40"
       : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border-2 border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none placeholder:text-white/30";
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">COBA: KETIK EMAIL → KLIK PASSWORD → TOGGLE LIHAT → SUBMIT</span><button id="lg-reset-demo" class="ctrl-btn tactile">Reset Demo</button></div>`;
-    stageHtml = `<div class="min-h-[470px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div id="lg-wrap" class="relative w-full max-w-[390px] pt-12 ${st.loginErr ? "anim-shake" : ""}">
-        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none">
-          <div id="lg-mascot" class="-mb-3" style="transform:${boxTf};transition:transform 0.28s var(--ease-pop)">
-            ${mascotSVG({ body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"), eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"), size:64, expr, tilt:st.loginFocus==="password" && !st.loginShow ? 10 : 6, eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?2:0 } })}
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">ARAHKAN KURSOR • KLIK PASSWORD → LIHAT TANGAN NAIK!</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay Motion</button><button id="lg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
+    stageHtml = `<div class="min-h-[490px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div id="lg-wrap" data-auth-tilt="1" class="relative w-full max-w-[390px] pt-12 ${st.loginErr ? "anim-shake" : (playIn ? "auth-card-in" : "")}">
+        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none z-10">
+          <div id="lg-mascot-shell" class="relative -mb-3 ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"&&!st.loginErr?"anim-breath":"")}" style="transform:${boxTf};transition:transform 0.3s var(--ease-pop)">
+            <div id="lg-mascot">${mascotSVG({ body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"), eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"), size:64, expr, tilt:covering?10:(peeking?-4:6), eyeOffset:{ x:eyeX, y:st.loginFocus==="email"?2:0 } })}</div>
+            <span id="lg-paw-l" class="absolute left-[14px] w-[14px] h-[16px] rounded-full border-2" style="background:${pawBg};border-color:${pawBd};bottom:${covering?31:-18}px;transform:${covering?"rotate(-16deg)":"rotate(0deg)"};transition:bottom 0.28s var(--ease-pop), transform 0.28s var(--ease-pop)"></span>
+            <span id="lg-paw-r" class="absolute right-[13px] w-[14px] h-[16px] rounded-full border-2" style="background:${pawBg};border-color:${pawBd};bottom:${covering?31:(peeking?16:-18)}px;transform:${covering?"rotate(16deg)":(peeking?"rotate(22deg)":"rotate(0deg)")};transition:bottom 0.28s var(--ease-pop) 0.04s, transform 0.28s var(--ease-pop)"></span>
           </div>
         </div>
-        <form id="lg-form" class="relative rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
-          <div class="flex items-baseline justify-between gap-2">
+        <form id="lg-form" class="relative rounded-[32px] p-7 overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}">
+          <div class="flex items-baseline justify-between gap-2 ${playIn?"auth-enter":""}" style="--d:40ms">
             <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.loginStatus==="done"?"Berhasil masuk":"Masuk"}</h2>
             ${st.loginStatus!=="done" ? `<button type="button" id="lg-go-reg" class="text-[12px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Daftar</button>` : ""}
           </div>
-          <p class="mt-1.5 text-[12.5px] font-medium ${muted}">${st.loginStatus==="done"?"Sesi aktif — lanjut baca chapter terakhir.":"Lanjutkan bookmark & riwayat baca DexKomik."}</p>
-          ${st.loginStatus === "done" ? `<div class="mt-6 flex flex-col items-center gap-4 py-3 anim-orb-pop">
-            <div class="relative w-14 h-14 rounded-full bg-[#FFD63B] text-[#0A0A0D] grid place-items-center text-2xl font-black">
-              <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] anim-pulse-ring"></span>✓
+          <p class="mt-1.5 text-[12.5px] font-medium ${playIn?"auth-enter":""} ${muted}" style="--d:80ms">${st.loginStatus==="done"?"Sesi aktif — lanjut baca chapter terakhir.":"Lanjutkan bookmark & riwayat baca DexKomik."}</p>
+          ${st.loginStatus === "done" ? `<div class="relative mt-6 flex flex-col items-center gap-4 py-3 anim-orb-pop">
+            ${authConfettiHtml()}
+            <div class="relative w-16 h-16 rounded-full bg-[#FFD63B] grid place-items-center">
+              <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
+              <span class="absolute inset-0 rounded-full border-2 border-[#FF3B3B] auth-ring" style="animation-delay:120ms"></span>
+              ${authCheckSvg("#0A0A0D", 28)}
             </div>
-            <button type="button" id="lg-again" class="px-5 py-2 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Ulang demo</button>
+            <button type="button" id="lg-again" class="px-5 py-2 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Ulang demo</button>
           </div>` : `<div class="mt-5 space-y-3.5">
-            <div>
+            <div class="${playIn?"auth-enter":""}" style="--d:120ms">
               <label class="block text-[11px] font-bold mb-1.5 ${muted}">Email atau username</label>
-              <input id="lg-email" type="text" value="${escapeHtml(st.loginEmail)}" placeholder="kamu@dexkomik.web.id" class="${st.loginErr && !st.loginEmail.trim() ? fieldErr : fieldBase}" />
+              <div class="auth-field-wrap">
+                <input id="lg-email" type="text" value="${escapeHtml(st.loginEmail)}" placeholder="kamu@dexkomik.web.id" class="${st.loginErr && !st.loginEmail.trim() ? fieldErr : fieldBase}" />
+                <span class="auth-beam bg-[#FF3B3B]"></span>
+              </div>
             </div>
-            <div>
+            <div class="${playIn?"auth-enter":""}" style="--d:170ms">
               <div class="flex items-center justify-between mb-1.5">
                 <label class="text-[11px] font-bold ${muted}">Password</label>
                 <button type="button" id="lg-go-reset" class="text-[11px] font-semibold cursor-pointer hover:text-[#FF3B3B] ${muted}">Lupa?</button>
               </div>
-              <div class="relative">
+              <div class="auth-field-wrap">
                 <input id="lg-pwd" type="${st.loginShow?"text":"password"}" value="${escapeHtml(st.loginPwd)}" placeholder="••••••••" class="${st.loginErr && !st.loginPwd.trim() ? fieldErr : fieldBase} pr-16" />
-                <button type="button" id="lg-show-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${isCardCream?"hover:bg-black/10 text-[#0A0A0D]/70":"hover:bg-white/10 text-white/70"}">${st.loginShow?"Tutup":"Lihat"}</button>
+                <span class="auth-beam bg-[#FF3B3B]"></span>
+                <button type="button" id="lg-show-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer tactile ${isCardCream?"hover:bg-black/10 text-[#0A0A0D]/70":"hover:bg-white/10 text-white/70"}">${st.loginShow?"Tutup":"Lihat"}</button>
               </div>
             </div>
             <div id="lg-err" class="text-[11.5px] font-bold text-[#FF3B3B] ${st.loginErr?"anim-slide-up":"hidden"}">${escapeHtml(st.loginErr)}</div>
-            <button type="submit" id="lg-submit" ${st.loginStatus==="loading"?"disabled":""} class="mt-1 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-70">
-              ${st.loginStatus==="loading" ? `<span class="w-4 h-4 rounded-full border-2 border-[#F4F0E8]/40 border-t-[#F4F0E8] anim-spin-fast"></span><span>Memeriksa...</span>` : `<span>Masuk</span>`}
-            </button>
-            <div class="pt-2 flex items-center gap-2">
+            <div class="flex justify-center pt-1 ${playIn?"auth-enter":""}" style="--d:220ms">
+              <button type="submit" id="lg-submit" ${st.loginStatus==="loading"?"disabled":""} class="group h-[46px] rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep flex items-center justify-center gap-2 hover:opacity-95" style="width:${st.loginStatus==="loading"?"48px":"100%"};transition:width 0.34s var(--ease-spring), transform 0.14s var(--ease-spring)">
+                ${st.loginStatus==="loading" ? `<span class="w-5 h-5 rounded-full border-2 border-[#F4F0E8]/40 border-t-[#F4F0E8] anim-spin-fast"></span>` : `<span>Masuk</span><span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>`}
+              </button>
+            </div>
+            <div class="pt-2 flex items-center gap-2 ${playIn?"auth-enter":""}" style="--d:270ms">
               <button type="button" class="flex-1 py-2.5 rounded-full text-[12px] font-bold cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#0A0A0D] hover:text-[#F4F0E8]":"bg-white/10 hover:bg-[#F4F0E8] hover:text-[#0A0A0D]"}">Google</button>
               <button type="button" class="flex-1 py-2.5 rounded-full text-[12px] font-bold cursor-pointer tactile ${isCardCream?"bg-black/5 hover:bg-[#5865F2] hover:text-white":"bg-white/10 hover:bg-[#5865F2] hover:text-white"}">Discord</button>
             </div>
@@ -2731,7 +2802,8 @@ function renderComponent(id) {
       </div>
     </div>`;
   } else if (id === "register") {
-    meta = { num: "45", group: "AUTH & FORMS", title: "DexRegisterCard", desc: "Form pendaftaran dengan pemilih warna maskot avatar starter & meter kekuatan password 4-segmen live." };
+    const playIn = authPlayEnter; authPlayEnter = false;
+    meta = { num: "45", group: "AUTH & FORMS", title: "DexRegisterCard", desc: "Pemilih colorway avatar dengan halo pulse + lompatan maskot, beam fokus berwarna dinamis, meter password bouncing & label odometer." };
     const isCardCream = stageBg !== "cream";
     const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
     const choices = [
@@ -2741,6 +2813,7 @@ function renderComponent(id) {
       { key: "dark",    hex: "#1E1E26", eye: "#F4F0E8" },
     ];
     const cur = choices.find(c => c.key === st.regAvatar) || choices[0];
+    const beamColor = cur.hex === "#F4F0E8" ? "#0A0A0D" : cur.hex;
     const getScore = (p) => { let sc=0; if(p.length>=6) sc++; if(p.length>=8) sc++; if(/\d/.test(p)) sc++; if(/[A-Z]/.test(p)||/[^A-Za-z0-9]/.test(p)) sc++; return sc; };
     const score = getScore(st.regPwd);
     const labels = ["", "Lemah", "Lumayan", "Kuat", "Mantap!"];
@@ -2748,113 +2821,142 @@ function renderComponent(id) {
     const fieldCls = isCardCream
       ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
       : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[10px] text-dim">PILIH WARNA AVATAR &amp; TES STRENGTH METER</span><button id="rg-reset-demo" class="ctrl-btn tactile">Reset Demo</button></div>`;
-    stageHtml = `<div class="min-h-[430px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div class="relative w-full max-w-[400px] pt-12">
-        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none">
-          <div id="rg-mascot" class="-mb-3 transition-transform duration-300" style="transform:${st.regDone?"translateY(-4px) scale(1.06)":"none"}">
-            ${mascotSVG({ body:cur.hex, eyes:cur.eye, size:64, expr:st.regDone?"wink":"normal" })}
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KLIK WARNA AVATAR → HALO &amp; HOP</span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay Motion</button><button id="rg-reset-demo" class="ctrl-btn tactile">Reset</button></div></div>`;
+    stageHtml = `<div class="min-h-[470px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div data-auth-tilt="1" class="relative w-full max-w-[400px] pt-12 ${playIn?"auth-card-in":""}">
+        <div class="absolute left-8 top-0 h-16 overflow-hidden flex items-end pointer-events-none z-10">
+          ${st.regHop > 0 ? `<span class="absolute bottom-1 left-1 w-14 h-14 rounded-full border-2 auth-ring" style="border-color:${cur.hex}"></span>` : ""}
+          <div id="rg-mascot" class="-mb-3 ${st.regHop>0?"auth-hop":"anim-breath"}" style="transform:${st.regDone?"translateY(-4px) scale(1.06)":"none"}">
+            ${mascotSVG({ body:cur.hex, eyes:cur.eye, size:64, expr:(st.regDone||score===4)?"wink":"normal" })}
           </div>
         </div>
-        <form id="rg-form" class="rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
-          <div class="flex items-baseline justify-between gap-2">
+        <form id="rg-form" class="relative rounded-[32px] p-7 overflow-hidden ${isCardCream?"paper-grain":"carbon-plate"}">
+          <div class="flex items-baseline justify-between gap-2 ${playIn?"auth-enter":""}" style="--d:40ms">
             <h2 class="text-[24px] font-black tracking-[-0.03em] leading-none">${st.regDone?"Akun siap!":"Buat akun"}</h2>
             ${!st.regDone ? `<button type="button" id="rg-go-login" class="text-[12px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Masuk</button>` : ""}
           </div>
-          ${st.regDone ? `<div class="mt-5 flex flex-col items-center text-center gap-3 py-3 anim-orb-pop">
-            <div class="px-3.5 py-1.5 rounded-full bg-[#0A0A0D] text-[#FFD63B] mono text-xs font-black">@${escapeHtml(st.regUser || "reader")}</div>
+          ${st.regDone ? `<div class="relative mt-5 flex flex-col items-center text-center gap-3 py-3 anim-orb-pop">
+            ${authConfettiHtml()}
+            <div class="px-4 py-1.5 rounded-full bg-[#0A0A0D] text-[#FFD63B] mono text-xs font-black anim-stamp">@${escapeHtml(st.regUser || "reader")}</div>
             <p class="text-[13px] font-medium ${muted}">Selamat datang di DexKomik.</p>
-            <button type="button" id="rg-again" class="mt-1 px-5 py-2 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Ulang demo</button>
+            <button type="button" id="rg-again" class="mt-1 px-5 py-2 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Ulang demo</button>
           </div>` : `<div class="mt-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-3 ${playIn?"auth-enter":""}" style="--d:90ms">
               <span class="text-[11px] font-bold ${muted}">Warna avatar</span>
               <div class="flex items-center gap-2">
-                ${choices.map(c => `<button type="button" data-rg-av="${c.key}" aria-label="${c.key}" class="w-6 h-6 rounded-full cursor-pointer transition-transform tactile" style="background:${c.hex};border:${st.regAvatar===c.key?"2.5px solid #FF3B3B":"1px solid rgba(128,128,136,0.4)"};transform:${st.regAvatar===c.key?"scale(1.2)":"scale(1)"}"></button>`).join("")}
+                ${choices.map(c => `<button type="button" data-rg-av="${c.key}" aria-label="${c.key}" class="w-6 h-6 rounded-full cursor-pointer tactile" style="background:${c.hex};border:${st.regAvatar===c.key?"2.5px solid #FF3B3B":"1px solid rgba(128,128,136,0.4)"};transform:${st.regAvatar===c.key?"scale(1.22)":"scale(1)"}"></button>`).join("")}
               </div>
             </div>
-            <div class="space-y-3">
-              <input id="rg-user" type="text" value="${escapeHtml(st.regUser)}" placeholder="@username" class="${fieldCls}" />
-              <input id="rg-email" type="email" value="${escapeHtml(st.regEmail)}" placeholder="email@kamu.id" class="${fieldCls}" />
+            <div class="space-y-3 ${playIn?"auth-enter":""}" style="--d:140ms">
+              <div class="auth-field-wrap"><input id="rg-user" type="text" value="${escapeHtml(st.regUser)}" placeholder="@username" class="${fieldCls}" /><span class="auth-beam" style="background:${beamColor}"></span></div>
+              <div class="auth-field-wrap"><input id="rg-email" type="email" value="${escapeHtml(st.regEmail)}" placeholder="email@kamu.id" class="${fieldCls}" /><span class="auth-beam" style="background:${beamColor}"></span></div>
             </div>
-            <div>
-              <input id="rg-pwd" type="password" value="${escapeHtml(st.regPwd)}" placeholder="Buat password (min. 6 karakter)" class="${fieldCls}" />
+            <div class="${playIn?"auth-enter":""}" style="--d:190ms">
+              <div class="auth-field-wrap"><input id="rg-pwd" type="password" value="${escapeHtml(st.regPwd)}" placeholder="Buat password (min. 6 karakter)" class="${fieldCls}" /><span class="auth-beam" style="background:${score===4?"#FFD63B":"#FF3B3B"}"></span></div>
               <div class="mt-2.5 flex items-center gap-2">
                 <div id="rg-bars" class="flex-1 grid grid-cols-4 gap-1.5 h-1.5">
-                  ${[1,2,3,4].map(n => `<span class="rounded-full transition-colors duration-200" style="background:${score>=n?colors[score]:(isCardCream?"rgba(10,10,13,0.12)":"rgba(244,240,232,0.14)")}"></span>`).join("")}
+                  ${[1,2,3,4].map(n => `<span class="rounded-full transition-colors duration-200 ${score>=n?"auth-seg-pop":""}" style="background:${score>=n?colors[score]:(isCardCream?"rgba(10,10,13,0.12)":"rgba(244,240,232,0.14)")};animation-delay:${(n-1)*45}ms"></span>`).join("")}
                 </div>
-                <span id="rg-score-lbl" class="mono text-[10px] font-bold w-16 text-right ${muted}">${labels[score] || "—"}</span>
+                <span class="relative h-4 w-16 overflow-hidden text-right"><span id="rg-score-lbl" class="block mono text-[10px] font-bold ${muted}">${labels[score] || "—"}</span></span>
               </div>
             </div>
-            <button type="submit" class="w-full py-3 rounded-full text-[13.5px] font-black cursor-pointer tactile ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-90"}">Buat akun</button>
+            <button type="submit" class="group w-full py-3 rounded-full text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep flex items-center justify-center gap-2 ${playIn?"auth-enter":""} ${isCardCream?"bg-[#0A0A0D] text-[#F4F0E8] hover:bg-[#FF3B3B]":"bg-[#FF3B3B] text-[#F4F0E8] hover:opacity-95"}" style="--d:240ms">
+              <span>Buat akun</span><span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </button>
           </div>`}
         </form>
       </div>
     </div>`;
   } else if (id === "reset") {
-    meta = { num: "46", group: "AUTH & FORMS", title: "DexResetPassword", desc: "Alur pemulihan password 2-langkah yang bertransformasi mulus dari form email ke kartu konfirmasi + countdown 60 detik." };
+    const playIn = authPlayEnter; authPlayEnter = false;
+    meta = { num: "46", group: "AUTH & FORMS", title: "DexResetPassword", desc: "Badge maskot dengan ring Swiss berputar, animasi pesawat kertas meluncur saat submit, SVG draw checkmark & countdown ring melingkar." };
     const isCardCream = stageBg !== "cream";
     const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
+    const R = 8, C = 2 * Math.PI * R, cdOff = C * (1 - st.resetCd / 60);
     const fieldCls = isCardCream
-      ? "mt-5 w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
-      : "mt-5 w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[11px] text-dim">STEP: <span class="text-[#FF3B3B] font-black uppercase">${st.resetStep}</span></span><div class="flex gap-1.5"><button data-rs-step="form" class="ctrl-btn tactile ${st.resetStep==="form"?"on":""}">Form</button><button data-rs-step="sent" class="ctrl-btn tactile ${st.resetStep==="sent"?"on":""}">Sent</button></div></div>`;
-    stageHtml = `<div class="min-h-[360px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div class="w-full max-w-[390px] rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
+      ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
+      : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[11px] text-dim">STEP: <span class="text-[#FF3B3B] font-black uppercase">${st.resetSending?"SENDING":st.resetStep}</span></span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button data-rs-step="form" class="ctrl-btn tactile ${st.resetStep==="form"?"on":""}">Form</button><button data-rs-step="sent" class="ctrl-btn tactile ${st.resetStep==="sent"?"on":""}">Sent</button></div></div>`;
+    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div data-auth-tilt="1" class="w-full max-w-[390px] rounded-[32px] p-7 ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
         ${st.resetStep === "form" ? `<form id="rs-form" class="anim-slide-up">
-          <div class="w-12 h-12 rounded-full bg-[#FFD63B] grid place-items-center mb-4">
-            ${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:26 })}
+          <div class="relative w-14 h-14 mb-4 flex items-center justify-center">
+            <svg viewBox="0 0 56 56" width="56" height="56" class="absolute inset-0 auth-spin-slow">
+              <circle cx="28" cy="28" r="25" fill="none" stroke="#FF3B3B" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+            </svg>
+            <div class="w-11 h-11 rounded-full bg-[#FFD63B] grid place-items-center anim-breath">
+              ${mascotSVG({ body:"#0A0A0D", eyes:"#FFD63B", size:24, expr:st.resetSending?"wink":"normal" })}
+            </div>
           </div>
-          <h2 class="text-[22px] font-black tracking-[-0.03em] leading-tight">Reset password</h2>
-          <p class="mt-1.5 text-[12.5px] leading-relaxed ${muted}">Masukkan email akunmu, kami kirim tautan pemulihan dalam beberapa detik.</p>
-          <input id="rs-email" type="email" value="${escapeHtml(st.resetEmail)}" placeholder="kamu@dexkomik.web.id" class="${fieldCls}" />
-          <button type="submit" class="mt-3.5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile hover:opacity-90">Kirim tautan</button>
+          <h2 class="text-[22px] font-black tracking-[-0.03em] leading-tight ${playIn?"auth-enter":""}" style="--d:60ms">Reset password</h2>
+          <p class="mt-1.5 text-[12.5px] leading-relaxed ${playIn?"auth-enter":""} ${muted}" style="--d:100ms">Masukkan email akunmu, kami kirim tautan pemulihan dalam beberapa detik.</p>
+          <div class="mt-5 auth-field-wrap ${playIn?"auth-enter":""}" style="--d:140ms">
+            <input id="rs-email" type="email" value="${escapeHtml(st.resetEmail)}" placeholder="kamu@dexkomik.web.id" class="${fieldCls}" />
+            <span class="auth-beam bg-[#FF3B3B]"></span>
+          </div>
+          <button type="submit" class="mt-3.5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep hover:opacity-95 flex items-center justify-center gap-2 ${playIn?"auth-enter":""}" style="--d:190ms">
+            <span>${st.resetSending?"Mengirim...":"Kirim tautan"}</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" class="${st.resetSending?"auth-plane-fly":""}"><path d="M21 3L3 10.5l7.5 3L13.5 21 21 3z" stroke="#F4F0E8" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </button>
         </form>` : `<div class="text-center py-2 anim-orb-pop">
-          <div class="relative mx-auto w-14 h-14 rounded-full bg-[#0A0A0D] text-[#FFD63B] grid place-items-center text-xl font-black mb-4">
-            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] anim-pulse-ring"></span>✓
+          <div class="relative mx-auto w-16 h-16 rounded-full bg-[#0A0A0D] grid place-items-center mb-4">
+            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
+            <span class="absolute inset-0 rounded-full border-2 border-[#FF3B3B] auth-ring" style="animation-delay:140ms"></span>
+            ${authCheckSvg("#FFD63B", 28)}
           </div>
           <h2 class="text-[22px] font-black tracking-[-0.03em]">Cek inbox kamu</h2>
-          <div class="mt-2 inline-block px-3 py-1 rounded-full mono text-[11px] font-bold ${isCardCream?"bg-black/10":"bg-white/10"}">${escapeHtml(st.resetEmail || "kamu@dexkomik.web.id")}</div>
+          <div class="mt-2 inline-block px-3.5 py-1 rounded-full mono text-[11px] font-bold ${isCardCream?"bg-black/10":"bg-white/10"}">${escapeHtml(st.resetEmail || "kamu@dexkomik.web.id")}</div>
           <div class="mt-5 flex items-center justify-center gap-4 text-xs font-bold">
-            <button id="rs-resend" ${st.resetCd>0?"disabled":""} class="underline underline-offset-4 cursor-pointer disabled:opacity-40 hover:text-[#FF3B3B]">${st.resetCd>0?`Kirim ulang (${st.resetCd}d)`:"Kirim ulang"}</button>
+            <button id="rs-resend" ${st.resetCd>0?"disabled":""} class="inline-flex items-center gap-1.5 underline underline-offset-4 cursor-pointer disabled:opacity-65 hover:text-[#FF3B3B]">
+              ${st.resetCd>0 ? `<svg viewBox="0 0 20 20" width="18" height="18" class="-rotate-90"><circle cx="10" cy="10" r="${R}" fill="none" stroke="rgba(128,128,136,0.25)" stroke-width="2.5"/><circle id="rs-cd-arc" cx="10" cy="10" r="${R}" fill="none" stroke="#FF3B3B" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${cdOff.toFixed(1)}" style="transition:stroke-dashoffset 0.9s linear"/></svg>` : ""}
+              <span id="rs-cd-txt" class="tabular-nums">${st.resetCd>0?`Kirim ulang (${st.resetCd}d)`:"Kirim ulang"}</span>
+            </button>
             <button id="rs-back" class="cursor-pointer hover:text-[#FF3B3B] ${muted}">Ubah email</button>
           </div>
         </div>`}
       </div>
     </div>`;
   } else if (id === "otp") {
-    meta = { num: "47", group: "AUTH & FORMS", title: "DexOtpVerify", desc: "6 slot kode verifikasi pill rounded dengan auto-advance, backspace, dukungan paste, error shake (000000), & verifikasi wink kuning." };
+    const playIn = authPlayEnter; authPlayEnter = false;
+    meta = { num: "47", group: "AUTH & FORMS", title: "DexOtpVerify", desc: "6 slot OTP dengan animasi 3D flip per digit, caret berkedip, domino shake error (000000), & gelombang flip emas + confetti burst saat terverifikasi!" };
     const isCardCream = stageBg !== "cream";
     const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
     const os = st.otpStatus;
-    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">COBA: 000000 (ERROR) ATAU ANGKA LAIN</span><div class="flex gap-1.5"><button id="otp-fill-ok" class="ctrl-btn tactile">Demo Valid</button><button id="otp-fill-err" class="ctrl-btn tactile">Demo Error</button><button id="otp-clear-ctrl" class="ctrl-btn tactile">Kosongkan</button></div></div>`;
-    stageHtml = `<div class="min-h-[360px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div id="otp-card" class="w-full max-w-[390px] rounded-[32px] p-7 text-center ${isCardCream?"paper-grain":"carbon-plate"} ${os==="error"?"anim-shake":""}">
-        <div id="otp-mascot" class="mx-auto mb-3 inline-flex">
-          ${mascotSVG({ body:os==="ok"?"#FFD63B":os==="error"?"#FF3B3B":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:os==="ok"?"#0A0A0D":os==="error"?"#F4F0E8":(isCardCream?"#F4F0E8":"#0A0A0D"), size:44, expr:os==="ok"?"wink":os==="error"?"confused":"normal" })}
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KLIK DEMO VALID UNTUK LIHAT WAVE EMAS!</span><div class="flex gap-1.5"><button id="otp-fill-ok" class="ctrl-btn tactile">Demo Valid</button><button id="otp-fill-err" class="ctrl-btn tactile">Demo Error</button><button id="otp-clear-ctrl" class="ctrl-btn tactile">Kosongkan</button></div></div>`;
+    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div id="otp-card" data-auth-tilt="1" class="relative w-full max-w-[390px] rounded-[32px] p-7 text-center overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"} ${os==="error"?"anim-shake":""}">
+        ${os === "ok" ? authConfettiHtml() : ""}
+        <div id="otp-mascot" class="mx-auto mb-3 inline-flex ${os==="ok"?"auth-hop":"anim-breath"}">
+          ${mascotSVG({ body:os==="ok"?"#FFD63B":os==="error"?"#FF3B3B":(isCardCream?"#0A0A0D":"#F4F0E8"), eyes:os==="ok"?"#0A0A0D":os==="error"?"#F4F0E8":(isCardCream?"#F4F0E8":"#0A0A0D"), size:48, expr:os==="ok"?"wink":os==="error"?"confused":"normal" })}
         </div>
         <h2 id="otp-title" class="text-[22px] font-black tracking-[-0.03em]">${os==="ok"?"Terverifikasi":"Kode verifikasi"}</h2>
         <p id="otp-desc" class="mt-1 text-[12.5px] ${muted}">${os==="ok"?"Email kamu sudah aman.":os==="error"?"Kode salah — coba angka lain.":"Masukkan 6 digit dari email."}</p>
         <div class="mt-5 grid grid-cols-6 gap-2">
           ${st.otpDigits.map((d, i) => {
             const cls = os === "ok"
-              ? "bg-[#FFD63B] text-[#0A0A0D] anim-orb-pop"
+              ? "bg-[#FFD63B] text-[#0A0A0D] auth-wave-gold"
               : os === "error"
-                ? "border-2 border-[#FF3B3B] bg-white/80 text-[#FF3B3B]"
+                ? "border-2 border-[#FF3B3B] bg-white/85 text-[#FF3B3B] auth-domino-shake"
                 : d
-                  ? (isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8]" : "bg-[#FF3B3B] text-[#F4F0E8]")
-                  : (isCardCream ? "bg-white/80 border border-black/15 focus:border-[#0A0A0D]" : "bg-[#191922] border border-white/15 focus:border-[#FF3B3B]");
-            return `<input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(d)}" class="h-12 rounded-[16px] text-center text-lg font-black tabular-nums focus:outline-none transition-all ${cls}" />`;
+                  ? (isCardCream ? "bg-[#0A0A0D] text-[#F4F0E8] auth-slot-flip" : "bg-[#FF3B3B] text-[#F4F0E8] auth-slot-flip")
+                  : (isCardCream ? "bg-white/80 border border-black/15 focus:border-[#FF3B3B]" : "bg-[#191922] border border-white/15 focus:border-[#FF3B3B]");
+            return `<div class="relative">
+              <input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="6" value="${escapeHtml(d)}" style="--d:${i*55}ms" class="w-full h-12 rounded-[16px] text-center text-lg font-black tabular-nums focus:outline-none transition-all ${cls}" />
+              ${os==="idle" && st.otpActive===i && !d ? `<span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-5 rounded-full bg-[#FF3B3B] auth-caret"></span>` : ""}
+            </div>`;
           }).join("")}
         </div>
         <button type="button" id="otp-reset" class="mt-5 text-[11.5px] font-bold underline underline-offset-4 cursor-pointer hover:text-[#FF3B3B] ${muted}">Reset kode</button>
       </div>
     </div>`;
   } else if (id === "newpwd") {
-    meta = { num: "48", group: "AUTH & FORMS", title: "DexNewPassword", desc: "Form set password baru dengan checklist pill interaktif yang menyala live saat syarat terpenuhi." };
+    const playIn = authPlayEnter; authPlayEnter = false;
+    meta = { num: "48", group: "AUTH & FORMS", title: "DexNewPassword", desc: "Progress strip kinetik, checklist pill dengan SVG draw checkmark, plus sweep sheen otomatis pada tombol Simpan saat 3/3 syarat terpenuhi!" };
     const isCardCream = stageBg !== "cream";
     const muted = isCardCream ? "text-[#0A0A0D]/55" : "text-white/55";
     const okLen = st.np1.length >= 8, okNum = /\d/.test(st.np1), okMatch = st.np1.length > 0 && st.np1 === st.np2;
-    const ready = okLen && okNum && okMatch;
+    const met = Number(okLen) + Number(okNum) + Number(okMatch);
+    const ready = met === 3;
     const rules = [
       { id: "len", label: "8+ karakter", ok: okLen },
       { id: "num", label: "Ada angka", ok: okNum },
@@ -2863,25 +2965,34 @@ function renderComponent(id) {
     const fieldCls = isCardCream
       ? "w-full px-4 py-3 rounded-[16px] bg-white/80 text-[#0A0A0D] border border-black/15 focus:border-[#0A0A0D] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-[#0A0A0D]/40"
       : "w-full px-4 py-3 rounded-[16px] bg-[#191922] text-[#F4F0E8] border border-white/15 focus:border-[#FF3B3B] text-[13.5px] font-semibold focus:outline-none transition-colors placeholder:text-white/30";
-    controls = `<div class="flex items-center justify-between gap-2"><span class="mono text-[10px] text-dim">KETIK MIN. 8 KARAKTER + ANGKA LALU ULANGI</span><button id="np-fill-demo" class="ctrl-btn tactile">Isi Demo Valid</button></div>`;
-    stageHtml = `<div class="min-h-[380px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
-      <div class="w-full max-w-[390px] rounded-[32px] p-7 ${isCardCream?"paper-grain":"carbon-plate"}">
-        ${st.npDone ? `<div class="text-center py-3 anim-orb-pop">
-          <div class="mx-auto w-14 h-14 rounded-full bg-[#FFD63B] text-[#0A0A0D] grid place-items-center text-2xl font-black mb-3">✓</div>
+    controls = `<div class="flex flex-wrap items-center justify-between gap-2"><span class="mono text-[10px] text-dim">SYARAT: <span class="text-[#FF3B3B] font-black">${met}/3</span></span><div class="flex gap-1.5"><button id="auth-replay-btn" class="ctrl-btn tactile">↻ Replay</button><button id="np-fill-demo" class="ctrl-btn tactile">Isi Demo Valid</button></div></div>`;
+    stageHtml = `<div class="min-h-[395px] ${getStageClass()} flex items-center justify-center p-6 sm:p-10">
+      <div data-auth-tilt="1" class="relative w-full max-w-[390px] rounded-[32px] p-7 overflow-hidden ${playIn?"auth-card-in":""} ${isCardCream?"paper-grain":"carbon-plate"}">
+        ${st.npDone ? `<div class="relative text-center py-3 anim-orb-pop">
+          ${authConfettiHtml()}
+          <div class="relative mx-auto w-16 h-16 rounded-full bg-[#FFD63B] grid place-items-center mb-3">
+            <span class="absolute inset-0 rounded-full border-2 border-[#FFD63B] auth-ring"></span>
+            ${authCheckSvg("#0A0A0D", 28)}
+          </div>
           <h2 class="text-[22px] font-black tracking-[-0.03em]">Password baru aktif</h2>
           <p class="mt-1 text-[12.5px] ${muted}">Sekarang kamu bisa masuk dengan password baru.</p>
-          <button type="button" id="np-again" class="mt-5 px-6 py-2.5 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile">Selesai</button>
+          <button type="button" id="np-again" class="mt-5 px-6 py-2.5 rounded-full bg-[#0A0A0D] text-[#F4F0E8] text-xs font-bold cursor-pointer tactile auth-btn-sweep">Selesai</button>
         </div>` : `<form id="np-form">
-          <h2 class="text-[22px] font-black tracking-[-0.03em]">Password baru</h2>
-          <p class="mt-1 text-[12.5px] ${muted}">Pilih kombinasi yang mudah kamu ingat.</p>
-          <div class="mt-4 space-y-3">
-            <input id="np-1" type="password" value="${escapeHtml(st.np1)}" placeholder="Password baru" class="${fieldCls}" />
-            <input id="np-2" type="password" value="${escapeHtml(st.np2)}" placeholder="Ulangi password" class="${fieldCls}" />
+          <h2 class="text-[22px] font-black tracking-[-0.03em] ${playIn?"auth-enter":""}" style="--d:40ms">Password baru</h2>
+          <p class="mt-1 text-[12.5px] ${playIn?"auth-enter":""} ${muted}" style="--d:80ms">Pilih kombinasi yang mudah kamu ingat.</p>
+          <div class="mt-3.5 h-1.5 rounded-full overflow-hidden ${isCardCream?"bg-black/10":"bg-white/10"}">
+            <div id="np-strip" class="h-full rounded-full" style="width:${(met/3)*100}%;background:${ready?"#FFD63B":"#FF3B3B"};transition:width 0.34s var(--ease-pop), background-color 0.25s"></div>
+          </div>
+          <div class="mt-4 space-y-3 ${playIn?"auth-enter":""}" style="--d:130ms">
+            <div class="auth-field-wrap"><input id="np-1" type="password" value="${escapeHtml(st.np1)}" placeholder="Password baru" class="${fieldCls}" /><span class="auth-beam" style="background:${ready?"#FFD63B":"#FF3B3B"}"></span></div>
+            <div class="auth-field-wrap"><input id="np-2" type="password" value="${escapeHtml(st.np2)}" placeholder="Ulangi password" class="${fieldCls}" /><span class="auth-beam" style="background:${okMatch?"#FFD63B":"#FF3B3B"}"></span></div>
           </div>
           <div class="mt-3.5 flex flex-wrap gap-1.5">
-            ${rules.map(r => `<span id="np-rule-${r.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200" style="background:${r.ok?"#0A0A0D":(isCardCream?"rgba(10,10,13,0.08)":"rgba(244,240,232,0.1)")};color:${r.ok?"#FFD63B":""};opacity:${r.ok?"1":"0.55"}"><span>${r.ok?"✓":"·"}</span><span>${r.label}</span></span>`).join("")}
+            ${rules.map(r => `<span id="np-rule-${r.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 ${r.ok?"anim-orb-pop":""}" style="background:${r.ok?"#0A0A0D":(isCardCream?"rgba(10,10,13,0.08)":"rgba(244,240,232,0.1)")};color:${r.ok?"#FFD63B":""};opacity:${r.ok?"1":"0.55"}">${r.ok?authCheckSvg("#FFD63B",12):"<span>·</span>"}<span>${r.label}</span></span>`).join("")}
           </div>
-          <button type="submit" id="np-submit" ${!ready?"disabled":""} class="mt-5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile hover:opacity-90 disabled:opacity-40">Simpan password</button>
+          <button type="submit" id="np-submit" ${!ready?"disabled":""} class="mt-5 w-full py-3 rounded-full bg-[#FF3B3B] text-[#F4F0E8] text-[13.5px] font-black cursor-pointer tactile auth-btn-sweep hover:opacity-95 disabled:opacity-40 flex items-center justify-center gap-2 ${ready?"auth-auto-sheen anim-orb-pop":""}">
+            <span>Simpan password</span>${ready?"<span>→</span>":""}
+          </button>
         </form>`}
       </div>
     </div>`;
@@ -3756,22 +3867,52 @@ function wireEvents() {
     renderAll();
   }));
 
-  // 44: DexLoginCard (live DOM mascot tracking without re-rendering inputs)
+  // Shared 3D card tilt + Replay Motion for Auth & Forms
+  c.querySelectorAll("[data-auth-tilt]").forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transition = "transform 0.08s linear";
+      card.style.transform = `perspective(920px) rotateX(${(-py * 5.2).toFixed(2)}deg) rotateY(${(px * 5.2).toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transition = "transform 0.48s cubic-bezier(0.22,1,0.36,1)";
+      card.style.transform = "perspective(920px) rotateX(0deg) rotateY(0deg)";
+    });
+  });
+  document.getElementById("auth-replay-btn")?.addEventListener("click", () => { authPlayEnter = true; renderAll(); });
+
+  // 44: DexLoginCard (live mascot + animated paws without input re-render)
   const updateLoginMascot = () => {
     const wrap = document.getElementById("lg-mascot");
-    if (!wrap) return;
+    const shell = document.getElementById("lg-mascot-shell");
+    const pawL = document.getElementById("lg-paw-l");
+    const pawR = document.getElementById("lg-paw-r");
+    if (!wrap || !shell) return;
     const isCardCream = stageBg !== "cream";
+    const covering = st.loginFocus === "password" && !st.loginShow;
+    const peeking = st.loginFocus === "password" && st.loginShow;
     const eyeX = st.loginFocus === "email" ? Math.min(6, Math.max(-5, -5 + st.loginEmail.length * 0.45)) : 0;
-    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : st.loginFocus === "password" && !st.loginShow ? "sleepy" : st.loginFocus === "password" && st.loginShow ? "wink" : "normal";
-    wrap.style.transform = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : st.loginFocus === "password" && !st.loginShow ? "translateY(4px) rotate(4deg)" : `translateX(${(eyeX * 0.6).toFixed(1)}px)`;
+    const expr = st.loginStatus === "done" ? "wink" : st.loginErr ? "confused" : covering ? "sleepy" : peeking ? "wink" : "normal";
+    shell.className = `relative -mb-3 ${st.loginStatus==="done"?"auth-hop":(st.loginFocus==="none"&&!st.loginErr?"anim-breath":"")}`;
+    shell.style.transform = st.loginStatus === "done" ? "translateY(-4px) scale(1.06)" : covering ? "translateY(7px) rotate(4deg)" : peeking ? "translateY(-2px) rotate(-3deg)" : `translateX(${(eyeX * 0.65).toFixed(1)}px)`;
     wrap.innerHTML = mascotSVG({
       body: st.loginStatus==="done"?"#FFD63B":(isCardCream?"#FF3B3B":"#F4F0E8"),
       eyes: st.loginStatus==="done"?"#0A0A0D":(isCardCream?"#F4F0E8":"#0A0A0D"),
       size: 64,
       expr,
-      tilt: st.loginFocus === "password" && !st.loginShow ? 10 : 6,
+      tilt: covering ? 10 : peeking ? -4 : 6,
       eyeOffset: { x: eyeX, y: st.loginFocus === "email" ? 2 : 0 },
     });
+    if (pawL) {
+      pawL.style.bottom = `${covering ? 31 : -18}px`;
+      pawL.style.transform = covering ? "rotate(-16deg)" : "rotate(0deg)";
+    }
+    if (pawR) {
+      pawR.style.bottom = `${covering ? 31 : (peeking ? 16 : -18)}px`;
+      pawR.style.transform = covering ? "rotate(16deg)" : (peeking ? "rotate(22deg)" : "rotate(0deg)");
+    }
   };
   const lgEmail = document.getElementById("lg-email");
   const lgPwd = document.getElementById("lg-pwd");
@@ -3808,14 +3949,15 @@ function wireEvents() {
     st.loginErr = "";
     st.loginStatus = "loading";
     renderAll();
-    splashTimers.push(setTimeout(() => { st.loginStatus = "done"; renderAll(); }, 650));
+    splashTimers.push(setTimeout(() => { st.loginStatus = "done"; renderAll(); }, 680));
   });
   document.getElementById("lg-again")?.addEventListener("click", () => { st.loginStatus = "idle"; st.loginPwd = ""; renderAll(); });
   document.getElementById("lg-reset-demo")?.addEventListener("click", () => { st.loginEmail = ""; st.loginPwd = ""; st.loginShow = false; st.loginErr = ""; st.loginStatus = "idle"; st.loginFocus = "none"; renderAll(); });
   document.getElementById("lg-go-reg")?.addEventListener("click", () => { currentId = "register"; renderAll(); });
   document.getElementById("lg-go-reset")?.addEventListener("click", () => { currentId = "reset"; renderAll(); });
 
-  // 45: DexRegisterCard (live strength bar without losing input focus)
+  // 45: DexRegisterCard (live bouncing segments + rolling odometer label)
+  let prevRegScore = -1;
   const syncRegStrength = () => {
     const p = st.regPwd;
     let sc = 0;
@@ -3829,13 +3971,29 @@ function wireEvents() {
     const bars = document.getElementById("rg-bars");
     if (bars) {
       Array.from(bars.children).forEach((el, idx) => {
-        el.style.background = sc >= idx + 1 ? colors[sc] : (isCardCream ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.14)");
+        const on = sc >= idx + 1;
+        el.style.background = on ? colors[sc] : (isCardCream ? "rgba(10,10,13,0.12)" : "rgba(244,240,232,0.14)");
+        if (on && sc !== prevRegScore) {
+          el.classList.remove("auth-seg-pop");
+          void el.offsetWidth;
+          el.classList.add("auth-seg-pop");
+        }
       });
     }
     const lbl = document.getElementById("rg-score-lbl");
-    if (lbl) lbl.textContent = labels[sc] || "—";
+    if (lbl && sc !== prevRegScore) {
+      lbl.textContent = labels[sc] || "—";
+      lbl.classList.remove("anim-roll-up");
+      void lbl.offsetWidth;
+      lbl.classList.add("anim-roll-up");
+    }
+    prevRegScore = sc;
   };
-  c.querySelectorAll("[data-rg-av]").forEach(btn => btn.addEventListener("click", () => { st.regAvatar = btn.dataset.rgAv; renderAll(); }));
+  c.querySelectorAll("[data-rg-av]").forEach(btn => btn.addEventListener("click", () => {
+    st.regAvatar = btn.dataset.rgAv;
+    st.regHop++;
+    renderAll();
+  }));
   document.getElementById("rg-user")?.addEventListener("input", (e) => { st.regUser = e.target.value; });
   document.getElementById("rg-email")?.addEventListener("input", (e) => { st.regEmail = e.target.value; });
   document.getElementById("rg-pwd")?.addEventListener("input", (e) => { st.regPwd = e.target.value; syncRegStrength(); });
@@ -3851,36 +4009,46 @@ function wireEvents() {
     renderAll();
   });
   document.getElementById("rg-again")?.addEventListener("click", () => { st.regDone = false; st.regPwd = ""; renderAll(); });
-  document.getElementById("rg-reset-demo")?.addEventListener("click", () => { st.regDone = false; st.regUser = ""; st.regEmail = ""; st.regPwd = ""; st.regAvatar = "crimson"; renderAll(); });
+  document.getElementById("rg-reset-demo")?.addEventListener("click", () => { st.regDone = false; st.regUser = ""; st.regEmail = ""; st.regPwd = ""; st.regAvatar = "crimson"; st.regHop = 0; renderAll(); });
   document.getElementById("rg-go-login")?.addEventListener("click", () => { currentId = "login"; renderAll(); });
 
-  // 46: DexResetPassword
+  // 46: DexResetPassword (paper-plane launch + live SVG countdown ring)
   if (currentId === "reset" && st.resetStep === "sent" && st.resetCd > 0) {
     resetCdInterval = setInterval(() => {
       st.resetCd = Math.max(0, st.resetCd - 1);
+      const R = 8, C = 2 * Math.PI * R;
+      const txt = document.getElementById("rs-cd-txt");
+      const arc = document.getElementById("rs-cd-arc");
       const rb = document.getElementById("rs-resend");
-      if (rb) {
-        rb.textContent = st.resetCd > 0 ? `Kirim ulang (${st.resetCd}d)` : "Kirim ulang";
-        rb.disabled = st.resetCd > 0;
-      }
-      if (st.resetCd <= 0) { clearInterval(resetCdInterval); resetCdInterval = null; }
+      if (txt) txt.textContent = st.resetCd > 0 ? `Kirim ulang (${st.resetCd}d)` : "Kirim ulang";
+      if (arc) arc.setAttribute("stroke-dashoffset", (C * (1 - st.resetCd / 60)).toFixed(1));
+      if (rb) rb.disabled = st.resetCd > 0;
+      if (st.resetCd <= 0) { clearInterval(resetCdInterval); resetCdInterval = null; renderAll(); }
     }, 1000);
   }
   document.getElementById("rs-email")?.addEventListener("input", (e) => { st.resetEmail = e.target.value; });
   document.getElementById("rs-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!st.resetEmail.trim()) return;
-    st.resetStep = "sent"; st.resetCd = 60; renderAll();
+    if (!st.resetEmail.trim() || st.resetSending) return;
+    st.resetSending = true;
+    renderAll();
+    splashTimers.push(setTimeout(() => {
+      st.resetSending = false;
+      st.resetStep = "sent";
+      st.resetCd = 60;
+      renderAll();
+    }, 520));
   });
   document.getElementById("rs-resend")?.addEventListener("click", () => { st.resetCd = 60; renderAll(); });
-  document.getElementById("rs-back")?.addEventListener("click", () => { st.resetStep = "form"; st.resetCd = 0; renderAll(); });
+  document.getElementById("rs-back")?.addEventListener("click", () => { st.resetStep = "form"; st.resetSending = false; st.resetCd = 0; renderAll(); });
   c.querySelectorAll("[data-rs-step]").forEach(btn => btn.addEventListener("click", () => {
+    st.resetSending = false;
     st.resetStep = btn.dataset.rsStep;
     st.resetCd = st.resetStep === "sent" ? 60 : 0;
     renderAll();
   }));
 
-  // 47: DexOtpVerify
+  // 47: DexOtpVerify (3D slot flip, active caret, domino gold wave & shake)
   const evaluateOtp = () => {
     if (st.otpDigits.every(d => d !== "")) {
       st.otpStatus = st.otpDigits.join("") === "000000" ? "error" : "ok";
@@ -3890,6 +4058,7 @@ function wireEvents() {
   };
   c.querySelectorAll("[data-otp-idx]").forEach(inp => {
     const idx = Number(inp.dataset.otpIdx);
+    inp.addEventListener("focus", () => { st.otpActive = idx; });
     inp.addEventListener("input", (e) => {
       const clean = e.target.value.replace(/\D/g, "");
       if (!clean) {
@@ -3901,22 +4070,24 @@ function wireEvents() {
       const chars = clean.slice(0, 6 - idx).split("");
       chars.forEach((ch, off) => { st.otpDigits[idx + off] = ch; });
       const nextFocus = Math.min(5, idx + chars.length);
+      st.otpActive = nextFocus;
       evaluateOtp();
       renderAll();
       document.querySelector(`[data-otp-idx="${nextFocus}"]`)?.focus();
     });
     inp.addEventListener("keydown", (e) => {
       if (e.key === "Backspace" && !st.otpDigits[idx] && idx > 0) {
+        st.otpActive = idx - 1;
         document.querySelector(`[data-otp-idx="${idx - 1}"]`)?.focus();
       }
     });
   });
   document.getElementById("otp-reset")?.addEventListener("click", () => {
-    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; renderAll();
+    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; st.otpActive = 0; renderAll();
     document.querySelector('[data-otp-idx="0"]')?.focus();
   });
   document.getElementById("otp-clear-ctrl")?.addEventListener("click", () => {
-    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; renderAll();
+    st.otpDigits = ["", "", "", "", "", ""]; st.otpStatus = "idle"; st.otpActive = -1; renderAll();
   });
   document.getElementById("otp-fill-ok")?.addEventListener("click", () => {
     st.otpDigits = ["4","8","2","9","1","6"]; st.otpStatus = "ok"; renderAll();
@@ -3925,25 +4096,48 @@ function wireEvents() {
     st.otpDigits = ["0","0","0","0","0","0"]; st.otpStatus = "error"; renderAll();
   });
 
-  // 48: DexNewPassword (live checklist pills without re-render)
+  // 48: DexNewPassword (live progress strip + SVG draw check pills + sheen CTA)
   const syncNewPwd = () => {
     const okLen = st.np1.length >= 8;
     const okNum = /\d/.test(st.np1);
     const okMatch = st.np1.length > 0 && st.np1 === st.np2;
+    const met = Number(okLen) + Number(okNum) + Number(okMatch);
+    const ready = met === 3;
     const isCardCream = stageBg !== "cream";
+    const strip = document.getElementById("np-strip");
+    if (strip) {
+      strip.style.width = `${(met / 3) * 100}%`;
+      strip.style.background = ready ? "#FFD63B" : "#FF3B3B";
+    }
     const updateRule = (id, label, ok) => {
       const el = document.getElementById(`np-rule-${id}`);
       if (!el) return;
+      const wasOk = el.dataset.ok === "1";
+      el.dataset.ok = ok ? "1" : "0";
       el.style.background = ok ? "#0A0A0D" : (isCardCream ? "rgba(10,10,13,0.08)" : "rgba(244,240,232,0.1)");
       el.style.color = ok ? "#FFD63B" : "";
       el.style.opacity = ok ? "1" : "0.55";
-      el.innerHTML = `<span>${ok ? "✓" : "·"}</span><span>${label}</span>`;
+      if (ok && !wasOk) {
+        el.innerHTML = `${authCheckSvg("#FFD63B", 12)}<span>${label}</span>`;
+        el.classList.remove("anim-orb-pop"); void el.offsetWidth; el.classList.add("anim-orb-pop");
+      } else if (!ok && wasOk) {
+        el.innerHTML = `<span>·</span><span>${label}</span>`;
+      }
     };
     updateRule("len", "8+ karakter", okLen);
     updateRule("num", "Ada angka", okNum);
     updateRule("match", "Cocok", okMatch);
     const sub = document.getElementById("np-submit");
-    if (sub) sub.disabled = !(okLen && okNum && okMatch);
+    if (sub) {
+      const wasDisabled = sub.disabled;
+      sub.disabled = !ready;
+      sub.innerHTML = ready ? `<span>Simpan password</span><span>→</span>` : `<span>Simpan password</span>`;
+      if (ready && wasDisabled) {
+        sub.classList.add("auth-auto-sheen", "anim-orb-pop");
+      } else if (!ready) {
+        sub.classList.remove("auth-auto-sheen", "anim-orb-pop");
+      }
+    }
   };
   document.getElementById("np-1")?.addEventListener("input", (e) => { st.np1 = e.target.value; syncNewPwd(); });
   document.getElementById("np-2")?.addEventListener("input", (e) => { st.np2 = e.target.value; syncNewPwd(); });
