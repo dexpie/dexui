@@ -1,10 +1,10 @@
-# DexUI v2.5
+# DexUI v2.6
 
-Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & choreographed kinetic auth forms untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
+Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded shapes, cute micro-interactions, reader flow, & redesigned auth forms dengan **Google OAuth + Cloudflare Turnstile** untuk ekosistem **Dex** (`dexkomik.web.id`, `DexAnime`, `DexFilm`, `DexPDF`, `DexPie`).
 
 ## Struktur Folder
 
-- `index.html` — Aplikasi showcase & dokumentasi interaktif (**48 komponen** + tokens).
+- `index.html` — Aplikasi showcase & dokumentasi interaktif (**49 komponen** + tokens).
 - `vercel.json` — Konfigurasi statis agar Vercel menyajikan root `index.html`.
 - `src/components/` — Komponen React / Next.js + Tailwind tanpa dependency eksternal:
   - `DexMascot.tsx` — Maskot geometris miring (5 ekspresi, 4 colorway, cursor eye-tracking).
@@ -19,26 +19,22 @@ Neo-Swiss Kinetic UI library, APK onboarding splash, animated avatars, rounded s
   - `DexShapes.tsx` — `DexSpeechBubble`, `DexStreakDial`, `DexChapterPills`, `DexMoodFab`, `DexBookmarkStamp` (non-boxy organic rounded shapes).
   - `DexCute.tsx` — `DexThemeToggle`, `DexLikeOrb`, `DexSearchPill`, `DexVolumePill`, `DexScrollPet` (cute rounded micro-interactions).
   - `DexReaderFlow.tsx` — `DexReadingPill`, `DexPageFlipper`, `DexGenrePills`, `DexTimerOrb`, `DexDownloadPill` (reader flow rounded UI).
-  - `DexAuth.tsx` — `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (3D tilt, covering mascot paws, morphing CTA, paper-plane launch, domino OTP wave, confetti burst, & SVG draw checkmarks).
+  - `DexAuth.tsx` — `DexTurnstile`, `DexLoginCard`, `DexRegisterCard`, `DexResetPassword`, `DexOtpVerify`, `DexNewPassword` (Google OAuth hero, Turnstile slot shell, covering mascot paws, 3D tilt, morph CTA, paper-plane launch, domino OTP wave, confetti burst).
   - `index.ts` — Barrel export.
 - `public/` — Favicon SVG/PNG, Android Adaptive Icon (`v0.8.0`), 3 Android Launch Splash PNG (`1080×2400`: dark, cream, red), PWA manifest, OG Card (`1200×630`), dan Wrapped 2026 Story Poster (`1080×1920`).
 
 ## Penggunaan Cepat
 
 ```tsx
-import {
-  DexLoginCard,
-  DexRegisterCard,
-  DexResetPassword,
-  DexOtpVerify,
-  DexNewPassword,
-} from "@/components/dexui";
+import { DexLoginCard, DexTurnstile } from "@/components/dexui";
 
-<DexLoginCard tone="cream" onSubmit={(data) => console.log(data)} />
-<DexRegisterCard tone="cream" />
-<DexResetPassword tone="cream" />
-<DexOtpVerify tone="cream" onComplete={(code) => console.log(code)} />
-<DexNewPassword tone="cream" />
+<DexLoginCard
+  tone="cream"
+  onGoogleLogin={() => signIn("google")}
+  onDiscordLogin={() => signIn("discord")}
+  turnstileSlot={<Turnstile siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!} />}
+  onSubmit={(data) => console.log(data)}
+/>
 ```
 
 ## Palet Token

@@ -92,10 +92,12 @@ export {
 export type { DexComicPage } from "./DexReaderFlow";
 
 export {
+  DexTurnstile,
   DexLoginCard,
   DexRegisterCard,
   DexResetPassword,
   DexOtpVerify,
   DexNewPassword,
 } from "./DexAuth";
+export type { DexTurnstileState } from "./DexAuth";
 
